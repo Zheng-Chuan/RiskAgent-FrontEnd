@@ -1,0 +1,31 @@
+replicaCount: 1
+
+imagePullSecrets: []
+
+image:
+  repository: ghcr.io/zheng-chuan/riskagent-frontend
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+api:
+  upstream: http://mcp-server:8000
+  tokenSecretName: riskagent-secrets
+  tokenSecretKey: RISKAGENT_API_TOKEN
+
+ingress:
+  enabled: true
+  className: traefik
+  host: ""
+  annotations: {}
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi

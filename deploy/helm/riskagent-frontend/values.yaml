@@ -1,5 +1,7 @@
 replicaCount: 1
 
+imagePullSecrets: []
+
 image:
   repository: ""
   tag: ""
@@ -11,6 +13,9 @@ service:
 
 api:
   upstream: http://mcp-server:8000
+  token: ""
+  tokenSecretName: ""
+  tokenSecretKey: RISKAGENT_API_TOKEN
 
 ingress:
   enabled: true

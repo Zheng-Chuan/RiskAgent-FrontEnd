@@ -14,6 +14,10 @@ spec:
       labels:
         {{- include "riskagent-frontend.selectorLabels" . | nindent 8 }}
     spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - name: frontend
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -21,6 +25,17 @@ spec:
           env:
             - name: RISKAGENT_API_UPSTREAM
               value: {{ .Values.api.upstream | quote }}
+            {{- if .Values.api.tokenSecretName }}
+            - name: RISKAGENT_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.api.tokenSecretName }}
+                  key: {{ .Values.api.tokenSecretKey | default "RISKAGENT_API_TOKEN" }}
+                  optional: true
+            {{- else if .Values.api.token }}
+            - name: RISKAGENT_API_TOKEN
+              value: {{ .Values.api.token | quote }}
+            {{- end }}
           ports:
             - name: http
               containerPort: 80
