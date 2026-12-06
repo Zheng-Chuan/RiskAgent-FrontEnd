@@ -59,8 +59,8 @@
 
 | 阶段 | 目标 | 状态 | 详情 |
 |------|------|------|------|
-| Phase 0 | 双应用最小闭环基础建设 | 规划中 | [phase-0-dual-app-foundation.md](./phases/phase-0-dual-app-foundation.md) |
-| Phase 1 | 浅色工作台与 TaskGraph 可观测性 | 开发中 | [phase-1-light-theme-and-memory-observability.md](./phases/phase-1-light-theme-and-memory-observability.md) |
+| Phase 0 | 双应用最小闭环基础建设 | 历史归档（已由 Phase 1 接续） | [phase-0-dual-app-foundation.md](./phases/phase-0-dual-app-foundation.md) |
+| Phase 1 | 浅色工作台与 TaskGraph 可观测性 | 核心工作台与 k3s 部署已落地；Playwright E2E 与完整 Zustand/XState 迁移延期 | [phase-1-light-theme-and-memory-observability.md](./phases/phase-1-light-theme-and-memory-observability.md) |
 
 ## 6. 关键技术决策
 
@@ -120,8 +120,7 @@
 
 ### 主要风险
 
-- 当前前端架构文档与实现需要重新对齐到 SSE 实时事件流方案
-- 当前后端还没有完整的前端 REST BFF, 前端无法立即接通真实链路
+- 2026-12-06 现状注记：REST BFF 与 SSE（`/api/stream`）、React Flow DAG、`deploy/helm/riskagent-frontend/` 及 `volc-ecs` `k3s` 联调均已落地（`oxlint` 0 错误、`vite build` 通过、Vitest 20/20 单测通过，`GET /`、`/api/agents`、`POST /api/tasks`、`/api/stream` 返回 HTTP 200）；但 Playwright E2E 尚未对在线 `k3s` 运行，完整 Zustand（`chat-store`/`canvas-store`）与 XState（`agent-machine`/`task-machine`）迁移仍延期。
 - K8s 路线会引入 Ingress, 镜像仓库和环境变量管理复杂度
 - 如果直接暴露 Redis 原始结构, 页面会难以理解且存在信息泄露风险
 - 如果实时事件流没有做去重和节流, 可能增加后端与浏览器压力

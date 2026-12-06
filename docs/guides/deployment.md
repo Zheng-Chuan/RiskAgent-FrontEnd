@@ -17,8 +17,8 @@ graph TB
 
 - FrontEnd 与 BackEnd 保持独立镜像
 - FrontEnd 与 BackEnd 保持独立 Deployment 和 Service
-- 外部访问统一通过 Ingress
-- MVP 阶段使用 REST BFF + 轮询
+- 外部访问统一通过 Ingress（k3s 生产采用 Traefik Ingress + Nginx Bearer 代理）
+- 前端通过 `/api/stream` SSE 实时推送与 REST 轮询兜底结合，TaskGraph DAG 已接入 React Flow（`@xyflow/react`）
 - 本地先完成联调, 再推进云端 K8s
 
 ## 本地联调
@@ -263,19 +263,25 @@ helm upgrade --install riskagent deploy/k8s/ \
   -n riskagent
 ```
 
-## 当前已知限制
+## 当前已落地物料与 k3s 实况（2026-12-06 更新）
 
-- FrontEnd 的 K8s 清单当前仍需真正落盘到仓库
-- 后端 REST BFF 需要先实现, 前端才能完成真实联调
-- MVP 阶段不包含 SSE, React Flow 和高可用
+- **Helm Chart 与 Nginx 配置已落盘（commit `bb53976`）**：
+  - Chart 路径：`deploy/helm/riskagent-frontend/`（含 `values.yaml`、`values-k3s.yaml`、`values-local-e2e.yaml`、`values-staging.yaml` 与 `templates/{deployment,service,ingress}.yaml`）。
+  - Nginx 模板与启动脚本：`deploy/nginx/default.conf`（为 `location = /api/stream` 启用 `proxy_buffering off`、`proxy_read_timeout 3600s`，为 `/api/*` 注入 `${RISKAGENT_API_HEADER}`）与 `deploy/nginx/entrypoint.sh`（从 `RISKAGENT_API_TOKEN` Secret 注入 Bearer 头）。
+  - CI 镜像推送：`.github/workflows/frontend-ci.yml` 在 `quality` 通过后构建推送 `ghcr.io/zheng-chuan/riskagent-frontend`。
+- **k3s 生产部署实况（`volc-ecs`，`risk-agent` namespace）**：
+  - 因 ECS 节点直连 `ghcr.io` CDN 限速约 17.9 KB/s（`ghcr.m.daocloud.io` 返回 403），实际在 ECS 本机构建同款 `linux/amd64` `Dockerfile` 并导入 `k3s containerd`（配合 `values-k3s.yaml` 的 `image.pullPolicy: IfNotPresent`）。
+  - 通过 Traefik Ingress（`risk-agent-ratelimit` + `risk-agent-basicauth` `removeHeader: true`）+ FrontEnd Nginx Bearer 代理，实测 `GET /`、`GET /api/agents`、`POST /api/tasks`、`GET /api/stream` 返回 HTTP 200。
+- **当前已知未覆盖项**：
+  - Playwright E2E（`tests/e2e/workspace.real.spec.ts`）尚未针对在线 `k3s` 集群运行。
+  - 上文静态 YAML 示例保留为早期参考；实际部署请使用 `deploy/helm/riskagent-frontend/values-k3s.yaml`。
 
 ## 后续升级路径
 
-1. 为 FrontEnd 新增 Helm Chart 或纳入统一 Chart
-2. 用 Secret 管理前端认证配置和运行时变量
-3. 升级到域名 + HTTPS
-4. SSE 替代轮询
-5. 接入监控和灰度发布
+1. 补充针对在线 `k3s` 环境的 Playwright E2E 自动化回归
+2. 完成 `chat-store`/`canvas-store` 与 XState 状态机向 `WorkspacePage` 的完整迁移
+3. 升级到域名 + HTTPS 证书自动化管理
+4. 接入监控和灰度发布
 
 ## 相关文档
 

@@ -1,6 +1,6 @@
 # RiskAgent-FrontEnd
 
-> 一个纯前端 BackEnd（多智能体）协作平台，灵感来自 Qoder 专家团模式，实现多智能体任务编排、实时对话流与可视化协作画布。
+> RiskAgent 多智能体风控协作平台前端（与 `RiskAgent-BackEnd` 双应用协同），实现任务提交、SSE 实时事件流、TaskGraph DAG 可视化与结构化记忆观察工作台。
 
 ## 核心特性
 
@@ -20,11 +20,12 @@
 | 类型系统 | TypeScript | 6 | 静态类型检查 |
 | 构建工具 | Vite | 8 | 极速开发服务器与构建 |
 | 代码检查 | Oxlint | 1.71+ | 高性能 Linter |
-| 状态管理 | Zustand | 5（规划中） | 轻量全局状态管理 |
-| 画布可视化 | React Flow | 12（规划中） | 专家团可视化画布 |
-| 状态机 | XState | 5（规划中） | 专家工作流状态建模 |
-| 路由 | React Router | 7（规划中） | 客户端路由管理 |
-| HTTP 通信 | 原生 SSE + Fetch | - | 实时通信与接口请求 |
+| 状态管理 | Zustand | ^5.0.14 | `task-store` / `agent-store` 已接入工作台；`chat-store` / `canvas-store` 仍为骨架、迁移延期 |
+| 画布可视化 | React Flow (`@xyflow/react`) | ^12.11.1 | 已接入 `WorkspaceCanvas` 展示 TaskGraph DAG |
+| 状态机 | XState | ^5.32.4 | `src/machines/*` 仅骨架定义、尚未接入 `WorkspacePage`（迁移延期） |
+| 路由 | React Router | ^7.18.1 | 已接入 `/` 与 `/workspace` 路由 |
+| HTTP 通信 | 原生 SSE + Fetch | - | `/api/stream` SSE 实时推送 + REST 轮询兜底 |
+| 测试工具 | Vitest + Playwright | ^4.1.9 / ^1.61.1 | Vitest 单元测试 20/20 通过；Playwright E2E 暂未对在线 k3s 执行 |
 | 包管理 | npm | 10+ | 依赖管理 |
 
 ## 项目架构
@@ -80,9 +81,24 @@ npm run build
 # 预览生产构建
 npm run preview
 
+# 运行单元测试（当前 5 个单测文件，20/20 通过）
+npm run test:unit
+
 # 代码检查
 npm run lint
 ```
+
+## 当前交付、CI 与 k3s 部署现状（2026-12-06）
+
+- **已落地前端能力**：主入口 `/` 与 `/workspace` 渲染 `WorkspacePage`（`useRiskAgentWorkspace`），已接入 `POST /api/tasks`、`GET /api/tasks/{task_id}`、`GET /api/agents`、`GET /api/memory`、`GET /api/tasks/{task_id}/graph` 与 `GET /api/stream`（SSE 实时推送 + 轮询兜底）、React Flow TaskGraph DAG 画布及公共/私有记忆分组面板。
+- **部署与代理配置（commit `bb53976`）**：
+  - Nginx（[deploy/nginx/default.conf](deploy/nginx/default.conf) + [deploy/nginx/entrypoint.sh](deploy/nginx/entrypoint.sh)）：为 `/api/stream` 禁用缓冲与缓存（`proxy_buffering off`、`proxy_read_timeout 3600s`），并在 `/api/*` 代理注入 `Authorization: Bearer ${RISKAGENT_API_TOKEN}`。
+  - Helm Chart（[deploy/helm/riskagent-frontend/](deploy/helm/riskagent-frontend/)，含 `values-k3s.yaml`）：支持 Traefik Ingress、从 `riskagent-secrets` 注入 `RISKAGENT_API_TOKEN`、`imagePullPolicy: IfNotPresent` 与 `/healthz` 探针。
+  - CI（[.github/workflows/frontend-ci.yml](.github/workflows/frontend-ci.yml)）：`quality`（`npm run lint` + `npm run build` + `npx vitest run tests/unit --passWithNoTests`）通过后，push `main` 构建并推送 `linux/amd64` 镜像至 `ghcr.io/zheng-chuan/riskagent-frontend`。
+- **已验证实测**：`oxlint` 0 错误、`vite build` 成功、`vitest run tests/unit --passWithNoTests` **20/20 通过**、GitHub Actions CI 全绿；在 `volc-ecs` `k3s`（`risk-agent` namespace）因 `ghcr.io` CDN 限速约 17.9 KB/s（`ghcr.m.daocloud.io` 返回 403），实际在 ECS 本机构建同款 `linux/amd64` `Dockerfile` 并导入 `k3s containerd`（`IfNotPresent`），配合 Traefik Ingress + `risk-agent-ratelimit` + `risk-agent-basicauth`（`removeHeader: true`）与 Nginx Bearer 代理，实测 `GET /`、`GET /api/agents`、`POST /api/tasks`、`GET /api/stream` 均返回 **HTTP 200**。
+- **已知缺口与延期项**：
+  - Playwright E2E（`tests/e2e/workspace.real.spec.ts`）尚未针对在线 `k3s` 集群执行。
+  - 完整 Zustand（`chat-store.ts` / `canvas-store.ts`）与 XState（`agent-machine.ts` / `task-machine.ts`）迁移仍为延期状态（`WorkspacePage` 当前仅消费 `useTaskStore` 与 `useAgentStore`，其余状态由 `useRiskAgentWorkspace` 本地 `useState` 管理）。
 
 ## 项目结构
 
@@ -97,11 +113,15 @@ RiskAgent-FrontEnd/
 │   │   └── business/        # 业务组件
 │   ├── pages/               # 页面组件
 │   ├── hooks/               # 自定义 Hooks
-│   ├── store/               # Zustand 状态管理
+│   ├── store/               # Zustand 状态管理（task/agent 已接入；chat/canvas 待迁移）
+│   ├── machines/            # XState 状态机骨架（待接入）
 │   ├── api/                 # API 通信层（SSE、HTTP 封装）
 │   ├── utils/               # 工具函数
 │   ├── types/               # TypeScript 类型定义
 │   └── main.tsx             # 应用入口
+├── deploy/                  # 容器与部署配置
+│   ├── helm/riskagent-frontend/  # Helm Chart（含 values-k3s.yaml）
+│   └── nginx/               # Nginx 反向代理模板与 entrypoint.sh
 ├── docs/                    # 项目文档
 │   ├── architecture/        # 架构文档
 │   ├── guides/              # 开发指南
@@ -130,40 +150,9 @@ RiskAgent-FrontEnd/
 | 前端架构决策 | [docs/decisions/0002-backend-frontend-architecture.md](docs/decisions/0002-backend-frontend-architecture.md) | ADR: BackEnd 架构 |
 | AI 协作指南 | [AGENTS.md](AGENTS.md) | AI 编程助手协作说明 |
 | 贡献指南 | [CONTRIBUTING.md](CONTRIBUTING.md) | 参与贡献流程 |
+| 部署指南 | [docs/guides/deployment.md](docs/guides/deployment.md) | K8s/k3s Helm 与 Nginx 部署指南 |
 | 更新日志 | [CHANGELOG.md](CHANGELOG.md) | 版本更新记录 |
 
 ## 开源协议
 
-本项目采用 [MIT](LICENSE) 协议。
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+本项目采用 MIT 协议。

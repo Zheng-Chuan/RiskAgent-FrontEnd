@@ -120,3 +120,5 @@ npm run test:e2e:workspace:k8s
 - 当前这套测试覆盖 API 真实联调 和工作台页面真实联调 两层
 - 页面级测试的重点不是像素校验 而是验证真实任务提交流程 轮询结果和智能体快照是否贯通
 - 本地进程模式只保留给开发排障使用 不再作为最终验收口径
+
+> **现状注记 2026-12-06**：FrontEnd（Nginx + Bearer 代理）与 BackEnd 已在 `volc-ecs` `k3s`（`risk-agent` namespace）通过 Traefik Ingress 联调验证 `GET /`、`GET /api/agents`、`POST /api/tasks`、`GET /api/stream` HTTP 200；但 Playwright 自动化 E2E（`tests/e2e/workspace.real.spec.ts`）尚未针对在线 `k3s` 集群执行（当前 CI 门禁仅运行 `oxlint`、`vite build` 与 Vitest `20/20` 单元测试）。

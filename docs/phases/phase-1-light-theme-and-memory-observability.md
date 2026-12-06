@@ -114,3 +114,5 @@
 - PRD: [../PRD.md](../PRD.md)
 - Phase 0: [./phase-0-dual-app-foundation.md](./phase-0-dual-app-foundation.md)
 - REST BFF 契约: [../architecture/rest-bff-contract.md](../architecture/rest-bff-contract.md)
+
+> **现状注记 2026-12-06**：截至 commit `bb53976`，浅色工作台、Memory 分组面板、SSE（`/api/stream`）+ 轮询兜底、React Flow TaskGraph DAG、Nginx Bearer 代理及 `deploy/helm/riskagent-frontend/values-k3s.yaml` 均已落地；`oxlint` 0 错误、`vite build` 通过、Vitest 单元测试 20/20 通过，且在 `volc-ecs` `k3s` 集群实测 `GET /`、`GET /api/agents`、`POST /api/tasks`、`GET /api/stream` 返回 HTTP 200。仍未完成项：Playwright E2E（`tests/e2e/workspace.real.spec.ts`）尚未针对在线 `k3s` 执行；`chat-store.ts`/`canvas-store.ts` 与 XState 状态机迁移仍延期（当前工作台仅使用 `useTaskStore` 与 `useAgentStore`）。

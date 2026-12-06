@@ -311,3 +311,5 @@ components/
 ```
 
 数据模型定义详见 [数据模型](data-model.md)，架构总体设计详见 [架构概览](overview.md)。
+
+> **现状注记 2026-12-06**：上文部分目录示例（如 `home-page.tsx`、`settings-page.tsx`、`use-sse.ts`）为早期设计稿。当前实际代码以 `src/pages/workspace-page.tsx`（路由 `/` 与 `/workspace`）、`src/hooks/use-riskagent-workspace.ts`、`src/api/sse-client.ts`、`src/api/riskagent-api.ts` 及 `src/components/business/workspace-canvas.tsx`（React Flow）为核心；Zustand `useTaskStore` / `useAgentStore` 已接入，而 `chat-store.ts` / `canvas-store.ts` 与 `src/machines/*`（XState）仍为未接入工作台的骨架模块（迁移延期）。

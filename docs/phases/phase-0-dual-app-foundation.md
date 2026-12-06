@@ -76,3 +76,5 @@
 - PRD: [../PRD.md](../PRD.md)
 - ADR: [../decisions/0004-dual-app-repo-and-k8s-deployment.md](../decisions/0004-dual-app-repo-and-k8s-deployment.md)
 - 部署指南: [../guides/deployment.md](../guides/deployment.md)
+
+> **现状注记 2026-12-06**：原文为 Phase 0 规划时点口径；当前后端 REST BFF、FrontEnd Helm Chart（`deploy/helm/riskagent-frontend/`）、SSE 实时流与 React Flow TaskGraph 画布均已于后续阶段及 commit `bb53976` 落地并在 `volc-ecs` `k3s` 验证（详见 [phase-1](./phase-1-light-theme-and-memory-observability.md) 与 [部署指南](../guides/deployment.md)）。

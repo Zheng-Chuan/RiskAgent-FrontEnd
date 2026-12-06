@@ -18,7 +18,19 @@
 
 ## [Unreleased]
 
-### 新增
+### 新增与变更（2026-12-06，commit `bb53976`）
+
+- **Nginx SSE 与鉴权代理**：更新 [deploy/nginx/default.conf](deploy/nginx/default.conf) 与 [deploy/nginx/entrypoint.sh](deploy/nginx/entrypoint.sh)，为 `location = /api/stream` 禁用缓冲与缓存（`proxy_buffering off`、`proxy_read_timeout 3600s`），并在 `/api/*` 自动注入 `Authorization: Bearer ${RISKAGENT_API_TOKEN}`。
+- **Helm Chart 与 k3s 配置**：更新 [Dockerfile](Dockerfile) 与 [deploy/helm/riskagent-frontend/](deploy/helm/riskagent-frontend/)（新增 `values-k3s.yaml`，升级 `values.yaml` 与 `templates/deployment.yaml` 支持 Traefik Ingress、`riskagent-secrets` Token 注入与 `IfNotPresent` 拉取策略）。
+- **CI 流水线**：更新 [.github/workflows/frontend-ci.yml](.github/workflows/frontend-ci.yml)，在 `quality`（`oxlint`、`npm run build`、`vitest run tests/unit --passWithNoTests`）通过后向 `ghcr.io/zheng-chuan/riskagent-frontend` 构建并推送 `linux/amd64` 镜像。
+
+### 验证与已知缺口（2026-12-06）
+
+- 本地与 CI 验证：`oxlint` 0 错误、`vite build` 通过、`vitest run tests/unit --passWithNoTests` 20/20 通过，GitHub Actions CI 全绿。
+- `volc-ecs` `k3s`（`risk-agent` namespace）联调：受 `ghcr.io` CDN 限速（~17.9 KB/s，且 `ghcr.m.daocloud.io` 403）影响，实际在 ECS 本机构建 `linux/amd64` 镜像并导入 `k3s containerd`；已验证 Traefik Ingress + `risk-agent-ratelimit` + `risk-agent-basicauth` + Nginx Bearer 代理下 `GET /`、`GET /api/agents`、`POST /api/tasks`、`GET /api/stream` 返回 HTTP 200。
+- 延期与未覆盖项：Playwright E2E（`tests/e2e/workspace.real.spec.ts`）尚未针对在线 `k3s` 运行；`chat-store.ts`/`canvas-store.ts` 与 `src/machines/*`（XState）尚未接入 `WorkspacePage`。
+
+### 早期未发布规划记录（2026-07）
 
 - 规划 Zustand 状态管理架构（按领域拆分 Store）
 - 规划 React Flow 专家团可视化画布

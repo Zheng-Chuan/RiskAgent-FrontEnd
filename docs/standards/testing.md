@@ -257,3 +257,5 @@ npx playwright show-report
 ```
 
 编码规范详见 [编码规范](coding-conventions.md)，开发流程详见 [开发流程指南](../guides/development.md)。
+
+> **现状注记 2026-12-06**：当前 `tests/unit/` 下实际存在 5 个单测文件（`riskagent-api.test.ts`、`stores.test.ts`、`use-riskagent-workspace.test.tsx`、`workspace-page.test.tsx`、`workspace-presenters.test.ts`），`npx vitest run tests/unit --passWithNoTests` 共 20/20 用例通过（已纳入 `.github/workflows/frontend-ci.yml`）；`tests/e2e/workspace.real.spec.ts`（Playwright E2E）与 `tests/integration/rest-bff.real.test.ts` 尚未针对在线 `k3s` 环境执行，仍为延期待补项。
