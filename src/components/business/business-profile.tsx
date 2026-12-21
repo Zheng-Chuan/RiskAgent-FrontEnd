@@ -1,50 +1,55 @@
 import { useState } from 'react'
+import core from '@/assets/acceptance.json'
 import snapshot from '@/assets/workbench.json'
 import s from './business-profile.module.css'
 
-const { turns, paths, unverified, fileNdcg, trial } = snapshot.diagnostics
+const { trial } = snapshot.diagnostics
+const { turns, paths, unverified } = snapshot.diagnostics16
+const { fileNdcg } = core
+const decision = core.acceptance.r16
 const projects = ['MultiAgent', 'AgenticRAG', 'MixedRAG'] as const
 type Project = (typeof projects)[number]
-type Metric = (typeof snapshot.profile.r15)[Project][number]
+type Metric = (typeof core.profile.r16)[Project][number]
 function rate(row: Metric) {
   if ('value' in row && row.value !== undefined) return 100 * row.value
   if ('count' in row && row.count !== undefined && row.total) return (100 * row.count) / row.total
   throw Error('核心指标数据缺失')
 }
-const percentage = (row: Metric) => rate(row).toFixed(2) + '%'
+const formatter = new Intl.NumberFormat('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const percentage = (row: Metric) => formatter.format(rate(row)) + '%'
 const sample = (row: Metric) =>
   'value' in row ? row.observations + ' 份' : row.count + ' / ' + row.total
 
 export function CoreSummary() {
-  const all = Object.values(snapshot.profile.r15).flat()
-  const floor = all.filter((metric) => rate(metric) >= 90).length
-  const met = all.filter((metric) => metric.status === 'pass').length
+  const tracked = core.profile.r16.MultiAgent.find((r) => 'MultiAgent.' + r.id === decision.tracked)!
   return (
     <section className={s.summary} aria-label="核心指标进度">
-      <h3>三项业务 · 核心指标</h3>
+      <h3>核心指标 · {decision.passed ? '全部必达项通过' : '尚有 ' + decision.blockers.length + ' 项未达标'}</h3>
       <dl>
         <div>
-          <dt>达到 90%</dt>
-          <dd>{floor} / {all.length}</dd>
+          <dt>通过各自门槛</dt>
+          <dd>{decision.met} / {decision.required}</dd>
         </div>
         <div>
-          <dt>达到各项目标</dt>
-          <dd>{met} / {all.length}</dd>
+          <dt>达到 90% 底线</dt>
+          <dd>{decision.at_least_90} / {decision.required}</dd>
         </div>
       </dl>
-      <p>部分指标要求 95% 或更高，验收仍按各项目标判定。</p>
+      <p>14 项须逐项通过。原有 95%、97% 和 100% 门槛保留。</p>
+      <p>真实任务完成率 {percentage(tracked)}（{sample(tracked)}），单独跟踪。</p>
     </section>
   )
 }
 
 export function BusinessProfile() {
   const [project, setProject] = useState<Project>('MultiAgent')
-  const rows = snapshot.profile.r15[project]
-  const prior = snapshot.profile.r14[project]
+  const rows = core.profile.r16[project]
+  const prior = core.profile.r15[project]
+  const { met, required } = decision.projects[project]
   return (
     <section className={s.panel} aria-label="核心业务指标">
       <div className={s.heading}>
-        <h2>核心业务指标</h2>
+        <h2>核心业务指标 <span className={s.tally}>{met} / {required} 项达标</span></h2>
         <div className={s.projects} role="group" aria-label="业务项目">
           {projects.map((name) => (
             <button key={name} aria-pressed={project === name} onClick={() => setProject(name)}>
@@ -55,22 +60,27 @@ export function BusinessProfile() {
       </div>
       <div className={s.columns} aria-hidden="true">
         <span>指标与目标</span>
-        <span>第十四轮</span>
         <span>第十五轮</span>
+        <span>第十六轮</span>
         <span>百分点</span>
       </div>
       <ul aria-live="polite">
         {rows.map((row, index) => {
+          const tracked = project + '.' + row.id === decision.tracked
           const previous = prior[index]
           const delta = rate(row) - rate(previous)
           const direction = delta > 0 ? 'up' : delta < 0 ? 'down' : 'same'
           return (
             <li key={row.id}>
               <div>
-                <span>{row.label}</span>
-                <small data-pass={row.status === 'pass'}>
-                  目标 {row.target}% · {row.status === 'pass' ? '达标' : '未达标'}
-                </small>
+                <span>{tracked ? '真实任务完成率' : row.label}</span>
+                {tracked ? (
+                  <small>单独跟踪 · 不计入验收</small>
+                ) : (
+                  <small data-pass={row.status === 'pass'}>
+                    目标 {row.target}% · {row.status === 'pass' ? '达标' : '未达标'}
+                  </small>
+                )}
               </div>
               <div>
                 {percentage(previous)}
@@ -89,12 +99,12 @@ export function BusinessProfile() {
       </ul>
       <p className={s.note} aria-live="polite">
         {project === 'MultiAgent' && (
-          <>另测原任务续办，{turns.writes} 次写入、{turns.requests} 次仅申请。独立裁判通过 {turns.joint}/{turns.eligible}，不计入首轮完成。</>
+          <>首轮按全部 45 次计算。另测原任务续办，{turns.writes} 次写入、{turns.requests} 次仅申请。独立裁判通过 {turns.joint}/{turns.eligible}，不计入首轮完成。</>
         )}
         {project === 'MixedRAG' && (
           <>
             分级排序按 200 题、四路排名计算，相同正文只计一次增益。
-            原句证据齐全从 {paths.before}/{paths.total} 升至 {paths.after}/{paths.total}。
+            原句证据齐全 {paths.before}/{paths.total} → {paths.after}/{paths.total}。
             {unverified} 题未核实，仍计入分母。
           </>
         )}
@@ -115,7 +125,7 @@ export function BusinessProfile() {
       {project === 'MixedRAG' && (
         <aside className={s.history} aria-label="历史诊断">
           <span>文件级 nDCG@10</span>
-          <span>{(100 * fileNdcg.r14).toFixed(2)}% → {(100 * fileNdcg.r15).toFixed(2)}%</span>
+          <span>{(100 * fileNdcg.r15).toFixed(2)}% → {(100 * fileNdcg.r16).toFixed(2)}%</span>
           <span>历史诊断 · 不参与验收</span>
         </aside>
       )}

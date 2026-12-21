@@ -1,3 +1,4 @@
+import core from '../../src/assets/acceptance.json' with { type: 'json' }
 import snapshot from '../../src/assets/workbench.json' with { type: 'json' }
 import { expect, test } from '@playwright/test'
 
@@ -16,7 +17,7 @@ test('compare real snapshot counts, filter, export and check a failed import', a
     .locator('tbody')
     .getByRole('button', { name: /MixedRAG.*语义准确/ })
     .click()
-  await expect(page.getByText(/第十四轮 721/)).toBeVisible()
+  await expect(page.getByText(/第十五轮 721/)).toBeVisible()
   await page.getByLabel('验收状态').selectOption('unverified')
   await expect(page.locator('tbody tr')).toHaveCount(3)
   const download = page.waitForEvent('download')
@@ -222,26 +223,37 @@ test('specialist tools keep chat, graph comparisons and same-origin probes', asy
 test('switch the three five-metric panels independently of the release gates', async ({ page }) => {
   await page.goto('/eval')
   const summary = page.getByRole('region', { name: '核心指标进度' })
-  await expect(summary).toContainText('11 / 15')
-  await expect(summary).toContainText('8 / 15')
+  await expect(summary).toContainText('12 / 14')
+  await expect(summary).toContainText('10 / 14')
   const panel = page.getByRole('region', { name: '核心业务指标' })
-  await expect(panel).toContainText('11/12')
+  await expect(summary).toContainText('真实任务完成率 73.33%')
+  await expect(panel).toContainText('10/12')
+  const tracked = panel.getByRole('listitem').filter({ hasText: '真实任务完成率' })
+  await expect(tracked).toContainText('单独跟踪')
+  await expect(tracked).toContainText('33 / 45')
+  await expect(tracked).not.toContainText('达标')
+  const tally = { MultiAgent: '3 / 4', AgenticRAG: '5 / 5', MixedRAG: '2 / 5' }
   for (const name of ['MultiAgent', 'AgenticRAG', 'MixedRAG'] as const) {
     await panel.getByRole('button', { name, exact: true }).click()
     await expect(panel.getByRole('listitem')).toHaveCount(5)
-    for (const row of snapshot.profile.r15[name]) {
+    await expect(panel).toContainText(tally[name] + ' 项达标')
+    for (const row of core.profile.r16[name]) {
+      if (row.id === 'single_turn') continue
       await expect(panel.getByText(row.label, { exact: true })).toBeVisible()
     }
   }
   await expect(panel).toContainText('800 份')
-  await expect(panel).toContainText('673/800')
+  await expect(panel).toContainText('676/800')
+  await expect(panel).toContainText('90.13%')
+  await expect(panel).toContainText('目标 95% · 未达标')
+  await expect(panel).toContainText('目标 97% · 未达标')
   const graded = panel.getByRole('listitem').filter({ hasText: '分级 nDCG@10' })
-  for (const text of ['目标 90% · 未达标', '79.48%', '84.31%', '+4.82']) {
+  for (const text of ['目标 90% · 未达标', '84.31%', '86.59%', '+2.29']) {
     await expect(graded).toContainText(text)
   }
   const history = panel.getByRole('complementary', { name: '历史诊断' })
   await expect(history).toContainText('文件级 nDCG@10')
-  await expect(history).toContainText('63.97% → 59.68%')
+  await expect(history).toContainText('59.68% → 57.62%')
   await expect(history).toContainText('不参与验收')
   await expect(history).not.toContainText(/90%|目标|达标/)
   await expect(panel.getByRole('list')).not.toContainText('文件级')

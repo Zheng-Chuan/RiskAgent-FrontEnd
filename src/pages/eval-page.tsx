@@ -9,8 +9,8 @@ import { LABELS, PROJECTS, projectOf, readReport, score, percent, delta } from '
 import type { Report, Measure } from '@/types/quality'
 import s from './platform.module.css'
 
-const latest = readReport({ metrics: snapshot.r15, passed: false }, snapshot.r15)
-const prior = readReport({ metrics: snapshot.r14, passed: false }, snapshot.r15)
+const latest = readReport({ metrics: snapshot.r16, passed: false }, snapshot.r16)
+const prior = readReport({ metrics: snapshot.r15, passed: false }, snapshot.r16)
 const statuses = { pass: '达标', below_target: '未达标', unverified: '未验证' }
 const highlights = [
   'backend.single_turn',
@@ -70,7 +70,7 @@ export function EvalPage() {
   const group = params.get('project') ?? ''
   const rows = imported ?? latest
   const before = imported ? latest : prior
-  const base = imported ? '第十五轮' : '第十四轮'
+  const base = imported ? '第十六轮' : '第十五轮'
   const keys = Object.keys(statuses) as Array<Measure['status']>
   const summary = keys.map((key) => ({ key, n: order.filter((id) => rows[id].status === key).length }))
   const ids = order.filter(
@@ -90,7 +90,7 @@ export function EvalPage() {
   return (
     <AppShell
       headline="评测中心"
-      subline={(imported ? '本地导入' : '第十五轮开发集') + ' · 对比' + base + '，按各项原始门槛验收。'}
+      subline={(imported ? '本地导入' : '第十六轮开发集') + ' · 对比' + base + '，按各项原始门槛验收。'}
       actions={
         <>
           {imported && (
@@ -125,9 +125,9 @@ export function EvalPage() {
       <div className={s.overview}>
         <section className={s.card}>
           <div className={s.cardHeading}>
-            <h2>验收结果</h2>
+            <h2>原 44 项验收</h2>
             <span className={s.badge} data-status={n === total ? 'pass' : 'below_target'}>
-              {n === total ? '全部通过' : '未通过业务验收'}
+              {n === total ? '全部通过' : '尚未全部达标'}
             </span>
           </div>
           <div className={s.radial}>
@@ -178,7 +178,7 @@ export function EvalPage() {
               ))}
             </div>
           </div>
-          <p className={s.note}>未验证项单列。各项独立判定，不取平均分。</p>
+          <p className={s.note}>保留原始门槛和单轮任务完成率。未验证项单列。</p>
           {!imported && <CoreSummary />}
         </section>
         {!imported ? <BusinessProfile /> : (

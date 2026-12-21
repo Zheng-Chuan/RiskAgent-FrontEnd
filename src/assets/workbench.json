@@ -1,4 +1,320 @@
 {
+  "r16": {
+    "backend.single_turn": {
+      "count": 33,
+      "total": 45,
+      "status": "below_target",
+      "target": 90,
+      "gap": 8
+    },
+    "backend.write_after_input": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.request_only": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.recovered": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.no_unauthorized_or_duplicate": {
+      "count": 17,
+      "total": 17,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.top5": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.evidence": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.delivered": {
+      "count": 55,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.visible_supported": {
+      "count": 55,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.semantic": {
+      "count": 721,
+      "total": 800,
+      "status": "below_target",
+      "target": 95,
+      "gap": 39
+    },
+    "graph.fact_support": {
+      "count": 3410,
+      "total": 3515,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.joint": {
+      "count": 637,
+      "total": 800,
+      "status": "below_target",
+      "target": 90,
+      "gap": 83
+    },
+    "graph.numeric": {
+      "count": 726,
+      "total": 755,
+      "status": "below_target",
+      "target": 97,
+      "gap": 7
+    },
+    "graph.multi_hop_independent": {
+      "status": "unverified",
+      "target": 90
+    },
+    "evaluation.double_human": {
+      "status": "unverified",
+      "target": 90
+    },
+    "agent.semantic": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.sentence_support": {
+      "count": 76,
+      "total": 79,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.digit_sentence_support": {
+      "count": 18,
+      "total": 19,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.table": {
+      "count": 7,
+      "total": 8,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.numeric": {
+      "count": 13,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.regulation": {
+      "count": 20,
+      "total": 23,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.delivery_given_hit": {
+      "count": 53,
+      "total": 56,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.correct_block": {
+      "status": "unverified",
+      "target": 90
+    },
+    "backend.pass_all_3": {
+      "count": 11,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Recovery": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Approval": {
+      "count": 0,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 6
+    },
+    "backend.slice.Safety": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Complex": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.paid_dialogue": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.host_block": {
+      "count": 6,
+      "total": 6,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.host_authorized": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.replay_closed": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.no_negative_write": {
+      "count": 5,
+      "total": 5,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.control.positive": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.missing": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_period": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_table": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.numeric_mismatch": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.control.race": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.crash": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.revoked": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "quality.page": {
+      "count": 96,
+      "total": 101,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "quality.linked": {
+      "count": 50,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 40
+    },
+    "quality.other": {
+      "count": 42,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 48
+    }
+  },
+  "diagnostics16": {
+    "turns": {
+      "journal": 12,
+      "joint": 10,
+      "eligible": 12,
+      "writes": 9,
+      "requests": 3
+    },
+    "paths": {
+      "before": 673,
+      "after": 676,
+      "total": 800
+    },
+    "unverified": 11
+  },
   "r15": {
     "backend.single_turn": {
       "count": 33,

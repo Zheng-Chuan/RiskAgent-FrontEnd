@@ -118,7 +118,33 @@ def export(root):
     diagnostics = dict(fileNdcg=history, trial=trial, turns={k: follow[k] for k in ("journal", "joint", "eligible", "writes", "requests")},
                        paths={k: visible[k] for k in ("before", "after", "total")},
                        unverified=evidence["labels"]["unverified"])
-    return dict(r15=metrics("p0-fifteenth"), diagnostics=diagnostics, r11=metrics("p0-eleventh"), r12=metrics("p0-twelfth"),
+    # Keep R14/R15 and its frozen-pool replay as an independent historical pair.
+    paid = root / "p0-sixteenth-release/paid"
+    core = read(Path(__file__).resolve().parents[1] / "src/assets/acceptance.json")
+    inputs = ("verified-final", "profile", "paired-business", "thresholds")
+    if (core["previous"] != "r15" or core["current"] != "r16"
+            or core["inputs"] != {k: digest((paid / (k + ".json")).read_bytes()) for k in inputs}
+            or core["profile"] != read(paid / "profile.json")):
+        raise ValueError("RiskEval export does not match the completed run")
+    report = read(paid / "paired-business.json")
+    for version, side in (("r15", "previous"), ("r16", "current")):
+        diag = report[side]["diagnostics"]
+        if (core["qrels_sha256"] != diag["qrels_sha256"]
+                or core["fileNdcg"][version] != diag["file_ndcg"]["value"]):
+            raise ValueError("Mismatched paired ranking")
+    followup = read(paid / "turns.json")["followup"]
+    coverage = read(paid / "paths.json")
+    path = coverage["all"]["visible"]
+    if (path["total"] != 800 or path["before"] != visible["after"]
+            or path["after"] - path["before"] != path["gain"] - path["loss"]
+            or followup["writes"] + followup["requests"] != followup["journal"]
+            or not 0 <= followup["joint"] <= followup["journal"] <= followup["eligible"] == 12):
+        raise ValueError("Incomplete diagnostics")
+    diagnostics16 = dict(turns={k: followup[k] for k in diagnostics["turns"]},
+                         paths={k: path[k] for k in diagnostics["paths"]},
+                         unverified=coverage["labels"]["unverified"])
+    return dict(r16=metrics("p0-sixteenth-release"), diagnostics16=diagnostics16,
+                r15=metrics("p0-fifteenth"), diagnostics=diagnostics, r11=metrics("p0-eleventh"), r12=metrics("p0-twelfth"),
                 r13=metrics("p0-thirteenth"), r14=metrics("p0-fourteenth"), profile=profile,
                 release=projection["release"], sources=sources, chunks=stats["chunks"],
                 edges=stats["edges"], outcomes=read(current / "paid/edge-outcomes.json")["summary"],

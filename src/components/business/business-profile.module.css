@@ -174,3 +174,14 @@
   margin: 8px 0;
   line-height: 1.65;
 }
+
+.tally {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.summary p {
+  line-height: 1.55;
+  margin: 6px 0 0;
+}
