@@ -119,15 +119,15 @@ def export(root):
                        paths={k: visible[k] for k in ("before", "after", "total")},
                        unverified=evidence["labels"]["unverified"])
     # Keep R14/R15 and its frozen-pool replay as an independent historical pair.
-    paid = root / "p0-sixteenth-release/paid"
+    paid = root / "p0-seventeenth-verified/paid"
     core = read(Path(__file__).resolve().parents[1] / "src/assets/acceptance.json")
     inputs = ("verified-final", "profile", "paired-business", "thresholds")
-    if (core["previous"] != "r15" or core["current"] != "r16"
+    if (core["previous"] != "r16" or core["current"] != "r17"
             or core["inputs"] != {k: digest((paid / (k + ".json")).read_bytes()) for k in inputs}
             or core["profile"] != read(paid / "profile.json")):
         raise ValueError("RiskEval export does not match the completed run")
     report = read(paid / "paired-business.json")
-    for version, side in (("r15", "previous"), ("r16", "current")):
+    for version, side in (("r16", "previous"), ("r17", "current")):
         diag = report[side]["diagnostics"]
         if (core["qrels_sha256"] != diag["qrels_sha256"]
                 or core["fileNdcg"][version] != diag["file_ndcg"]["value"]):
@@ -135,15 +135,29 @@ def export(root):
     followup = read(paid / "turns.json")["followup"]
     coverage = read(paid / "paths.json")
     path = coverage["all"]["visible"]
-    if (path["total"] != 800 or path["before"] != visible["after"]
+    previous = read(root / "p0-sixteenth-release/paid/paths.json")["all"]["visible"]
+    effects = read(paid / "reading-effects.json")
+    variants = read(paid / "paraphrase-pairs.json")["all"]["retrieval"]
+    if (effects["qrels"] != core["qrels_sha256"] or effects["n"] != 800
+            or effects["difference"]["n"] != 200
+            or effects["better"] + effects["worse"] + effects["unchanged"] != 800
+            or abs(effects["after"] - core["profile"]["r17"]["MixedRAG"][0]["value"]) > 1e-12
+            or abs(100*(effects["after"] - effects["before"]) - effects["difference"]["delta_pp"]) > 1e-8
+            or not 0 <= variants["previous"] <= variants["total"] == 56
+            or not 0 <= variants["current"] <= variants["total"]):
+        raise ValueError("Unverified paired diagnostics")
+    if (path["total"] != 800 or path["before"] != previous["after"]
             or path["after"] - path["before"] != path["gain"] - path["loss"]
             or followup["writes"] + followup["requests"] != followup["journal"]
             or not 0 <= followup["joint"] <= followup["journal"] <= followup["eligible"] == 12):
         raise ValueError("Incomplete diagnostics")
-    diagnostics16 = dict(turns={k: followup[k] for k in diagnostics["turns"]},
+    diagnostics17 = dict(reading={k: effects[k] for k in ("before","after","better","worse","unchanged")},
+                         variants={k: variants[k] for k in ("previous","current","total")},
+                         turns={k: followup[k] for k in diagnostics["turns"]},
                          paths={k: path[k] for k in diagnostics["paths"]},
                          unverified=coverage["labels"]["unverified"])
-    return dict(r16=metrics("p0-sixteenth-release"), diagnostics16=diagnostics16,
+    return dict(r17=metrics("p0-seventeenth-verified"), diagnostics17=diagnostics17,
+                r16=metrics("p0-sixteenth-release"),
                 r15=metrics("p0-fifteenth"), diagnostics=diagnostics, r11=metrics("p0-eleventh"), r12=metrics("p0-twelfth"),
                 r13=metrics("p0-thirteenth"), r14=metrics("p0-fourteenth"), profile=profile,
                 release=projection["release"], sources=sources, chunks=stats["chunks"],

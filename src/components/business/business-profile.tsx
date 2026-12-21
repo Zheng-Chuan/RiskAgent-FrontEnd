@@ -4,12 +4,12 @@ import snapshot from '@/assets/workbench.json'
 import s from './business-profile.module.css'
 
 const { trial } = snapshot.diagnostics
-const { turns, paths, unverified } = snapshot.diagnostics16
+const { turns, paths, unverified, reading, variants } = snapshot.diagnostics17
 const { fileNdcg } = core
-const decision = core.acceptance.r16
+const decision = core.acceptance.r17
 const projects = ['MultiAgent', 'AgenticRAG', 'MixedRAG'] as const
 type Project = (typeof projects)[number]
-type Metric = (typeof core.profile.r16)[Project][number]
+type Metric = (typeof core.profile.r17)[Project][number]
 function rate(row: Metric) {
   if ('value' in row && row.value !== undefined) return 100 * row.value
   if ('count' in row && row.count !== undefined && row.total) return (100 * row.count) / row.total
@@ -21,7 +21,7 @@ const sample = (row: Metric) =>
   'value' in row ? row.observations + ' 份' : row.count + ' / ' + row.total
 
 export function CoreSummary() {
-  const tracked = core.profile.r16.MultiAgent.find((r) => 'MultiAgent.' + r.id === decision.tracked)!
+  const tracked = core.profile.r17.MultiAgent.find((r) => 'MultiAgent.' + r.id === decision.tracked)!
   return (
     <section className={s.summary} aria-label="核心指标进度">
       <h3>核心指标 · {decision.passed ? '全部必达项通过' : '尚有 ' + decision.blockers.length + ' 项未达标'}</h3>
@@ -43,8 +43,8 @@ export function CoreSummary() {
 
 export function BusinessProfile() {
   const [project, setProject] = useState<Project>('MultiAgent')
-  const rows = core.profile.r16[project]
-  const prior = core.profile.r15[project]
+  const rows = core.profile.r17[project]
+  const prior = core.profile.r16[project]
   const { met, required } = decision.projects[project]
   return (
     <section className={s.panel} aria-label="核心业务指标">
@@ -60,8 +60,8 @@ export function BusinessProfile() {
       </div>
       <div className={s.columns} aria-hidden="true">
         <span>指标与目标</span>
-        <span>第十五轮</span>
         <span>第十六轮</span>
+        <span>第十七轮</span>
         <span>百分点</span>
       </div>
       <ul aria-live="polite">
@@ -109,9 +109,19 @@ export function BusinessProfile() {
           </>
         )}
         {project === 'AgenticRAG' && (
-          <>前五命中按原主证据计算。替代来源可支持回答，仍可能漏掉主证据。</>
+          <>原题按主证据计算。另测 {variants.total} 条等价改写，前五命中 {variants.previous} → {variants.current}。改写结果不计入上表。</>
         )}
       </p>
+      {project === 'MixedRAG' && (
+        <details className={s.trial}>
+          <summary>同一候选池内的排序变化</summary>
+          <p>
+            800 份排名按同一套标注核算。选证前 {(reading.before * 100).toFixed(2)}%，
+            选证后 {(reading.after * 100).toFixed(2)}%。其中 {reading.better} 份提高、
+            {reading.worse} 份下降、{reading.unchanged} 份持平。此对照只衡量排序变化。
+          </p>
+        </details>
+      )}
       {project === 'MixedRAG' && (
         <details className={s.trial}>
           <summary>第十六轮 · 排名回放 {(100 * trial.value).toFixed(2)}%</summary>
@@ -125,7 +135,7 @@ export function BusinessProfile() {
       {project === 'MixedRAG' && (
         <aside className={s.history} aria-label="历史诊断">
           <span>文件级 nDCG@10</span>
-          <span>{(100 * fileNdcg.r15).toFixed(2)}% → {(100 * fileNdcg.r16).toFixed(2)}%</span>
+          <span>{(100 * fileNdcg.r16).toFixed(2)}% → {(100 * fileNdcg.r17).toFixed(2)}%</span>
           <span>历史诊断 · 不参与验收</span>
         </aside>
       )}

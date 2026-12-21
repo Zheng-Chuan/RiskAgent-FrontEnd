@@ -1,7 +1,7 @@
 import snapshot from '@/assets/acceptance.json'
 
 describe('published RiskEval snapshot', () => {
-  for (const round of ['r15', 'r16'] as const) {
+  for (const round of ['r16', 'r17'] as const) {
     it(`preserves all five rows per project and every target in ${round}`, () => {
       const decision = snapshot.acceptance[round]
       expect(decision.tracked).toBe('MultiAgent.single_turn')
