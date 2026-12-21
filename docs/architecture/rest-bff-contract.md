@@ -1,6 +1,6 @@
 # REST BFF 接口契约
 
-> RiskAgent-FrontEnd 与 RiskAgent-BackEnd 在 MVP 阶段使用的浏览器友好型接口契约. 本文档约束最小 demo 闭环的请求, 响应和状态映射.
+> RiskAgent-FrontEnd 与 MultiAgent 在 MVP 阶段使用的浏览器友好型接口契约. 本文档约束最小 demo 闭环的请求, 响应和状态映射.
 
 ## 目标
 

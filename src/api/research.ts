@@ -1,3 +1,4 @@
+import { requestTool } from '@/api/tool-request'
 import type { Answer, QueryMode } from '@/types/research'
 import { isRecord } from '@/utils/quality'
 
@@ -66,11 +67,8 @@ export async function queryService(
           top_k: 8,
           ...(!pair && { retrieval_mode: mode, use_graph: mode !== 'wiki' }),
         }
-  if (key && !window.isSecureContext) throw Error('请使用 HTTPS 或本机地址后再填写服务密钥。')
-  const response = await fetch(path, {
+  const response = await requestTool(path, {
     method: 'POST',
-    redirect: 'error',
-    credentials: 'omit',
     signal,
     headers: { 'Content-Type': 'application/json', ...(key && { 'X-API-Key': key }) },
     body: JSON.stringify(body),

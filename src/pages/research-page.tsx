@@ -62,10 +62,22 @@ export function ResearchPage({ graph }: { graph: boolean }) {
           : '检查回答能否追溯到文档、页码和原文片段。'
       }
       actions={
-        <Link className={s.secondary} to={'/eval?project=' + (graph ? 'graph' : 'agent')}>
-          <Icon name="chart" size={16} />
-          查看评测
-        </Link>
+        <>
+          <a
+            className={s.secondary}
+            href={graph ? '/tools/graph/' : '/tools/agentic/'}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Icon name={graph ? 'graph' : 'ask'} size={16} />
+            {graph ? '路径与消融' : '多轮与证据'}
+            <Icon name="link" size={13} />
+          </a>
+          <Link className={s.secondary} to={'/eval?project=' + (graph ? 'graph' : 'agent')}>
+            <Icon name="chart" size={16} />
+            查看评测
+          </Link>
+        </>
       }
     >
       <section className={s.card}>

@@ -1,3 +1,4 @@
+import { multiAgentRoot } from './multiagent-root.mjs'
 import { spawn } from 'node:child_process'
 import { access } from 'node:fs/promises'
 import path from 'node:path'
@@ -8,9 +9,7 @@ import { loadLocalEnvFiles } from './load-local-env.mjs'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const frontendRoot = path.resolve(__dirname, '..')
-const backendRoot = process.env.RISKAGENT_BACKEND_ROOT
-  ? path.resolve(process.env.RISKAGENT_BACKEND_ROOT)
-  : path.resolve(frontendRoot, '../RiskAgent-BackEnd')
+const backendRoot = multiAgentRoot()
 const backendPort = process.env.RISKAGENT_BACKEND_PORT ?? '18080'
 const backendHost = process.env.RISKAGENT_BACKEND_HOST ?? '127.0.0.1'
 const backendBaseUrl = process.env.VITE_API_BASE_URL ?? `http://${backendHost}:${backendPort}`

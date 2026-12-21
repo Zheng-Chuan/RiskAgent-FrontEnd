@@ -1,4 +1,4 @@
-import snapshot from '../../src/assets/workbench.json' with { type: "json" }
+import snapshot from '../../src/assets/workbench.json' with { type: 'json' }
 import { expect, test } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
@@ -161,4 +161,59 @@ test('import valid report and catalog summaries without a network write', async 
   await page.getByText('移除摘要').click()
   await expect(page.getByText('mismatch.txt')).toHaveCount(0)
   expect(writes).toEqual([])
+})
+
+test('MultiAgent labels agree across navigation, workspace and historical reports', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/workspace')
+  const item = page.getByRole('link', { name: /任务执行.*MultiAgent/ })
+  await expect(item).toHaveAttribute('aria-current', 'page')
+  await item.screenshot({ path: testInfo.outputPath('multiagent.png') })
+  await expect(page.locator('header').getByText('MultiAgent', { exact: true })).toBeVisible()
+  await expect(page.getByText('Backend', { exact: true })).toHaveCount(0)
+  await page.getByRole('link', { name: /评测中心/ }).click()
+  await page.getByLabel('项目', { exact: true }).selectOption({ label: 'MultiAgent' })
+  await page
+    .locator('tbody')
+    .getByRole('button', { name: /MultiAgent.*单轮任务完成/ })
+    .click()
+  await expect(page.getByText('backend.single_turn', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: '打开 MultiAgent' }).click()
+  await expect(page).toHaveURL(/\/workspace$/)
+})
+
+test('specialist tools keep chat, graph comparisons and same-origin probes', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.route('**/rag/healthz', (r) => r.fulfill({ json: { status: 'ok' } }))
+  await page.route('**/graph/readyz', (r) => r.fulfill({ json: { status: 'ready', chunks_count: 25 } }))
+  await page.route('**/rag/v1/chat', (r) => r.fulfill({ status: 401, json: {} }))
+  await page.route('**/graph/v1/compare', (r) => r.fulfill({ status: 401, json: {} }))
+  await page.goto('/ask')
+  const agent = page.getByRole('link', { name: '多轮与证据' })
+  await expect(agent).toHaveAttribute('href', '/tools/agentic/')
+  await page.goto('/tools/agentic/')
+  await expect(page.locator('#health-text')).toHaveText('API Healthy')
+  await page.locator('#chat-mode-toggle').check({ force: true })
+  await expect(page.locator('#mode-indicator')).toContainText('/rag/v1/chat')
+  await page.locator('#question-input').fill('测试问答')
+  const chat = page.waitForRequest('**/rag/v1/chat')
+  await page.locator('#submit-btn').click()
+  expect((await chat).postDataJSON().messages).toEqual([{ role: 'user', content: '测试问答' }])
+  await expect(page.locator('#passkey-bar')).toBeVisible()
+  await page.getByRole('link', { name: /返回文档问答/ }).click()
+  await expect(page).toHaveURL(/\/ask$/)
+  await page.goto('/knowledge')
+  await expect(page.getByRole('link', { name: '路径与消融' })).toHaveAttribute('href', '/tools/graph/')
+  await page.goto('/tools/graph/')
+  await expect(page.locator('#status-text')).toContainText('25 切片')
+  await page.locator('#mode-compare-btn').click()
+  await page.locator('#question-input').fill('对比')
+  const pair = page.waitForRequest('**/graph/v1/compare')
+  await page.locator('#submit-btn').click()
+  expect((await pair).postDataJSON().question).toBe('对比')
+  await page.getByRole('link', { name: /返回知识推理/ }).click()
+  await expect(page).toHaveURL(/\/knowledge$/)
+  expect(errors).toEqual([])
 })

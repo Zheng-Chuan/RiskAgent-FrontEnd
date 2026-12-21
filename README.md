@@ -1,6 +1,6 @@
 # RiskAgent-FrontEnd
 
-> 统一风控工作台。任务执行、文档问答、知识推理、语料治理和评测中心共用一套导航。
+> 五个项目的网页代码统一由本仓维护。MultiAgent 负责任务执行，AgenticRAG 负责文档问答，GraphRAG 负责知识推理，RiskData 和 RiskEval 分别提供数据与评测输出。
 
 运行 `npm run dev` 后打开 [评测中心](http://localhost:5173/eval)，可以从第十二轮验收缺口追到知识来源。原有 [任务工作区](http://localhost:5173/workspace) 仍作为默认入口。业务与模型接口需单独连接。语料和评测支持浏览冻结快照、导入只读报告，详见[五项目接入和演示](docs/architecture/unified-workbench.md)。
 
@@ -27,7 +27,7 @@
 | 状态机 | XState | ^5.32.4 | `src/machines/*` 仅骨架定义、尚未接入 `WorkspacePage`（迁移延期） |
 | 路由 | React Router | ^7.18.1 | 任务执行、问答、推理、语料、评测五个页面 |
 | HTTP 通信 | 原生 SSE + Fetch | - | `/api/stream` SSE 实时推送 + REST 轮询兜底 |
-| 测试工具 | Vitest + Playwright | ^4.1.9 / ^1.61.1 | 34 项单元测试和 5 项本机浏览器测试通过，未连接在线 k3s |
+| 测试工具 | Vitest + Playwright | ^4.1.9 / ^1.61.1 | 34 项单元测试和 7 项本机浏览器测试通过，未连接在线 k3s |
 | 包管理 | npm | 10+ | 依赖管理 |
 
 ## 项目架构

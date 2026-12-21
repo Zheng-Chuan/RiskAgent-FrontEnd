@@ -11,7 +11,7 @@
 
 ## 2. 项目定位
 
-把 RiskAgent-FrontEnd 从"多智能体前端骨架和文档原型"升级为"能与 RiskAgent-BackEnd 形成最小业务闭环的前端应用".
+把 RiskAgent-FrontEnd 从"多智能体前端骨架和文档原型"升级为"能与 MultiAgent 形成最小业务闭环的前端应用".
 
 当前阶段坚持两个约束:
 

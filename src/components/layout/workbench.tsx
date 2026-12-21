@@ -1,14 +1,15 @@
 import { useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { Icon } from '@/components/base/icon'
+import { PROJECTS } from '@/utils/quality'
 import s from './workbench.module.css'
 
 const routes = [
-  ['/workspace', 'tasks', '任务执行', 'Backend'],
-  ['/ask', 'ask', '文档问答', 'AgenticRAG'],
-  ['/knowledge', 'graph', '知识推理', 'GraphRAG'],
-  ['/data', 'data', '语料治理', 'RiskData'],
-  ['/eval', 'chart', '评测中心', 'RiskEval'],
+  ['/workspace', 'tasks', '任务执行', PROJECTS.backend[0]],
+  ['/ask', 'ask', '文档问答', PROJECTS.agent[0]],
+  ['/knowledge', 'graph', '知识推理', PROJECTS.graph[0]],
+  ['/data', 'data', '语料治理', PROJECTS.quality[0]],
+  ['/eval', 'chart', '评测中心', PROJECTS.evaluation[0]],
 ] as const
 
 export function Workbench() {
