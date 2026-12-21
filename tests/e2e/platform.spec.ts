@@ -1,0 +1,164 @@
+import snapshot from '../../src/assets/workbench.json' with { type: "json" }
+import { expect, test } from '@playwright/test'
+
+test.beforeEach(async ({ page }) => {
+  await page.route(
+    (url) => url.pathname.startsWith('/api/'),
+    (route) => route.fulfill({ status: 503, body: '' }),
+  )
+  await page.route('**/v1/**', (route) => route.abort())
+})
+
+test('compare real snapshot counts, filter, export and check a failed import', async ({ page }) => {
+  await page.goto('/eval')
+  await expect(page.locator('tbody tr')).toHaveCount(44)
+  await page
+    .locator('tbody')
+    .getByRole('button', { name: /GraphRAG.*语义准确/ })
+    .click()
+  await expect(page.getByText(/第十一轮 677/)).toBeVisible()
+  await page.getByLabel('验收状态').selectOption('unverified')
+  await expect(page.locator('tbody tr')).toHaveCount(3)
+  const download = page.waitForEvent('download')
+  await page.getByText('导出明细').click()
+  expect((await download).suggestedFilename()).toBe('riskeval-filtered.csv')
+  await page
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'input.json', mimeType: 'application/json', buffer: Buffer.from('{}') })
+  await expect(page.getByRole('alert')).toContainText('门槛报告')
+  await expect(page.locator('tbody tr')).toHaveCount(3)
+})
+
+test('use a source topic, request the two services separately, isolate their keys', async ({ page }) => {
+  const sent: string[] = []
+  await page.route('**/rag/v1/ask', (route) => {
+    sent.push(route.request().headers()['x-api-key'])
+    return route.fulfill({ status: 401 })
+  })
+  await page.route('**/graph/v1/compare-wiki', (route) => {
+    sent.push(route.request().headers()['x-api-key'] ?? 'no key')
+    const answer = {
+      answer: '测试响应',
+      citations: [{ chunk_id: 'chunk_A', source: 'page', text: '引用片段' }],
+    }
+    return route.fulfill({ json: { graphrag: answer, llm_wiki: answer } })
+  })
+  await page.goto('/data')
+  await page.getByLabel('搜索资料').fill('复利')
+  await page.locator('article').getByText('文档问答').click()
+  await expect(page.getByLabel('问题', { exact: true })).toHaveValue(/复利/)
+  await page.getByLabel('服务密钥').fill('local-test-only')
+  expect(sent).toEqual([])
+  await page.getByText('提交问题', { exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('401')
+  await page.getByText('带入知识推理').click()
+  await expect(page.getByLabel('服务密钥')).toHaveValue('')
+  await page.getByLabel('检索模式').selectOption('compare')
+  await page.getByText('开始对比').click()
+  await expect(page.getByText('测试响应')).toHaveCount(2)
+  await page.locator('summary').first().click()
+  await expect(page.getByText('引用片段').first()).toBeVisible()
+  expect(sent).toEqual(['local-test-only', 'no key'])
+  await page.getByLabel('搜索 Wiki').fill('var_vs_es')
+  await page.getByRole('button', { name: 'VaR', exact: true }).click()
+  await expect(page.getByText('terms/VaR.txt::chunk_0')).toBeVisible()
+})
+
+test('render all five workspaces within the desktop and mobile viewports', async ({
+  page,
+}, testInfo) => {
+  const exceptions: string[] = []
+  page.on('pageerror', (e) => exceptions.push(e.message))
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const [path, heading] of [
+      ['eval', '评测中心'],
+      ['data', '语料治理'],
+      ['ask', '文档问答'],
+      ['knowledge', '知识推理'],
+      ['workspace', '任务执行'],
+    ]) {
+      await page.goto('/' + path)
+      await expect(page.getByRole('heading', { name: heading, exact: true, level: 1 })).toBeVisible()
+      await page.screenshot({ path: testInfo.outputPath(path + '-' + width + '.png') })
+      expect
+        .soft(await page.locator('body').evaluate((el) => el.scrollWidth), path + ' width')
+        .toBeLessThanOrEqual(width)
+    }
+  }
+  await page.getByRole('button', { name: '项目导航' }).click()
+  await page.getByRole('link', { name: /评测中心/ }).click()
+  await expect(page.getByRole('heading', { name: '评测中心' })).toBeVisible()
+  expect(exceptions).toEqual([])
+})
+
+test('returning to the workspace reads an open task without resubmission', async ({ page }) => {
+  let writes = 0
+  let completed = false
+  await page.route(
+    (url) => url.pathname === '/api/tasks',
+    (route) => {
+      writes++
+      return route.fulfill({ json: { task_id: 'test-1', created_at: 1000, status: 'pending' } })
+    },
+  )
+  await page.route(
+    (url) => url.pathname === '/api/tasks/test-1',
+    (route) =>
+      route.fulfill({
+        json: {
+          id: 'test-1',
+          description: '测试读取',
+          created_at: 1000,
+          updated_at: 2000,
+          status: completed ? 'completed' : 'running',
+          result: completed ? { summary: '结果已核对' } : null,
+        },
+      }),
+  )
+  await page.goto('/')
+  await page.getByTestId('task-description-input').fill('测试读取')
+  await page.getByTestId('submit-task-button').click()
+  await expect(page.getByTestId('active-task-status')).toHaveText('执行中')
+  await page.getByRole('link', { name: /评测中心/ }).click()
+  await expect(page.getByRole('heading', { name: '评测中心' })).toBeVisible()
+  completed = true
+  await page.getByRole('link', { name: /任务执行/ }).click()
+  await expect(page.getByTestId('active-task-status')).toHaveText('已完成')
+  await expect(page.getByTestId('active-task-id')).toContainText('test-1')
+  expect(writes).toBe(1)
+})
+
+test('import valid report and catalog summaries without a network write', async ({ page }) => {
+  const writes: string[] = []
+  page.on('request', (request) => {
+    if (request.method() === 'POST') writes.push(request.url())
+  })
+  const load = async (obj: unknown) =>
+    page.locator('input[type=file]').setInputFiles({
+      name: 'snapshot.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(obj)),
+    })
+  await page.goto('/eval')
+  await load({ passed: false, metrics: snapshot.r11 })
+  await expect(page.getByText('本地导入', { exact: false })).toBeVisible()
+  await page.getByLabel('验收状态').selectOption('pass')
+  await expect(page.locator('tbody tr')).toHaveCount(28)
+  await page.getByText('返回快照').click()
+  await expect(page.locator('tbody tr')).toHaveCount(44)
+  await page.goto('/data')
+  await load({
+    snapshot_id: 'a'.repeat(64),
+    agentic: 2,
+    graph: 3,
+    distinct_content: 5,
+    same_bytes_both: 0,
+    path_conflicts: ['mismatch.txt'],
+  })
+  await page.getByText(/同名异文/).click()
+  await expect(page.getByText('mismatch.txt')).toBeVisible()
+  await page.getByText('移除摘要').click()
+  await expect(page.getByText('mismatch.txt')).toHaveCount(0)
+  expect(writes).toEqual([])
+})

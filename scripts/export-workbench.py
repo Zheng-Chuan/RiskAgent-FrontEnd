@@ -1,0 +1,63 @@
+"""Export only public editorial notes, release metadata and development counts."""
+import hashlib
+import json
+import sqlite3
+import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf8"))
+
+
+def export(root):
+    current = root / "p0-twelfth"
+    assets = current / "assets"
+    projection = read(assets / "projection.json")
+    db = assets / "projection.db"
+    if digest(db.read_bytes()) != projection["db_sha256"]:
+        raise ValueError("Projection digest mismatch")
+    connection = sqlite3.connect(db.as_uri() + "?mode=ro&immutable=1", uri=True)
+    try:
+        sources = connection.execute("SELECT count(DISTINCT source) FROM chunk").fetchone()[0]
+        # Only the page-to-chunk index and relation counts, no original spans.
+        counts = dict(connection.execute("SELECT cid, count(*) FROM edge GROUP BY cid"))
+        pages = {}
+        for name, cid in connection.execute("SELECT name,cid FROM cites ORDER BY name,cid"):
+            pages.setdefault(name, []).append(cid)
+        for name, meta in projection["wiki"].items():
+            if sorted(meta["chunk_ids"]) != pages.get(name, []):
+                raise ValueError("Wiki index mismatch")
+    finally:
+        connection.close()
+    stats = projection["stats"]
+    if sum(counts.values()) != stats["edges"] or len(pages) != stats["pages"]:
+        raise ValueError("Invalid graph counts")
+    notes = []
+    for line in (current / "supplemental.jsonl").read_text(encoding="utf8").splitlines():
+        row = json.loads(line)
+        if (row["kind"] != "editorial_synthesis" or not row["chunk_id"].startswith("supplement/")
+                or digest(row["text"].encode()) != row["sha256"] or not row["provenance"]
+                or not all(urlsplit(u).scheme == "https" and urlsplit(u).hostname for u in row["provenance"])):
+            raise ValueError("Invalid editorial note")
+        notes.append({k: row[k] for k in ("chunk_id", "text", "provenance", "sha256")})
+    def metrics(folder):
+        items = read(root / folder / "paid/thresholds.json")["metrics"]
+        return {key: {k: row[k] for k in ("count", "total", "status", "target", "gap") if k in row}
+                for key, row in items.items()}
+    return dict(r11=metrics("p0-eleventh"), r12=metrics("p0-twelfth"),
+                release=projection["release"], sources=sources, chunks=stats["chunks"],
+                edges=stats["edges"], outcomes=read(current / "paid/edge-outcomes.json")["summary"],
+                pages=[dict(name=name, chunks=[dict(id=cid, edges=counts.get(cid, 0)) for cid in ids])
+                       for name, ids in pages.items()], notes=notes)
+
+
+if __name__ == "__main__":
+    target = Path(__file__).resolve().parents[1] / "src/assets/workbench.json"
+    snapshot = export(Path(sys.argv[1]).resolve())
+    target.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf8")

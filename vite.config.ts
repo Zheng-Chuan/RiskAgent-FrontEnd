@@ -14,6 +14,16 @@ export default defineConfig(() => {
     },
     server: {
       proxy: {
+        '/rag/v1/': {
+          target: process.env.RAG_PROXY_TARGET ?? 'http://127.0.0.1:8001',
+          changeOrigin: true,
+          rewrite: (path) => path.slice(4),
+        },
+        '/graph/v1/': {
+          target: process.env.GRAPH_PROXY_TARGET ?? 'http://127.0.0.1:8000',
+          changeOrigin: true,
+          rewrite: (path) => path.slice(6),
+        },
         '/api': {
           target: apiProxyTarget,
           changeOrigin: true,

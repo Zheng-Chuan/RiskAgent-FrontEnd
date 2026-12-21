@@ -13,6 +13,7 @@
     "test:integration:rest": "vitest run tests/integration/rest-bff.real.test.ts",
     "test:integration:rest:local": "node ./scripts/run-real-rest-integration.mjs",
     "test:coverage": "vitest run --coverage",
+    "test:platform": "playwright test --config playwright.platform.config.ts",
     "test:e2e": "playwright test",
     "test:e2e:workspace": "playwright test tests/e2e/workspace.real.spec.ts",
     "test:e2e:workspace:k8s": "node ./scripts/run-k8s-workspace-e2e.mjs"

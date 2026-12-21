@@ -1,6 +1,8 @@
 # RiskAgent-FrontEnd
 
-> RiskAgent 多智能体风控协作平台前端（与 `RiskAgent-BackEnd` 双应用协同），实现任务提交、SSE 实时事件流、TaskGraph DAG 可视化与结构化记忆观察工作台。
+> 统一风控工作台。任务执行、文档问答、知识推理、语料治理和评测中心共用一套导航。
+
+运行 `npm run dev` 后打开 [评测中心](http://localhost:5173/eval)，可以从第十二轮验收缺口追到知识来源。原有 [任务工作区](http://localhost:5173/workspace) 仍作为默认入口。业务与模型接口需单独连接。语料和评测支持浏览冻结快照、导入只读报告，详见[五项目接入和演示](docs/architecture/unified-workbench.md)。
 
 ## 核心特性
 
@@ -23,9 +25,9 @@
 | 状态管理 | Zustand | ^5.0.14 | `task-store` / `agent-store` 已接入工作台；`chat-store` / `canvas-store` 仍为骨架、迁移延期 |
 | 画布可视化 | React Flow (`@xyflow/react`) | ^12.11.1 | 已接入 `WorkspaceCanvas` 展示 TaskGraph DAG |
 | 状态机 | XState | ^5.32.4 | `src/machines/*` 仅骨架定义、尚未接入 `WorkspacePage`（迁移延期） |
-| 路由 | React Router | ^7.18.1 | 已接入 `/` 与 `/workspace` 路由 |
+| 路由 | React Router | ^7.18.1 | 任务执行、问答、推理、语料、评测五个页面 |
 | HTTP 通信 | 原生 SSE + Fetch | - | `/api/stream` SSE 实时推送 + REST 轮询兜底 |
-| 测试工具 | Vitest + Playwright | ^4.1.9 / ^1.61.1 | Vitest 单元测试 20/20 通过；Playwright E2E 暂未对在线 k3s 执行 |
+| 测试工具 | Vitest + Playwright | ^4.1.9 / ^1.61.1 | 34 项单元测试和 5 项本机浏览器测试通过，未连接在线 k3s |
 | 包管理 | npm | 10+ | 依赖管理 |
 
 ## 项目架构
@@ -81,14 +83,17 @@ npm run build
 # 预览生产构建
 npm run preview
 
-# 运行单元测试（当前 5 个单测文件，20/20 通过）
+# 运行单元测试
 npm run test:unit
+
+# 工作台交互测试，需要 Playwright Chromium
+npm run test:platform
 
 # 代码检查
 npm run lint
 ```
 
-## 当前交付、CI 与 k3s 部署现状（2026-12-06）
+## 原任务页的历史部署记录（2026-12-06）
 
 - **已落地前端能力**：主入口 `/` 与 `/workspace` 渲染 `WorkspacePage`（`useRiskAgentWorkspace`），已接入 `POST /api/tasks`、`GET /api/tasks/{task_id}`、`GET /api/agents`、`GET /api/memory`、`GET /api/tasks/{task_id}/graph` 与 `GET /api/stream`（SSE 实时推送 + 轮询兜底）、React Flow TaskGraph DAG 画布及公共/私有记忆分组面板。
 - **部署与代理配置（commit `bb53976`）**：
