@@ -4,7 +4,7 @@ import { isRecord } from '@/utils/quality'
 
 const names = {
   ask: 'AgenticRAG',
-  graph: 'GraphRAG',
+  graph: 'MixedRAG',
   wiki: 'LLM Wiki',
   adaptive: '自适应检索',
   compare: '双路对比',

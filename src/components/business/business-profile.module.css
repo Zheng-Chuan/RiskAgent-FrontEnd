@@ -1,0 +1,114 @@
+.panel {
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.heading h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+.projects {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #eef3f6;
+}
+.projects button {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 7px;
+  color: #4d6474;
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
+}
+.projects button:hover {
+  color: #006858;
+}
+.projects button[aria-pressed='true'] {
+  background: #fff;
+  color: #007260;
+  box-shadow: 0 1px 4px #10293418;
+}
+.panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.columns,
+.panel li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) 1fr 1fr 0.8fr;
+  gap: 6px;
+  align-items: center;
+  text-align: right;
+  padding: 9px 0;
+}
+.columns span:first-child,
+.panel li div:first-child {
+  text-align: left;
+}
+.panel li {
+  border-top: 1px solid var(--line);
+}
+.columns,
+.panel p,
+.panel small,
+.panel [data-change='same'] {
+  color: var(--muted);
+  font-size: 12px;
+}
+.panel small {
+  display: block;
+  margin-top: 3px;
+}
+.panel p {
+  margin: 8px 0 0;
+}
+.panel [data-change='up'],
+.panel [data-pass='true'] {
+  color: #00735f;
+}
+.panel [data-change='down'],
+.panel [data-pass='false'] {
+  color: #a64e17;
+}
+@media (max-width: 680px) {
+  .panel {
+    padding: 16px 12px;
+    font-size: 12px;
+  }
+  .panel small,
+  .columns {
+    font-size: 11px;
+  }
+  .projects {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .projects button {
+    flex: 1;
+    padding: 8px 2px;
+    font-size: 11px;
+  }
+  .panel li,
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 60px 60px 45px;
+    gap: 4px;
+  }
+}

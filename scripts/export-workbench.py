@@ -50,7 +50,38 @@ def export(root):
         items = read(root / folder / "paid/thresholds.json")["metrics"]
         return {key: {k: row[k] for k in ("count", "total", "status", "target", "gap") if k in row}
                 for key, row in items.items()}
+    profile = read(root / "p0-fourteenth/paid/profile.json")
+    projects = {"MultiAgent", "AgenticRAG", "MixedRAG"}
+    if set(profile) != {"r13", "r14"}:
+        raise ValueError("Unexpected business profile rounds")
+    for version, panel in profile.items():
+        if set(panel) != projects:
+            raise ValueError("Unexpected business profile projects")
+        for project, items in panel.items():
+            if len(items) != 5 or len({x["id"] for x in items}) != 5:
+                raise ValueError("Each project needs five distinct metrics")
+            for x in items:
+                if not 90 <= x["target"] <= 100:
+                    raise ValueError("Invalid target")
+                if x["id"] == "ndcg":
+                    if x["observations"] != 800 or not 0 <= x["value"] <= 1:
+                        raise ValueError("Invalid ranking sample")
+                    passed = x["value"] * 100 >= x["target"]
+                else:
+                    if not 0 <= x["count"] <= x["total"] or not x["total"]:
+                        raise ValueError("Invalid sample")
+                    passed = x["count"] * 100 >= x["target"] * x["total"]
+                if x["status"] != ("pass" if passed else "below_target"):
+                    raise ValueError("Inconsistent verdict")
+            panel[project] = [{k: item[k] for k in ("id", "label", "status", "target", "count",
+                                "total", "value", "observations") if k in item} for item in items]
+    for project in projects:
+        def spec(version):
+            return [(x["id"], x["label"], x["target"]) for x in profile[version][project]]
+        if spec("r13") != spec("r14"):
+            raise ValueError("Different metric definitions")
     return dict(r11=metrics("p0-eleventh"), r12=metrics("p0-twelfth"),
+                r13=metrics("p0-thirteenth"), r14=metrics("p0-fourteenth"), profile=profile,
                 release=projection["release"], sources=sources, chunks=stats["chunks"],
                 edges=stats["edges"], outcomes=read(current / "paid/edge-outcomes.json")["summary"],
                 pages=[dict(name=name, chunks=[dict(id=cid, edges=counts.get(cid, 0)) for cid in ids])

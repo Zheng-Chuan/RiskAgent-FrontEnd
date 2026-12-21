@@ -3,7 +3,7 @@ import type { Catalog, Measure, Report } from '@/types/quality'
 export const PROJECTS = {
   backend: ['MultiAgent', '/workspace'],
   agent: ['AgenticRAG', '/ask'],
-  graph: ['GraphRAG', '/knowledge'],
+  graph: ['MixedRAG', '/knowledge'],
   quality: ['RiskData', '/data'],
   evaluation: ['RiskEval', '/eval'],
 }

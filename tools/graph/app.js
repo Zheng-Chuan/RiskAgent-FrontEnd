@@ -567,7 +567,7 @@ import { requestTool } from "../../src/api/tool-request.ts";
 
     el.wikiDiffJaccardBadge.textContent = `原文上下文 Jaccard: ${diff.context_chunks_jaccard ?? "-"} (共享 ${diff.shared_chunks_count ?? 0})`;
     renderMetrics(el.wikiDiffMetricsGrid, [
-      { label: "GraphRAG 耗时", value: `${gMetrics.duration_ms ?? 0} ms` },
+      { label: "MixedRAG 耗时", value: `${gMetrics.duration_ms ?? 0} ms` },
       { label: "LLM Wiki 耗时", value: `${wMetrics.duration_ms ?? 0} ms` },
       { label: "Token (Graph / Wiki)", value: `${gMetrics.token_usage?.total ?? 0} / ${wMetrics.token_usage?.total ?? 0}` },
       { label: "仅 Graph / 仅 Wiki 切片", value: `${(diff.only_in_graphrag || []).length} / ${(diff.only_in_llm_wiki || []).length}` },
@@ -605,7 +605,7 @@ import { requestTool } from "../../src/api/tool-request.ts";
           <div class="citation-card ${isOnly ? "highlighted" : ""}" data-chunk-id="${escapeHtml(c.chunk_id)}">
             <div class="citation-head">
               <span class="citation-id">${escapeHtml(c.chunk_id)}</span>
-              <span class="badge ${isOnly ? "badge-accent" : "badge-muted"}">${isOnly ? "仅 GraphRAG" : escapeHtml(c.retrieval_type)}</span>
+              <span class="badge ${isOnly ? "badge-accent" : "badge-muted"}">${isOnly ? "仅 MixedRAG" : escapeHtml(c.retrieval_type)}</span>
             </div>
             <div class="citation-text">${escapeHtml((c.text || "").slice(0, 260))}</div>
           </div>`;

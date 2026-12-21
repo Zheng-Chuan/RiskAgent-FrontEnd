@@ -73,7 +73,7 @@ export function DataPage() {
           </div>
           <p className={s.note}>导入快照 {catalog.snapshot_id} · 与下方第十二轮快照分开统计</p>
           <p>
-            AgenticRAG {catalog.agentic} 份 · GraphRAG {catalog.graph} 份 · 去重后{' '}
+            AgenticRAG {catalog.agentic} 份 · MixedRAG {catalog.graph} 份 · 去重后{' '}
             {catalog.distinct_content} 份 · 跨库同内容 {catalog.same_bytes_both} 份
           </p>
           <details>

@@ -2,14 +2,15 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import snapshot from '@/assets/workbench.json'
 import { Icon } from '@/components/base/icon'
+import { BusinessProfile } from '@/components/business/business-profile'
 import { ReportInput } from '@/components/business/report-input'
 import { AppShell } from '@/components/layout/app-shell'
 import { LABELS, PROJECTS, projectOf, readReport, score, percent, delta } from '@/utils/quality'
 import type { Report, Measure } from '@/types/quality'
 import s from './platform.module.css'
 
-const latest = readReport({ metrics: snapshot.r12, passed: false }, snapshot.r12)
-const prior = readReport({ metrics: snapshot.r11, passed: false }, snapshot.r12)
+const latest = readReport({ metrics: snapshot.r14, passed: false }, snapshot.r14)
+const prior = readReport({ metrics: snapshot.r13, passed: false }, snapshot.r14)
 const statuses = { pass: '达标', below_target: '未达标', unverified: '未验证' }
 const highlights = [
   'backend.single_turn',
@@ -69,7 +70,7 @@ export function EvalPage() {
   const group = params.get('project') ?? ''
   const rows = imported ?? latest
   const before = imported ? latest : prior
-  const base = imported ? '第十二轮' : '第十一轮'
+  const base = imported ? '第十四轮' : '第十三轮'
   const keys = Object.keys(statuses) as Array<Measure['status']>
   const summary = keys.map((key) => ({ key, n: order.filter((id) => rows[id].status === key).length }))
   const ids = order.filter(
@@ -89,7 +90,7 @@ export function EvalPage() {
   return (
     <AppShell
       headline="评测中心"
-      subline={(imported ? '本地导入' : '第十二轮开发集') + ' · 对比' + base + '，按各项原始门槛验收。'}
+      subline={(imported ? '本地导入' : '第十四轮开发集') + ' · 对比' + base + '，按各项原始门槛验收。'}
       actions={
         <>
           {imported && (
@@ -126,7 +127,7 @@ export function EvalPage() {
           <div className={s.cardHeading}>
             <h2>验收结果</h2>
             <span className={s.badge} data-status={n === total ? 'pass' : 'below_target'}>
-              {n === total ? '全部通过' : '暂缓发布'}
+              {n === total ? '全部通过' : '未通过业务验收'}
             </span>
           </div>
           <div className={s.radial}>
@@ -179,37 +180,39 @@ export function EvalPage() {
           </div>
           <p className={s.note}>未验证项单列。各项独立判定，不取平均分。</p>
         </section>
-        <section className={s.card}>
-          <div className={s.cardHeading}>
-            <h2>核心业务指标</h2>
-            <span className={s.note}>竖线为门槛 · 变化单位为百分点</span>
-          </div>
-          <div className={s.bars}>
-            {highlights.map((id) => (
-              <button
-                key={id}
-                onClick={() => {
-                  reset()
-                  setQuery(id)
-                  setSelected(id)
-                }}
-              >
-                <span>
-                  <small>{projectOf(id)[0]}</small>
-                  {LABELS[id]}
-                </span>
-                <span className={s.track}>
-                  <i
-                    style={{ width: (score(rows[id]) ?? 0) + '%', background: tones[rows[id].status] }}
-                  />
-                  <b style={{ left: rows[id].target + '%' }} />
-                </span>
-                <strong>{percent(rows[id])}</strong>
-                <Change value={delta(rows[id], before[id])} />
-              </button>
-            ))}
-          </div>
-        </section>
+        {!imported ? <BusinessProfile /> : (
+          <section className={s.card}>
+            <div className={s.cardHeading}>
+              <h2>导入报告重点指标</h2>
+              <span className={s.note}>竖线为门槛 · 变化单位为百分点</span>
+            </div>
+            <div className={s.bars}>
+              {highlights.map((id) => (
+                <button
+                  key={id}
+                  onClick={() => {
+                    reset()
+                    setQuery(id)
+                    setSelected(id)
+                  }}
+                >
+                  <span>
+                    <small>{projectOf(id)[0]}</small>
+                    {LABELS[id]}
+                  </span>
+                  <span className={s.track}>
+                    <i
+                      style={{ width: (score(rows[id]) ?? 0) + '%', background: tones[rows[id].status] }}
+                    />
+                    <b style={{ left: rows[id].target + '%' }} />
+                  </span>
+                  <strong>{percent(rows[id])}</strong>
+                  <Change value={delta(rows[id], before[id])} />
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
       <section className={s.card}>
         <div className={s.cardHeading}>
