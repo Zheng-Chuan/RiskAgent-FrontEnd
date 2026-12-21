@@ -2,7 +2,7 @@ import { useState } from 'react'
 import snapshot from '@/assets/workbench.json'
 import s from './business-profile.module.css'
 
-const { turns, paths, unverified } = snapshot.diagnostics
+const { turns, paths, unverified, fileNdcg, trial } = snapshot.diagnostics
 const projects = ['MultiAgent', 'AgenticRAG', 'MixedRAG'] as const
 type Project = (typeof projects)[number]
 type Metric = (typeof snapshot.profile.r15)[Project][number]
@@ -92,12 +92,33 @@ export function BusinessProfile() {
           <>另测原任务续办，{turns.writes} 次写入、{turns.requests} 次仅申请。独立裁判通过 {turns.joint}/{turns.eligible}，不计入首轮完成。</>
         )}
         {project === 'MixedRAG' && (
-          <>原句证据齐全从 {paths.before}/{paths.total} 升至 {paths.after}/{paths.total}。{unverified} 题未核实，仍计入分母。排序沿用原标。</>
+          <>
+            分级排序按 200 题、四路排名计算，相同正文只计一次增益。
+            原句证据齐全从 {paths.before}/{paths.total} 升至 {paths.after}/{paths.total}。
+            {unverified} 题未核实，仍计入分母。
+          </>
         )}
         {project === 'AgenticRAG' && (
           <>前五命中按原主证据计算。替代来源可支持回答，仍可能漏掉主证据。</>
         )}
       </p>
+      {project === 'MixedRAG' && (
+        <details className={s.trial}>
+          <summary>第十六轮 · 排名回放 {(100 * trial.value).toFixed(2)}%</summary>
+          <p>
+            固定第十五轮候选池，按原重排顺序去重并补位。重复位置由 {trial.priorDuplicates} 个降至{' '}
+            {trial.duplicates} 个，{trial.empty} 个空位计零。必要原句齐全 {trial.visible}/{paths.total}，
+            新增 {trial.gain} 份、丢失 {trial.loss} 份。未重新生成回答，未计入上表。
+          </p>
+        </details>
+      )}
+      {project === 'MixedRAG' && (
+        <aside className={s.history} aria-label="历史诊断">
+          <span>文件级 nDCG@10</span>
+          <span>{(100 * fileNdcg.r14).toFixed(2)}% → {(100 * fileNdcg.r15).toFixed(2)}%</span>
+          <span>历史诊断 · 不参与验收</span>
+        </aside>
+      )}
     </section>
   )
 }

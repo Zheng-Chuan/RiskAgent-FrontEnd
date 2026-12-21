@@ -50,23 +50,40 @@ def export(root):
         items = read(root / folder / "paid/thresholds.json")["metrics"]
         return {key: {k: row[k] for k in ("count", "total", "status", "target", "gap") if k in row}
                 for key, row in items.items()}
-    profile = read(root / "p0-fifteenth/paid/profile.json")
+    current_profile = root / "p0-sixteenth/paid"
+    profile = read(current_profile / "profile.json")
+    audit = read(current_profile / "ranking-diagnostic.json")
+    if (set(audit) != {"r14", "r15"} or not audit["r14"]["qrels_sha256"]
+            or audit["r14"]["qrels_sha256"] != audit["r15"]["qrels_sha256"]):
+        raise ValueError("Different labels for paired rankings")
+    history = {}
+    for version, record in audit.items():
+        diagnostic = record["file_ndcg"]
+        if (set(diagnostic) != {"value", "observations"} or diagnostic["observations"] != 800
+                or type(diagnostic["value"]) not in (int, float) or not 0 <= diagnostic["value"] <= 1):
+            raise ValueError("Invalid file-level diagnostic")
+        history[version] = diagnostic["value"]
     projects = {"MultiAgent", "AgenticRAG", "MixedRAG"}
     if set(profile) != {"r14", "r15"}:
         raise ValueError("Unexpected business profile rounds")
     for version, panel in profile.items():
         if set(panel) != projects:
             raise ValueError("Unexpected business profile projects")
+        if [x["id"] for x in panel["MixedRAG"]] != [
+                "graded_ndcg", "semantic", "reasoning", "qualitative", "numeric"]:
+            raise ValueError("Unexpected MixedRAG profile")
         for project, items in panel.items():
             if len(items) != 5 or len({x["id"] for x in items}) != 5:
                 raise ValueError("Each project needs five distinct metrics")
             for x in items:
                 if not 90 <= x["target"] <= 100:
                     raise ValueError("Invalid target")
-                if x["id"] == "ndcg":
-                    if x["observations"] != 800 or not 0 <= x["value"] <= 1:
+                if x["id"] == "graded_ndcg":
+                    if (project != "MixedRAG" or x["target"] != 90 or x["label"] != "分级 nDCG@10"
+                            or x["observations"] != 800 or type(x["value"]) not in (int, float)
+                            or not 0 <= x["value"] <= 1):
                         raise ValueError("Invalid ranking sample")
-                    passed = x["value"] * 100 >= x["target"]
+                    passed = x["value"] >= x["target"] / 100
                 else:
                     if not 0 <= x["count"] <= x["total"] or not x["total"]:
                         raise ValueError("Invalid sample")
@@ -86,7 +103,19 @@ def export(root):
     if (visible["total"] != 800 or visible["after"] - visible["before"] != visible["gain"] - visible["loss"]
             or not 0 <= follow["joint"] <= follow["journal"] <= follow["eligible"] == 12):
         raise ValueError("Invalid diagnostic sample")
-    diagnostics = dict(turns={k: follow[k] for k in ("journal", "joint", "eligible", "writes", "requests")},
+    replay = read(current_profile / "selection.json")
+    all_rows = replay["all"]
+    baseline, picked = all_rows["r15"], all_rows[replay["chosen"]]
+    core = profile["r15"]["MixedRAG"][0]
+    if (replay["chosen"] != "refill" or all_rows["n"] != core["observations"]
+            or abs(baseline["value"] - core["value"]) > 1e-12
+            or baseline["visible"] != visible["after"] or not 0 <= picked["value"] <= 1
+            or picked["visible"] != baseline["visible"] + picked["gain"] - picked["loss"]
+            or not 0 <= picked["visible"] <= all_rows["n"] or picked["duplicates"] != 0):
+        raise ValueError("Inconsistent frozen ranking replay")
+    trial = {key: picked[key] for key in ("value", "visible", "gain", "loss", "duplicates", "empty")}
+    trial["priorDuplicates"] = baseline["duplicates"]
+    diagnostics = dict(fileNdcg=history, trial=trial, turns={k: follow[k] for k in ("journal", "joint", "eligible", "writes", "requests")},
                        paths={k: visible[k] for k in ("before", "after", "total")},
                        unverified=evidence["labels"]["unverified"])
     return dict(r15=metrics("p0-fifteenth"), diagnostics=diagnostics, r11=metrics("p0-eleventh"), r12=metrics("p0-twelfth"),

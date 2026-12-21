@@ -301,6 +301,19 @@
     }
   },
   "diagnostics": {
+    "fileNdcg": {
+      "r14": 0.6396898379393786,
+      "r15": 0.5967528534841434
+    },
+    "trial": {
+      "value": 0.8637432842764713,
+      "visible": 673,
+      "gain": 6,
+      "loss": 6,
+      "duplicates": 0,
+      "empty": 15,
+      "priorDuplicates": 537
+    },
     "turns": {
       "journal": 12,
       "joint": 11,
@@ -1607,11 +1620,11 @@
       ],
       "MixedRAG": [
         {
-          "id": "ndcg",
-          "label": "证据排序 nDCG@10",
+          "id": "graded_ndcg",
+          "label": "分级 nDCG@10",
           "status": "below_target",
           "target": 90,
-          "value": 0.6396898379393786,
+          "value": 0.794847901389776,
           "observations": 800
         },
         {
@@ -1735,11 +1748,11 @@
       ],
       "MixedRAG": [
         {
-          "id": "ndcg",
-          "label": "证据排序 nDCG@10",
+          "id": "graded_ndcg",
+          "label": "分级 nDCG@10",
           "status": "below_target",
           "target": 90,
-          "value": 0.5967528534841434,
+          "value": 0.8430601777280683,
           "observations": 800
         },
         {

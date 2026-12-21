@@ -235,5 +235,27 @@ test('switch the three five-metric panels independently of the release gates', a
   }
   await expect(panel).toContainText('800 份')
   await expect(panel).toContainText('673/800')
+  const graded = panel.getByRole('listitem').filter({ hasText: '分级 nDCG@10' })
+  for (const text of ['目标 90% · 未达标', '79.48%', '84.31%', '+4.82']) {
+    await expect(graded).toContainText(text)
+  }
+  const history = panel.getByRole('complementary', { name: '历史诊断' })
+  await expect(history).toContainText('文件级 nDCG@10')
+  await expect(history).toContainText('63.97% → 59.68%')
+  await expect(history).toContainText('不参与验收')
+  await expect(history).not.toContainText(/90%|目标|达标/)
+  await expect(panel.getByRole('list')).not.toContainText('文件级')
+  const replay = panel.getByText('第十六轮 · 排名回放 86.37%')
+  await replay.click()
+  await expect(panel.getByText(/未重新生成回答/)).toBeVisible()
+  await expect(panel.getByRole('list')).not.toContainText('86.37%')
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 920 })
+    await expect(history).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    await panel.screenshot({ path: test.info().outputPath('graded-' + width + '.png') })
+  }
+  await panel.getByRole('button', { name: 'MultiAgent', exact: true }).click()
+  await expect(history).toHaveCount(0)
   await expect(page.locator('tbody tr')).toHaveCount(44)
 })
