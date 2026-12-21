@@ -18,32 +18,32 @@
 .heading h2 {
   margin: 0;
   font-size: 17px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .projects {
   display: flex;
   gap: 3px;
   padding: 3px;
-  border-radius: 9px;
-  background: #eef3f6;
+  border-radius: 99px;
+  background: #f4f4f4;
 }
 .projects button {
   padding: 7px 10px;
   border: 0;
-  border-radius: 7px;
-  color: #4d6474;
+  border-radius: 99px;
+  color: #575757;
   font-size: 12px;
   font-weight: 600;
   background: transparent;
   cursor: pointer;
 }
 .projects button:hover {
-  color: #006858;
+  color: var(--ink);
 }
 .projects button[aria-pressed='true'] {
   background: #fff;
-  color: #007260;
-  box-shadow: 0 1px 4px #10293418;
+  color: var(--ink);
+  box-shadow: 0 1px 4px #00000016;
 }
 .panel ul {
   margin: 0;
@@ -111,4 +111,38 @@
     grid-template-columns: minmax(0, 1fr) 60px 60px 45px;
     gap: 4px;
   }
+}
+
+.panel .note {
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #f7f7f7;
+  line-height: 1.7;
+  color: #525252;
+}
+
+.summary {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.summary h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.summary dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 42px;
+  margin: 14px 0 12px;
+}
+.summary dd {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 550;
+}
+.summary dt,
+.summary p {
+  color: var(--muted);
+  font-size: 12px;
 }

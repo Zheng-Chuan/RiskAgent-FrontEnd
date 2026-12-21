@@ -4,7 +4,6 @@
   border-radius: 14px;
   min-width: 0;
   padding: 22px 24px;
-  box-shadow: 0 2px 4px #1a304204;
   overflow-wrap: anywhere;
 }
 .card + .card,
@@ -64,7 +63,7 @@
 .search,
 .tools select {
   border-radius: 8px;
-  border: 1px solid #d6dfe6;
+  border: 1px solid #d9d9d9;
   background: white;
   min-height: 37px;
   padding: 7px 13px;
@@ -75,21 +74,23 @@
 }
 button.primary,
 a.primary {
+  border-radius: 100px;
   background: var(--brand);
   border-color: var(--brand);
   color: white;
 }
 button.primary:hover,
 a.primary:hover {
-  background: #006353;
+  background: #393939;
 }
 a.secondary,
 button.secondary {
+  border-radius: 100px;
   color: var(--ink);
 }
 .secondary:hover,
 .tools select:hover {
-  border-color: #7f9f9d;
+  border-color: #999;
 }
 .tools select {
   padding-right: 7px;
@@ -152,8 +153,8 @@ a.text:hover {
   font-weight: 540;
   padding: 4px 9px;
   border-radius: 6px;
-  color: #54667b;
-  background: #edf2f7;
+  color: #585858;
+  background: #f2f2f2;
 }
 .badge[data-status]::before {
   content: '';
@@ -219,7 +220,7 @@ a.text:hover {
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #486076;
+  color: #414141;
 }
 .legend button {
   padding: 5px;
@@ -229,7 +230,7 @@ a.text:hover {
 .legend button[aria-pressed='true'],
 .bars button:hover,
 .example:hover {
-  background: #f2f7f8;
+  background: #f3f3f3;
 }
 .legend i,
 .bucket i {
@@ -276,7 +277,7 @@ a.text:hover {
   height: 9px;
   border-radius: 3px;
   position: relative;
-  background: #edf1f5;
+  background: #eee;
 }
 .track i {
   display: block;
@@ -288,10 +289,10 @@ a.text:hover {
   width: 2px;
   top: -3px;
   bottom: -3px;
-  background: #2e4053;
+  background: #363636;
 }
 .up {
-  color: var(--brand);
+  color: #087354;
 }
 .down {
   color: #b45828;
@@ -313,7 +314,7 @@ a.text:hover {
   border-top: 1px solid #e9eef1;
 }
 .tableWrap th {
-  background: #f7f9fb;
+  background: #fafafa;
   color: var(--muted);
   font-weight: 500;
   padding-block: 11px;
@@ -328,7 +329,7 @@ a.text:hover {
   padding-right: 24px;
 }
 .tableWrap tr:hover {
-  background: #fbfdfd;
+  background: #fafafa;
 }
 .tableWrap td strong {
   font-weight: 600;
@@ -349,7 +350,7 @@ a.text:hover {
   transform: rotate(90deg);
 }
 .detail {
-  background: #f6faf9;
+  background: #f7f7f7;
   white-space: normal;
 }
 .detail .tools {
@@ -358,7 +359,7 @@ a.text:hover {
 .detail code,
 .card code {
   font-size: 12px;
-  background: #f1f5f8;
+  background: #f6f6f6;
   overflow-wrap: anywhere;
 }
 .empty {
@@ -427,7 +428,7 @@ a.text:hover {
 }
 .library button:hover,
 .tree button:hover {
-  background: #f2f6f8;
+  background: #f2f2f2;
 }
 .library button[aria-pressed='true'],
 .tree button[aria-pressed='true'] {
@@ -475,14 +476,14 @@ a.text:hover {
 }
 .card textarea {
   display: block;
-  background: #fbfcfd;
+  background: #fafafa;
   resize: vertical;
   width: 100%;
   min-height: 115px;
   line-height: 1.75;
   padding: 14px 16px;
   outline: none;
-  border: 1px solid #cfdae2;
+  border: 1px solid #ddd;
   border-radius: 10px;
   margin: 12px 0 17px;
 }
@@ -503,7 +504,7 @@ a.text:hover {
 }
 .tree {
   margin: 16px 10px;
-  border-left: 1px solid #a1bcb7;
+  border-left: 1px solid #aaa;
   display: grid;
   gap: 5px;
 }
@@ -521,7 +522,7 @@ a.text:hover {
   top: 50%;
   width: 21px;
   height: 1px;
-  background: #a1bcb7;
+  background: #aaa;
 }
 .chunk {
   justify-content: space-between;
@@ -539,7 +540,7 @@ a.text:hover {
 .answers article {
   flex: 1 1 320px;
   min-width: 0;
-  background: #f7f9fb;
+  background: #fafafa;
   border-radius: 10px;
   padding: 18px;
 }

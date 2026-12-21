@@ -50,9 +50,9 @@ def export(root):
         items = read(root / folder / "paid/thresholds.json")["metrics"]
         return {key: {k: row[k] for k in ("count", "total", "status", "target", "gap") if k in row}
                 for key, row in items.items()}
-    profile = read(root / "p0-fourteenth/paid/profile.json")
+    profile = read(root / "p0-fifteenth/paid/profile.json")
     projects = {"MultiAgent", "AgenticRAG", "MixedRAG"}
-    if set(profile) != {"r13", "r14"}:
+    if set(profile) != {"r14", "r15"}:
         raise ValueError("Unexpected business profile rounds")
     for version, panel in profile.items():
         if set(panel) != projects:
@@ -78,9 +78,18 @@ def export(root):
     for project in projects:
         def spec(version):
             return [(x["id"], x["label"], x["target"]) for x in profile[version][project]]
-        if spec("r13") != spec("r14"):
+        if spec("r14") != spec("r15"):
             raise ValueError("Different metric definitions")
-    return dict(r11=metrics("p0-eleventh"), r12=metrics("p0-twelfth"),
+    follow = read(root / "p0-fifteenth/paid/turns.json")["followup"]
+    evidence = read(root / "p0-fifteenth/paid/paths.json")
+    visible = evidence["all"]["visible"]
+    if (visible["total"] != 800 or visible["after"] - visible["before"] != visible["gain"] - visible["loss"]
+            or not 0 <= follow["joint"] <= follow["journal"] <= follow["eligible"] == 12):
+        raise ValueError("Invalid diagnostic sample")
+    diagnostics = dict(turns={k: follow[k] for k in ("journal", "joint", "eligible", "writes", "requests")},
+                       paths={k: visible[k] for k in ("before", "after", "total")},
+                       unverified=evidence["labels"]["unverified"])
+    return dict(r15=metrics("p0-fifteenth"), diagnostics=diagnostics, r11=metrics("p0-eleventh"), r12=metrics("p0-twelfth"),
                 r13=metrics("p0-thirteenth"), r14=metrics("p0-fourteenth"), profile=profile,
                 release=projection["release"], sources=sources, chunks=stats["chunks"],
                 edges=stats["edges"], outcomes=read(current / "paid/edge-outcomes.json")["summary"],

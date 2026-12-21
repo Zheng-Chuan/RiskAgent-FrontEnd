@@ -16,7 +16,7 @@ test('compare real snapshot counts, filter, export and check a failed import', a
     .locator('tbody')
     .getByRole('button', { name: /MixedRAG.*语义准确/ })
     .click()
-  await expect(page.getByText(/第十三轮 727/)).toBeVisible()
+  await expect(page.getByText(/第十四轮 721/)).toBeVisible()
   await page.getByLabel('验收状态').selectOption('unverified')
   await expect(page.locator('tbody tr')).toHaveCount(3)
   const download = page.waitForEvent('download')
@@ -221,14 +221,19 @@ test('specialist tools keep chat, graph comparisons and same-origin probes', asy
 
 test('switch the three five-metric panels independently of the release gates', async ({ page }) => {
   await page.goto('/eval')
+  const summary = page.getByRole('region', { name: '核心指标进度' })
+  await expect(summary).toContainText('11 / 15')
+  await expect(summary).toContainText('8 / 15')
   const panel = page.getByRole('region', { name: '核心业务指标' })
+  await expect(panel).toContainText('11/12')
   for (const name of ['MultiAgent', 'AgenticRAG', 'MixedRAG'] as const) {
     await panel.getByRole('button', { name, exact: true }).click()
     await expect(panel.getByRole('listitem')).toHaveCount(5)
-    for (const row of snapshot.profile.r14[name]) {
+    for (const row of snapshot.profile.r15[name]) {
       await expect(panel.getByText(row.label, { exact: true })).toBeVisible()
     }
   }
   await expect(panel).toContainText('800 份')
+  await expect(panel).toContainText('673/800')
   await expect(page.locator('tbody tr')).toHaveCount(44)
 })

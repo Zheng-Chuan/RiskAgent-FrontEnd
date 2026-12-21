@@ -27,7 +27,7 @@ export function Workbench() {
       {open && <button className={s.shade} aria-label="收起导航" onClick={() => setOpen(false)} />}
       <aside className={s.rail} data-open={open}>
         <Link className={s.brand} to="/eval" onClick={() => setOpen(false)}>
-          <img width="32" height="32" src="/favicon.svg" alt="" />
+          <img width="27" height="27" src="/favicon.svg" alt="" />
           RiskAgent
         </Link>
         <nav aria-label="项目导航">
@@ -44,21 +44,6 @@ export function Workbench() {
             </div>
           ))}
         </nav>
-        <svg
-          aria-hidden="true"
-          className={s.waves}
-          viewBox="0 0 220 132"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth=".75"
-        >
-          {Array.from({ length: 25 }, (_, i) => (
-            <path
-              key={i}
-              d={`M-20 ${30 + i * 3}Q53 ${182 - i * 6} 120 ${70 + i * 2}T250 ${20 + i * 4}`}
-            />
-          ))}
-        </svg>
         <button
           className={s.guide}
           onClick={() => {

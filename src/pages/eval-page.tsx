@@ -2,15 +2,15 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import snapshot from '@/assets/workbench.json'
 import { Icon } from '@/components/base/icon'
-import { BusinessProfile } from '@/components/business/business-profile'
+import { BusinessProfile, CoreSummary } from '@/components/business/business-profile'
 import { ReportInput } from '@/components/business/report-input'
 import { AppShell } from '@/components/layout/app-shell'
 import { LABELS, PROJECTS, projectOf, readReport, score, percent, delta } from '@/utils/quality'
 import type { Report, Measure } from '@/types/quality'
 import s from './platform.module.css'
 
-const latest = readReport({ metrics: snapshot.r14, passed: false }, snapshot.r14)
-const prior = readReport({ metrics: snapshot.r13, passed: false }, snapshot.r14)
+const latest = readReport({ metrics: snapshot.r15, passed: false }, snapshot.r15)
+const prior = readReport({ metrics: snapshot.r14, passed: false }, snapshot.r15)
 const statuses = { pass: '达标', below_target: '未达标', unverified: '未验证' }
 const highlights = [
   'backend.single_turn',
@@ -21,7 +21,7 @@ const highlights = [
 ]
 const priority = [...highlights, 'agent.top5', 'graph.numeric', 'quality.linked', 'quality.other']
 const order = [...new Set([...priority, ...Object.keys(latest)])]
-const tones = { pass: '#07987b', below_target: '#ee9852', unverified: '#a4b4c5' }
+const tones = { pass: '#22836a', below_target: '#ce8544', unverified: '#aaa' }
 
 function Change({ value }: { value: number | null }) {
   return (
@@ -70,7 +70,7 @@ export function EvalPage() {
   const group = params.get('project') ?? ''
   const rows = imported ?? latest
   const before = imported ? latest : prior
-  const base = imported ? '第十四轮' : '第十三轮'
+  const base = imported ? '第十五轮' : '第十四轮'
   const keys = Object.keys(statuses) as Array<Measure['status']>
   const summary = keys.map((key) => ({ key, n: order.filter((id) => rows[id].status === key).length }))
   const ids = order.filter(
@@ -90,7 +90,7 @@ export function EvalPage() {
   return (
     <AppShell
       headline="评测中心"
-      subline={(imported ? '本地导入' : '第十四轮开发集') + ' · 对比' + base + '，按各项原始门槛验收。'}
+      subline={(imported ? '本地导入' : '第十五轮开发集') + ' · 对比' + base + '，按各项原始门槛验收。'}
       actions={
         <>
           {imported && (
@@ -179,6 +179,7 @@ export function EvalPage() {
             </div>
           </div>
           <p className={s.note}>未验证项单列。各项独立判定，不取平均分。</p>
+          {!imported && <CoreSummary />}
         </section>
         {!imported ? <BusinessProfile /> : (
           <section className={s.card}>

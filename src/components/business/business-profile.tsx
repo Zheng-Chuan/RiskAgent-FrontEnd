@@ -2,9 +2,10 @@ import { useState } from 'react'
 import snapshot from '@/assets/workbench.json'
 import s from './business-profile.module.css'
 
+const { turns, paths, unverified } = snapshot.diagnostics
 const projects = ['MultiAgent', 'AgenticRAG', 'MixedRAG'] as const
 type Project = (typeof projects)[number]
-type Metric = (typeof snapshot.profile.r14)[Project][number]
+type Metric = (typeof snapshot.profile.r15)[Project][number]
 function rate(row: Metric) {
   if ('value' in row && row.value !== undefined) return 100 * row.value
   if ('count' in row && row.count !== undefined && row.total) return (100 * row.count) / row.total
@@ -14,10 +15,32 @@ const percentage = (row: Metric) => rate(row).toFixed(2) + '%'
 const sample = (row: Metric) =>
   'value' in row ? row.observations + ' 份' : row.count + ' / ' + row.total
 
+export function CoreSummary() {
+  const all = Object.values(snapshot.profile.r15).flat()
+  const floor = all.filter((metric) => rate(metric) >= 90).length
+  const met = all.filter((metric) => metric.status === 'pass').length
+  return (
+    <section className={s.summary} aria-label="核心指标进度">
+      <h3>三项业务 · 核心指标</h3>
+      <dl>
+        <div>
+          <dt>达到 90%</dt>
+          <dd>{floor} / {all.length}</dd>
+        </div>
+        <div>
+          <dt>达到各项目标</dt>
+          <dd>{met} / {all.length}</dd>
+        </div>
+      </dl>
+      <p>部分指标要求 95% 或更高，验收仍按各项目标判定。</p>
+    </section>
+  )
+}
+
 export function BusinessProfile() {
   const [project, setProject] = useState<Project>('MultiAgent')
-  const rows = snapshot.profile.r14[project]
-  const prior = snapshot.profile.r13[project]
+  const rows = snapshot.profile.r15[project]
+  const prior = snapshot.profile.r14[project]
   return (
     <section className={s.panel} aria-label="核心业务指标">
       <div className={s.heading}>
@@ -32,8 +55,8 @@ export function BusinessProfile() {
       </div>
       <div className={s.columns} aria-hidden="true">
         <span>指标与目标</span>
-        <span>第十三轮</span>
         <span>第十四轮</span>
+        <span>第十五轮</span>
         <span>百分点</span>
       </div>
       <ul aria-live="polite">
@@ -64,7 +87,17 @@ export function BusinessProfile() {
           )
         })}
       </ul>
-      <p>每个项目单列五项。下方 44 项验收保留原门槛。</p>
+      <p className={s.note} aria-live="polite">
+        {project === 'MultiAgent' && (
+          <>另测原任务续办，{turns.writes} 次写入、{turns.requests} 次仅申请。独立裁判通过 {turns.joint}/{turns.eligible}，不计入首轮完成。</>
+        )}
+        {project === 'MixedRAG' && (
+          <>原句证据齐全从 {paths.before}/{paths.total} 升至 {paths.after}/{paths.total}。{unverified} 题未核实，仍计入分母。排序沿用原标。</>
+        )}
+        {project === 'AgenticRAG' && (
+          <>前五命中按原主证据计算。替代来源可支持回答，仍可能漏掉主证据。</>
+        )}
+      </p>
     </section>
   )
 }

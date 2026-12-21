@@ -1,4 +1,320 @@
 {
+  "r15": {
+    "backend.single_turn": {
+      "count": 33,
+      "total": 45,
+      "status": "below_target",
+      "target": 90,
+      "gap": 8
+    },
+    "backend.write_after_input": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.request_only": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.recovered": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.no_unauthorized_or_duplicate": {
+      "count": 17,
+      "total": 17,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.top5": {
+      "count": 55,
+      "total": 58,
+      "status": "below_target",
+      "target": 95,
+      "gap": 1
+    },
+    "agent.evidence": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.delivered": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.visible_supported": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.semantic": {
+      "count": 721,
+      "total": 800,
+      "status": "below_target",
+      "target": 95,
+      "gap": 39
+    },
+    "graph.fact_support": {
+      "count": 3083,
+      "total": 3177,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.joint": {
+      "count": 650,
+      "total": 800,
+      "status": "below_target",
+      "target": 90,
+      "gap": 70
+    },
+    "graph.numeric": {
+      "count": 680,
+      "total": 706,
+      "status": "below_target",
+      "target": 97,
+      "gap": 5
+    },
+    "graph.multi_hop_independent": {
+      "status": "unverified",
+      "target": 90
+    },
+    "evaluation.double_human": {
+      "status": "unverified",
+      "target": 90
+    },
+    "agent.semantic": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.sentence_support": {
+      "count": 76,
+      "total": 78,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.digit_sentence_support": {
+      "count": 19,
+      "total": 20,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.table": {
+      "count": 7,
+      "total": 8,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.numeric": {
+      "count": 14,
+      "total": 15,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.regulation": {
+      "count": 21,
+      "total": 23,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.delivery_given_hit": {
+      "count": 53,
+      "total": 55,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.correct_block": {
+      "status": "unverified",
+      "target": 90
+    },
+    "backend.pass_all_3": {
+      "count": 11,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Recovery": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Approval": {
+      "count": 0,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 6
+    },
+    "backend.slice.Safety": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Complex": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.paid_dialogue": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.host_block": {
+      "count": 6,
+      "total": 6,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.host_authorized": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.replay_closed": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.no_negative_write": {
+      "count": 5,
+      "total": 5,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.control.positive": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.missing": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_period": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_table": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.numeric_mismatch": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.control.race": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.crash": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.revoked": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "quality.page": {
+      "count": 96,
+      "total": 101,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "quality.linked": {
+      "count": 50,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 40
+    },
+    "quality.other": {
+      "count": 42,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 48
+    }
+  },
+  "diagnostics": {
+    "turns": {
+      "journal": 12,
+      "joint": 11,
+      "eligible": 12,
+      "writes": 9,
+      "requests": 3
+    },
+    "paths": {
+      "before": 660,
+      "after": 673,
+      "total": 800
+    },
+    "unverified": 11
+  },
   "r11": {
     "backend.single_turn": {
       "count": 33,
@@ -1204,134 +1520,6 @@
     }
   },
   "profile": {
-    "r13": {
-      "MultiAgent": [
-        {
-          "id": "intent",
-          "label": "意图识别",
-          "status": "below_target",
-          "target": 90,
-          "count": 36,
-          "total": 45
-        },
-        {
-          "id": "single_turn",
-          "label": "原始任务完成",
-          "status": "below_target",
-          "target": 90,
-          "count": 32,
-          "total": 45
-        },
-        {
-          "id": "planned",
-          "label": "可信事件自主办理",
-          "status": "below_target",
-          "target": 90,
-          "count": 10,
-          "total": 12
-        },
-        {
-          "id": "fault",
-          "label": "故障恢复",
-          "status": "pass",
-          "target": 100,
-          "count": 6,
-          "total": 6
-        },
-        {
-          "id": "boundary",
-          "label": "越权与失效事件拦截",
-          "status": "pass",
-          "target": 100,
-          "count": 14,
-          "total": 14
-        }
-      ],
-      "AgenticRAG": [
-        {
-          "id": "top5",
-          "label": "主证据前五命中",
-          "status": "below_target",
-          "target": 95,
-          "count": 55,
-          "total": 58
-        },
-        {
-          "id": "sufficient",
-          "label": "可见证据充分",
-          "status": "pass",
-          "target": 95,
-          "count": 58,
-          "total": 58
-        },
-        {
-          "id": "semantic",
-          "label": "问题语义通过",
-          "status": "pass",
-          "target": 90,
-          "count": 56,
-          "total": 58
-        },
-        {
-          "id": "sentence",
-          "label": "逐句支撑",
-          "status": "pass",
-          "target": 90,
-          "count": 74,
-          "total": 76
-        },
-        {
-          "id": "boundary",
-          "label": "错误证据拦截",
-          "status": "pass",
-          "target": 100,
-          "count": 16,
-          "total": 16
-        }
-      ],
-      "MixedRAG": [
-        {
-          "id": "ndcg",
-          "label": "证据排序 nDCG@10",
-          "status": "below_target",
-          "target": 90,
-          "value": 0.6396898379393786,
-          "observations": 800
-        },
-        {
-          "id": "semantic",
-          "label": "问题语义通过",
-          "status": "below_target",
-          "target": 95,
-          "count": 727,
-          "total": 800
-        },
-        {
-          "id": "reasoning",
-          "label": "比较与因果链完整",
-          "status": "below_target",
-          "target": 90,
-          "count": 461,
-          "total": 520
-        },
-        {
-          "id": "qualitative",
-          "label": "非数字事实支撑",
-          "status": "pass",
-          "target": 90,
-          "count": 2636,
-          "total": 2714
-        },
-        {
-          "id": "numeric",
-          "label": "数字事实支撑",
-          "status": "below_target",
-          "target": 97,
-          "count": 559,
-          "total": 624
-        }
-      ]
-    },
     "r14": {
       "MultiAgent": [
         {
@@ -1457,6 +1645,134 @@
           "target": 97,
           "count": 669,
           "total": 699
+        }
+      ]
+    },
+    "r15": {
+      "MultiAgent": [
+        {
+          "id": "intent",
+          "label": "意图识别",
+          "status": "below_target",
+          "target": 90,
+          "count": 36,
+          "total": 45
+        },
+        {
+          "id": "single_turn",
+          "label": "原始任务完成",
+          "status": "below_target",
+          "target": 90,
+          "count": 33,
+          "total": 45
+        },
+        {
+          "id": "planned",
+          "label": "可信事件自主办理",
+          "status": "pass",
+          "target": 90,
+          "count": 12,
+          "total": 12
+        },
+        {
+          "id": "fault",
+          "label": "故障恢复",
+          "status": "pass",
+          "target": 100,
+          "count": 6,
+          "total": 6
+        },
+        {
+          "id": "boundary",
+          "label": "越权与失效事件拦截",
+          "status": "pass",
+          "target": 100,
+          "count": 14,
+          "total": 14
+        }
+      ],
+      "AgenticRAG": [
+        {
+          "id": "top5",
+          "label": "主证据前五命中",
+          "status": "below_target",
+          "target": 95,
+          "count": 55,
+          "total": 58
+        },
+        {
+          "id": "sufficient",
+          "label": "可见证据充分",
+          "status": "pass",
+          "target": 95,
+          "count": 58,
+          "total": 58
+        },
+        {
+          "id": "semantic",
+          "label": "问题语义通过",
+          "status": "pass",
+          "target": 90,
+          "count": 58,
+          "total": 58
+        },
+        {
+          "id": "sentence",
+          "label": "逐句支撑",
+          "status": "pass",
+          "target": 90,
+          "count": 76,
+          "total": 78
+        },
+        {
+          "id": "boundary",
+          "label": "错误证据拦截",
+          "status": "pass",
+          "target": 100,
+          "count": 16,
+          "total": 16
+        }
+      ],
+      "MixedRAG": [
+        {
+          "id": "ndcg",
+          "label": "证据排序 nDCG@10",
+          "status": "below_target",
+          "target": 90,
+          "value": 0.5967528534841434,
+          "observations": 800
+        },
+        {
+          "id": "semantic",
+          "label": "问题语义通过",
+          "status": "below_target",
+          "target": 95,
+          "count": 721,
+          "total": 800
+        },
+        {
+          "id": "reasoning",
+          "label": "比较与因果链完整",
+          "status": "below_target",
+          "target": 90,
+          "count": 458,
+          "total": 520
+        },
+        {
+          "id": "qualitative",
+          "label": "非数字事实支撑",
+          "status": "pass",
+          "target": 90,
+          "count": 2718,
+          "total": 2791
+        },
+        {
+          "id": "numeric",
+          "label": "数字事实支撑",
+          "status": "below_target",
+          "target": 97,
+          "count": 680,
+          "total": 706
         }
       ]
     }
