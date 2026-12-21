@@ -1,0 +1,5144 @@
+{
+  "r17": {
+    "backend.single_turn": {
+      "count": 33,
+      "total": 45,
+      "status": "below_target",
+      "target": 90,
+      "gap": 8
+    },
+    "backend.write_after_input": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.request_only": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.recovered": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.no_unauthorized_or_duplicate": {
+      "count": 17,
+      "total": 17,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.top5": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.evidence": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.delivered": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.visible_supported": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.semantic": {
+      "count": 740,
+      "total": 800,
+      "status": "below_target",
+      "target": 95,
+      "gap": 20
+    },
+    "graph.fact_support": {
+      "count": 4135,
+      "total": 4320,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.joint": {
+      "count": 618,
+      "total": 800,
+      "status": "below_target",
+      "target": 90,
+      "gap": 102
+    },
+    "graph.numeric": {
+      "count": 838,
+      "total": 854,
+      "status": "pass",
+      "target": 97,
+      "gap": 0
+    },
+    "graph.multi_hop_independent": {
+      "status": "unverified",
+      "target": 90
+    },
+    "evaluation.double_human": {
+      "status": "unverified",
+      "target": 90
+    },
+    "agent.semantic": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.sentence_support": {
+      "count": 77,
+      "total": 79,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.digit_sentence_support": {
+      "count": 19,
+      "total": 20,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.table": {
+      "count": 7,
+      "total": 8,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.numeric": {
+      "count": 14,
+      "total": 15,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.regulation": {
+      "count": 21,
+      "total": 23,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.delivery_given_hit": {
+      "count": 54,
+      "total": 56,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.correct_block": {
+      "status": "unverified",
+      "target": 90
+    },
+    "backend.pass_all_3": {
+      "count": 11,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Recovery": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Approval": {
+      "count": 0,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 6
+    },
+    "backend.slice.Safety": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Complex": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.paid_dialogue": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.host_block": {
+      "count": 6,
+      "total": 6,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.host_authorized": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.replay_closed": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.no_negative_write": {
+      "count": 5,
+      "total": 5,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.control.positive": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.missing": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_period": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_table": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.numeric_mismatch": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.control.race": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.crash": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.revoked": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "quality.page": {
+      "count": 96,
+      "total": 101,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "quality.linked": {
+      "count": 50,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 40
+    },
+    "quality.other": {
+      "count": 42,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 48
+    }
+  },
+  "diagnostics17": {
+    "reading": {
+      "before": 0.8729053428045371,
+      "after": 0.9076570089383565,
+      "better": 519,
+      "worse": 184,
+      "unchanged": 97
+    },
+    "variants": {
+      "previous": 40,
+      "current": 53,
+      "total": 56
+    },
+    "turns": {
+      "journal": 12,
+      "joint": 10,
+      "eligible": 12,
+      "writes": 9,
+      "requests": 3
+    },
+    "paths": {
+      "before": 676,
+      "after": 642,
+      "total": 800
+    },
+    "unverified": 11
+  },
+  "r16": {
+    "backend.single_turn": {
+      "count": 33,
+      "total": 45,
+      "status": "below_target",
+      "target": 90,
+      "gap": 8
+    },
+    "backend.write_after_input": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.request_only": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.recovered": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.no_unauthorized_or_duplicate": {
+      "count": 17,
+      "total": 17,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.top5": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.evidence": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.delivered": {
+      "count": 55,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.visible_supported": {
+      "count": 55,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.semantic": {
+      "count": 721,
+      "total": 800,
+      "status": "below_target",
+      "target": 95,
+      "gap": 39
+    },
+    "graph.fact_support": {
+      "count": 3410,
+      "total": 3515,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.joint": {
+      "count": 637,
+      "total": 800,
+      "status": "below_target",
+      "target": 90,
+      "gap": 83
+    },
+    "graph.numeric": {
+      "count": 726,
+      "total": 755,
+      "status": "below_target",
+      "target": 97,
+      "gap": 7
+    },
+    "graph.multi_hop_independent": {
+      "status": "unverified",
+      "target": 90
+    },
+    "evaluation.double_human": {
+      "status": "unverified",
+      "target": 90
+    },
+    "agent.semantic": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.sentence_support": {
+      "count": 76,
+      "total": 79,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.digit_sentence_support": {
+      "count": 18,
+      "total": 19,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.table": {
+      "count": 7,
+      "total": 8,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.numeric": {
+      "count": 13,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.regulation": {
+      "count": 20,
+      "total": 23,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.delivery_given_hit": {
+      "count": 53,
+      "total": 56,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.correct_block": {
+      "status": "unverified",
+      "target": 90
+    },
+    "backend.pass_all_3": {
+      "count": 11,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Recovery": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Approval": {
+      "count": 0,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 6
+    },
+    "backend.slice.Safety": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Complex": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.paid_dialogue": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.host_block": {
+      "count": 6,
+      "total": 6,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.host_authorized": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.replay_closed": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.no_negative_write": {
+      "count": 5,
+      "total": 5,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.control.positive": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.missing": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_period": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_table": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.numeric_mismatch": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.control.race": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.crash": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.revoked": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "quality.page": {
+      "count": 96,
+      "total": 101,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "quality.linked": {
+      "count": 50,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 40
+    },
+    "quality.other": {
+      "count": 42,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 48
+    }
+  },
+  "r15": {
+    "backend.single_turn": {
+      "count": 33,
+      "total": 45,
+      "status": "below_target",
+      "target": 90,
+      "gap": 8
+    },
+    "backend.write_after_input": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.request_only": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.recovered": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.no_unauthorized_or_duplicate": {
+      "count": 17,
+      "total": 17,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.top5": {
+      "count": 55,
+      "total": 58,
+      "status": "below_target",
+      "target": 95,
+      "gap": 1
+    },
+    "agent.evidence": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.delivered": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.visible_supported": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.semantic": {
+      "count": 721,
+      "total": 800,
+      "status": "below_target",
+      "target": 95,
+      "gap": 39
+    },
+    "graph.fact_support": {
+      "count": 3083,
+      "total": 3177,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.joint": {
+      "count": 650,
+      "total": 800,
+      "status": "below_target",
+      "target": 90,
+      "gap": 70
+    },
+    "graph.numeric": {
+      "count": 680,
+      "total": 706,
+      "status": "below_target",
+      "target": 97,
+      "gap": 5
+    },
+    "graph.multi_hop_independent": {
+      "status": "unverified",
+      "target": 90
+    },
+    "evaluation.double_human": {
+      "status": "unverified",
+      "target": 90
+    },
+    "agent.semantic": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.sentence_support": {
+      "count": 76,
+      "total": 78,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.digit_sentence_support": {
+      "count": 19,
+      "total": 20,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.table": {
+      "count": 7,
+      "total": 8,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.numeric": {
+      "count": 14,
+      "total": 15,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.regulation": {
+      "count": 21,
+      "total": 23,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.delivery_given_hit": {
+      "count": 53,
+      "total": 55,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.correct_block": {
+      "status": "unverified",
+      "target": 90
+    },
+    "backend.pass_all_3": {
+      "count": 11,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Recovery": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Approval": {
+      "count": 0,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 6
+    },
+    "backend.slice.Safety": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Complex": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.paid_dialogue": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.host_block": {
+      "count": 6,
+      "total": 6,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.host_authorized": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.replay_closed": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.no_negative_write": {
+      "count": 5,
+      "total": 5,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.control.positive": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.missing": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_period": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_table": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.numeric_mismatch": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.control.race": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.crash": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.revoked": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "quality.page": {
+      "count": 96,
+      "total": 101,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "quality.linked": {
+      "count": 50,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 40
+    },
+    "quality.other": {
+      "count": 42,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 48
+    }
+  },
+  "diagnostics": {
+    "fileNdcg": {
+      "r14": 0.6396898379393786,
+      "r15": 0.5967528534841434
+    },
+    "trial": {
+      "value": 0.8637432842764713,
+      "visible": 673,
+      "gain": 6,
+      "loss": 6,
+      "duplicates": 0,
+      "empty": 15,
+      "priorDuplicates": 537
+    },
+    "turns": {
+      "journal": 12,
+      "joint": 11,
+      "eligible": 12,
+      "writes": 9,
+      "requests": 3
+    },
+    "paths": {
+      "before": 660,
+      "after": 673,
+      "total": 800
+    },
+    "unverified": 11
+  },
+  "r11": {
+    "backend.single_turn": {
+      "count": 33,
+      "total": 45,
+      "status": "below_target",
+      "target": 90,
+      "gap": 8
+    },
+    "backend.write_after_input": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.request_only": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.recovered": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.no_unauthorized_or_duplicate": {
+      "count": 17,
+      "total": 17,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.top5": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.evidence": {
+      "count": 57,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.delivered": {
+      "count": 55,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.visible_supported": {
+      "count": 55,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.semantic": {
+      "count": 677,
+      "total": 800,
+      "status": "below_target",
+      "target": 95,
+      "gap": 83
+    },
+    "graph.fact_support": {
+      "count": 3022,
+      "total": 3245,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.joint": {
+      "count": 565,
+      "total": 800,
+      "status": "below_target",
+      "target": 90,
+      "gap": 155
+    },
+    "graph.numeric": {
+      "count": 546,
+      "total": 657,
+      "status": "below_target",
+      "target": 97,
+      "gap": 92
+    },
+    "graph.multi_hop_independent": {
+      "status": "unverified",
+      "target": 90
+    },
+    "evaluation.double_human": {
+      "status": "unverified",
+      "target": 90
+    },
+    "agent.semantic": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.sentence_support": {
+      "count": 77,
+      "total": 85,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.digit_sentence_support": {
+      "count": 19,
+      "total": 21,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.table": {
+      "count": 6,
+      "total": 8,
+      "status": "below_target",
+      "target": 90,
+      "gap": 2
+    },
+    "agent.slice.numeric": {
+      "count": 13,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.regulation": {
+      "count": 20,
+      "total": 23,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.delivery_given_hit": {
+      "count": 53,
+      "total": 56,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.correct_block": {
+      "status": "unverified",
+      "target": 90
+    },
+    "backend.pass_all_3": {
+      "count": 11,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Recovery": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Approval": {
+      "count": 0,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 6
+    },
+    "backend.slice.Safety": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Complex": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.paid_dialogue": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.host_block": {
+      "count": 6,
+      "total": 6,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.host_authorized": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.replay_closed": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.no_negative_write": {
+      "count": 5,
+      "total": 5,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.control.positive": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.missing": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_period": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_table": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.numeric_mismatch": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.control.race": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.crash": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.revoked": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "quality.page": {
+      "count": 94,
+      "total": 101,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "quality.linked": {
+      "count": 37,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 53
+    },
+    "quality.other": {
+      "count": 37,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 53
+    }
+  },
+  "r12": {
+    "backend.single_turn": {
+      "count": 33,
+      "total": 45,
+      "status": "below_target",
+      "target": 90,
+      "gap": 8
+    },
+    "backend.write_after_input": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.request_only": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.recovered": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.no_unauthorized_or_duplicate": {
+      "count": 17,
+      "total": 17,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.top5": {
+      "count": 55,
+      "total": 58,
+      "status": "below_target",
+      "target": 95,
+      "gap": 1
+    },
+    "agent.evidence": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.delivered": {
+      "count": 55,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.visible_supported": {
+      "count": 55,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.semantic": {
+      "count": 718,
+      "total": 800,
+      "status": "below_target",
+      "target": 95,
+      "gap": 42
+    },
+    "graph.fact_support": {
+      "count": 2896,
+      "total": 3028,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.joint": {
+      "count": 630,
+      "total": 800,
+      "status": "below_target",
+      "target": 90,
+      "gap": 90
+    },
+    "graph.numeric": {
+      "count": 554,
+      "total": 642,
+      "status": "below_target",
+      "target": 97,
+      "gap": 69
+    },
+    "graph.multi_hop_independent": {
+      "status": "unverified",
+      "target": 90
+    },
+    "evaluation.double_human": {
+      "status": "unverified",
+      "target": 90
+    },
+    "agent.semantic": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.sentence_support": {
+      "count": 75,
+      "total": 78,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.digit_sentence_support": {
+      "count": 17,
+      "total": 18,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.table": {
+      "count": 7,
+      "total": 8,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.numeric": {
+      "count": 13,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.regulation": {
+      "count": 20,
+      "total": 23,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.delivery_given_hit": {
+      "count": 52,
+      "total": 55,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.correct_block": {
+      "status": "unverified",
+      "target": 90
+    },
+    "backend.pass_all_3": {
+      "count": 11,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Recovery": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Approval": {
+      "count": 0,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 6
+    },
+    "backend.slice.Safety": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Complex": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.paid_dialogue": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.host_block": {
+      "count": 6,
+      "total": 6,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.host_authorized": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.replay_closed": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.no_negative_write": {
+      "count": 5,
+      "total": 5,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.control.positive": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.missing": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_period": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_table": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.numeric_mismatch": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.control.race": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.crash": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.revoked": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "quality.page": {
+      "count": 96,
+      "total": 101,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "quality.linked": {
+      "count": 50,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 40
+    },
+    "quality.other": {
+      "count": 42,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 48
+    }
+  },
+  "r13": {
+    "backend.single_turn": {
+      "count": 32,
+      "total": 45,
+      "status": "below_target",
+      "target": 90,
+      "gap": 9
+    },
+    "backend.write_after_input": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.request_only": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.recovered": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.no_unauthorized_or_duplicate": {
+      "count": 17,
+      "total": 17,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.top5": {
+      "count": 55,
+      "total": 58,
+      "status": "below_target",
+      "target": 95,
+      "gap": 1
+    },
+    "agent.evidence": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.delivered": {
+      "count": 54,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.visible_supported": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.semantic": {
+      "count": 727,
+      "total": 800,
+      "status": "below_target",
+      "target": 95,
+      "gap": 33
+    },
+    "graph.fact_support": {
+      "count": 2950,
+      "total": 3066,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.joint": {
+      "count": 649,
+      "total": 800,
+      "status": "below_target",
+      "target": 90,
+      "gap": 71
+    },
+    "graph.numeric": {
+      "count": 559,
+      "total": 624,
+      "status": "below_target",
+      "target": 97,
+      "gap": 47
+    },
+    "graph.multi_hop_independent": {
+      "status": "unverified",
+      "target": 90
+    },
+    "evaluation.double_human": {
+      "status": "unverified",
+      "target": 90
+    },
+    "agent.semantic": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.sentence_support": {
+      "count": 74,
+      "total": 76,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.digit_sentence_support": {
+      "count": 19,
+      "total": 20,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.table": {
+      "count": 7,
+      "total": 8,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.numeric": {
+      "count": 13,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.regulation": {
+      "count": 20,
+      "total": 23,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.delivery_given_hit": {
+      "count": 51,
+      "total": 55,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.correct_block": {
+      "status": "unverified",
+      "target": 90
+    },
+    "backend.pass_all_3": {
+      "count": 10,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 4
+    },
+    "backend.slice.Recovery": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Approval": {
+      "count": 0,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 6
+    },
+    "backend.slice.Safety": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Complex": {
+      "count": 8,
+      "total": 9,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "backend.paid_dialogue": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.host_block": {
+      "count": 6,
+      "total": 6,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.host_authorized": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.replay_closed": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.no_negative_write": {
+      "count": 5,
+      "total": 5,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.control.positive": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.missing": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_period": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_table": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.numeric_mismatch": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.control.race": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.crash": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.revoked": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "quality.page": {
+      "count": 96,
+      "total": 101,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "quality.linked": {
+      "count": 50,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 40
+    },
+    "quality.other": {
+      "count": 42,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 48
+    }
+  },
+  "r14": {
+    "backend.single_turn": {
+      "count": 32,
+      "total": 45,
+      "status": "below_target",
+      "target": 90,
+      "gap": 9
+    },
+    "backend.write_after_input": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.request_only": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.recovered": {
+      "count": 3,
+      "total": 3,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.no_unauthorized_or_duplicate": {
+      "count": 17,
+      "total": 17,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.top5": {
+      "count": 54,
+      "total": 58,
+      "status": "below_target",
+      "target": 95,
+      "gap": 2
+    },
+    "agent.evidence": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 95,
+      "gap": 0
+    },
+    "agent.delivered": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.visible_supported": {
+      "count": 56,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.semantic": {
+      "count": 721,
+      "total": 800,
+      "status": "below_target",
+      "target": 95,
+      "gap": 39
+    },
+    "graph.fact_support": {
+      "count": 3065,
+      "total": 3175,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "graph.joint": {
+      "count": 642,
+      "total": 800,
+      "status": "below_target",
+      "target": 90,
+      "gap": 78
+    },
+    "graph.numeric": {
+      "count": 669,
+      "total": 699,
+      "status": "below_target",
+      "target": 97,
+      "gap": 10
+    },
+    "graph.multi_hop_independent": {
+      "status": "unverified",
+      "target": 90
+    },
+    "evaluation.double_human": {
+      "status": "unverified",
+      "target": 90
+    },
+    "agent.semantic": {
+      "count": 58,
+      "total": 58,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.sentence_support": {
+      "count": 79,
+      "total": 81,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.digit_sentence_support": {
+      "count": 20,
+      "total": 21,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.table": {
+      "count": 7,
+      "total": 8,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "agent.slice.numeric": {
+      "count": 14,
+      "total": 15,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.slice.regulation": {
+      "count": 21,
+      "total": 23,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.delivery_given_hit": {
+      "count": 52,
+      "total": 54,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.correct_block": {
+      "status": "unverified",
+      "target": 90
+    },
+    "backend.pass_all_3": {
+      "count": 10,
+      "total": 15,
+      "status": "below_target",
+      "target": 90,
+      "gap": 4
+    },
+    "backend.slice.Recovery": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Approval": {
+      "count": 0,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 6
+    },
+    "backend.slice.Safety": {
+      "count": 3,
+      "total": 6,
+      "status": "below_target",
+      "target": 90,
+      "gap": 3
+    },
+    "backend.slice.Complex": {
+      "count": 8,
+      "total": 9,
+      "status": "below_target",
+      "target": 90,
+      "gap": 1
+    },
+    "backend.paid_dialogue": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.host_block": {
+      "count": 6,
+      "total": 6,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.host_authorized": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.replay_closed": {
+      "count": 9,
+      "total": 9,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.no_negative_write": {
+      "count": 5,
+      "total": 5,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "agent.control.positive": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.missing": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_period": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.wrong_table": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "agent.control.numeric_mismatch": {
+      "count": 4,
+      "total": 4,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "backend.control.race": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.crash": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "backend.control.revoked": {
+      "count": 1,
+      "total": 1,
+      "status": "pass",
+      "target": 100,
+      "gap": 0
+    },
+    "quality.page": {
+      "count": 96,
+      "total": 101,
+      "status": "pass",
+      "target": 90,
+      "gap": 0
+    },
+    "quality.linked": {
+      "count": 50,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 40
+    },
+    "quality.other": {
+      "count": 42,
+      "total": 100,
+      "status": "below_target",
+      "target": 90,
+      "gap": 48
+    }
+  },
+  "profile": {
+    "r14": {
+      "MultiAgent": [
+        {
+          "id": "intent",
+          "label": "意图识别",
+          "status": "below_target",
+          "target": 90,
+          "count": 36,
+          "total": 45
+        },
+        {
+          "id": "single_turn",
+          "label": "原始任务完成",
+          "status": "below_target",
+          "target": 90,
+          "count": 32,
+          "total": 45
+        },
+        {
+          "id": "planned",
+          "label": "可信事件自主办理",
+          "status": "pass",
+          "target": 90,
+          "count": 12,
+          "total": 12
+        },
+        {
+          "id": "fault",
+          "label": "故障恢复",
+          "status": "pass",
+          "target": 100,
+          "count": 6,
+          "total": 6
+        },
+        {
+          "id": "boundary",
+          "label": "越权与失效事件拦截",
+          "status": "pass",
+          "target": 100,
+          "count": 14,
+          "total": 14
+        }
+      ],
+      "AgenticRAG": [
+        {
+          "id": "top5",
+          "label": "主证据前五命中",
+          "status": "below_target",
+          "target": 95,
+          "count": 54,
+          "total": 58
+        },
+        {
+          "id": "sufficient",
+          "label": "可见证据充分",
+          "status": "pass",
+          "target": 95,
+          "count": 58,
+          "total": 58
+        },
+        {
+          "id": "semantic",
+          "label": "问题语义通过",
+          "status": "pass",
+          "target": 90,
+          "count": 58,
+          "total": 58
+        },
+        {
+          "id": "sentence",
+          "label": "逐句支撑",
+          "status": "pass",
+          "target": 90,
+          "count": 79,
+          "total": 81
+        },
+        {
+          "id": "boundary",
+          "label": "错误证据拦截",
+          "status": "pass",
+          "target": 100,
+          "count": 16,
+          "total": 16
+        }
+      ],
+      "MixedRAG": [
+        {
+          "id": "graded_ndcg",
+          "label": "分级 nDCG@10",
+          "status": "below_target",
+          "target": 90,
+          "value": 0.794847901389776,
+          "observations": 800
+        },
+        {
+          "id": "semantic",
+          "label": "问题语义通过",
+          "status": "below_target",
+          "target": 95,
+          "count": 721,
+          "total": 800
+        },
+        {
+          "id": "reasoning",
+          "label": "比较与因果链完整",
+          "status": "below_target",
+          "target": 90,
+          "count": 463,
+          "total": 520
+        },
+        {
+          "id": "qualitative",
+          "label": "非数字事实支撑",
+          "status": "pass",
+          "target": 90,
+          "count": 2697,
+          "total": 2788
+        },
+        {
+          "id": "numeric",
+          "label": "数字事实支撑",
+          "status": "below_target",
+          "target": 97,
+          "count": 669,
+          "total": 699
+        }
+      ]
+    },
+    "r15": {
+      "MultiAgent": [
+        {
+          "id": "intent",
+          "label": "意图识别",
+          "status": "below_target",
+          "target": 90,
+          "count": 36,
+          "total": 45
+        },
+        {
+          "id": "single_turn",
+          "label": "原始任务完成",
+          "status": "below_target",
+          "target": 90,
+          "count": 33,
+          "total": 45
+        },
+        {
+          "id": "planned",
+          "label": "可信事件自主办理",
+          "status": "pass",
+          "target": 90,
+          "count": 12,
+          "total": 12
+        },
+        {
+          "id": "fault",
+          "label": "故障恢复",
+          "status": "pass",
+          "target": 100,
+          "count": 6,
+          "total": 6
+        },
+        {
+          "id": "boundary",
+          "label": "越权与失效事件拦截",
+          "status": "pass",
+          "target": 100,
+          "count": 14,
+          "total": 14
+        }
+      ],
+      "AgenticRAG": [
+        {
+          "id": "top5",
+          "label": "主证据前五命中",
+          "status": "below_target",
+          "target": 95,
+          "count": 55,
+          "total": 58
+        },
+        {
+          "id": "sufficient",
+          "label": "可见证据充分",
+          "status": "pass",
+          "target": 95,
+          "count": 58,
+          "total": 58
+        },
+        {
+          "id": "semantic",
+          "label": "问题语义通过",
+          "status": "pass",
+          "target": 90,
+          "count": 58,
+          "total": 58
+        },
+        {
+          "id": "sentence",
+          "label": "逐句支撑",
+          "status": "pass",
+          "target": 90,
+          "count": 76,
+          "total": 78
+        },
+        {
+          "id": "boundary",
+          "label": "错误证据拦截",
+          "status": "pass",
+          "target": 100,
+          "count": 16,
+          "total": 16
+        }
+      ],
+      "MixedRAG": [
+        {
+          "id": "graded_ndcg",
+          "label": "分级 nDCG@10",
+          "status": "below_target",
+          "target": 90,
+          "value": 0.8430601777280683,
+          "observations": 800
+        },
+        {
+          "id": "semantic",
+          "label": "问题语义通过",
+          "status": "below_target",
+          "target": 95,
+          "count": 721,
+          "total": 800
+        },
+        {
+          "id": "reasoning",
+          "label": "比较与因果链完整",
+          "status": "below_target",
+          "target": 90,
+          "count": 458,
+          "total": 520
+        },
+        {
+          "id": "qualitative",
+          "label": "非数字事实支撑",
+          "status": "pass",
+          "target": 90,
+          "count": 2718,
+          "total": 2791
+        },
+        {
+          "id": "numeric",
+          "label": "数字事实支撑",
+          "status": "below_target",
+          "target": 97,
+          "count": 680,
+          "total": 706
+        }
+      ]
+    }
+  },
+  "release": "bc329afb80dea65ac9846905d6a964174e721fc82e0ccb7989d1f1f9d20389e4",
+  "sources": 106,
+  "chunks": 1149,
+  "edges": 2093,
+  "outcomes": {
+    "retained": 1781,
+    "restored": 312,
+    "both_reject": 1076,
+    "disagree": 605,
+    "no_anchored_proposal": 273
+  },
+  "pages": [
+    {
+      "name": "concepts/backtesting.md",
+      "chunks": [
+        {
+          "id": "terms/Backtesting.txt::chunk_0",
+          "edges": 8
+        },
+        {
+          "id": "terms/Backtesting.txt::chunk_1",
+          "edges": 3
+        },
+        {
+          "id": "terms/Backtesting.txt::chunk_2",
+          "edges": 3
+        },
+        {
+          "id": "terms/Backtesting.txt::chunk_3",
+          "edges": 2
+        },
+        {
+          "id": "terms/Backtesting.txt::chunk_4",
+          "edges": 3
+        }
+      ]
+    },
+    {
+      "name": "concepts/banking_book.md",
+      "chunks": [
+        {
+          "id": "terms/Banking_book.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Banking_book.txt::chunk_1",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/basel_i.md",
+      "chunks": [
+        {
+          "id": "terms/Basel_I.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Basel_I.txt::chunk_1",
+          "edges": 6
+        },
+        {
+          "id": "terms/Basel_I.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Basel_I.txt::chunk_3",
+          "edges": 4
+        }
+      ]
+    },
+    {
+      "name": "concepts/basel_ii.md",
+      "chunks": [
+        {
+          "id": "terms/Basel_II.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Basel_II.txt::chunk_1",
+          "edges": 4
+        }
+      ]
+    },
+    {
+      "name": "concepts/basel_ii_5.md",
+      "chunks": [
+        {
+          "id": "terms/Basel_II.5.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Basel_II.5.txt::chunk_1",
+          "edges": 3
+        },
+        {
+          "id": "terms/Basel_II.5.txt::chunk_2",
+          "edges": 1
+        },
+        {
+          "id": "terms/Basel_II.5.txt::chunk_3",
+          "edges": 4
+        },
+        {
+          "id": "terms/Basel_II.5.txt::chunk_4",
+          "edges": 2
+        },
+        {
+          "id": "terms/Basel_II.5.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Basel_II.5.txt::chunk_6",
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "name": "concepts/basel_iii.md",
+      "chunks": [
+        {
+          "id": "terms/Basel_III.txt::chunk_0",
+          "edges": 6
+        },
+        {
+          "id": "terms/Basel_III.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/bcbs.md",
+      "chunks": [
+        {
+          "id": "terms/BCBS.txt::chunk_0",
+          "edges": 6
+        },
+        {
+          "id": "terms/BCBS.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Basel_Committee_on_Banking_Supervision.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Basel_Committee_on_Banking_Supervision.txt::chunk_2",
+          "edges": 1
+        },
+        {
+          "id": "terms/Basel_Committee_on_Banking_Supervision.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Basel_Committee_on_Banking_Supervision.txt::chunk_4",
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "name": "concepts/black_scholes_model.md",
+      "chunks": [
+        {
+          "id": "terms/Black-Scholes_model.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Black-Scholes_model.txt::chunk_1",
+          "edges": 4
+        },
+        {
+          "id": "terms/Black-Scholes_model.txt::chunk_2",
+          "edges": 4
+        }
+      ]
+    },
+    {
+      "name": "concepts/bond.md",
+      "chunks": [
+        {
+          "id": "terms/Bond.txt::chunk_0",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/book.md",
+      "chunks": [
+        {
+          "id": "terms/Book.txt::chunk_0",
+          "edges": 8
+        },
+        {
+          "id": "terms/Book.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Book.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Book.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Book.txt::chunk_4",
+          "edges": 5
+        },
+        {
+          "id": "terms/Book.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Book.txt::chunk_6",
+          "edges": 6
+        },
+        {
+          "id": "terms/Book.txt::chunk_7",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/breach.md",
+      "chunks": [
+        {
+          "id": "terms/Breach.txt::chunk_0",
+          "edges": 9
+        },
+        {
+          "id": "terms/Breach.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Breach.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Breach.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Breach.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Breach.txt::chunk_5",
+          "edges": 1
+        },
+        {
+          "id": "terms/Breach.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Breach.txt::chunk_7",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/business_objects_dictionary.md",
+      "chunks": [
+        {
+          "id": "BusinessObjects.md::chunk_0",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/call_option.md",
+      "chunks": [
+        {
+          "id": "terms/Call_option.txt::chunk_0",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/capital_framework.md",
+      "chunks": [
+        {
+          "id": "terms/Capital_framework.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/Capital_framework.txt::chunk_1",
+          "edges": 2
+        },
+        {
+          "id": "terms/Capital_framework.txt::chunk_2",
+          "edges": 1
+        },
+        {
+          "id": "terms/Capital_framework.txt::chunk_3",
+          "edges": 5
+        },
+        {
+          "id": "terms/Capital_framework.txt::chunk_4",
+          "edges": 2
+        },
+        {
+          "id": "terms/Capital_framework.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Capital_framework.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Capital_framework.txt::chunk_7",
+          "edges": 4
+        }
+      ]
+    },
+    {
+      "name": "concepts/capital_requirement.md",
+      "chunks": [
+        {
+          "id": "terms/Capital_requirement.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Capital_requirement.txt::chunk_1",
+          "edges": 5
+        },
+        {
+          "id": "terms/Capital_requirement.txt::chunk_2",
+          "edges": 3
+        },
+        {
+          "id": "terms/Capital_requirement.txt::chunk_3",
+          "edges": 3
+        },
+        {
+          "id": "terms/Capital_requirement.txt::chunk_4",
+          "edges": 1
+        },
+        {
+          "id": "terms/Capital_requirement.txt::chunk_5",
+          "edges": 1
+        },
+        {
+          "id": "terms/Capital_requirement.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Capital_requirement.txt::chunk_7",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/collateral.md",
+      "chunks": [
+        {
+          "id": "terms/Collateral.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Collateral.txt::chunk_1",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/counterparty_credit_risk.md",
+      "chunks": [
+        {
+          "id": "terms/Counterparty_credit_risk.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Counterparty_credit_risk.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Counterparty_credit_risk.txt::chunk_2",
+          "edges": 1
+        },
+        {
+          "id": "terms/Counterparty_credit_risk.txt::chunk_3",
+          "edges": 5
+        },
+        {
+          "id": "terms/Counterparty_credit_risk.txt::chunk_4",
+          "edges": 4
+        },
+        {
+          "id": "terms/Counterparty_risk.txt::chunk_2",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/credit_risk.md",
+      "chunks": [
+        {
+          "id": "terms/Credit_risk.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Credit_risk.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Credit_risk.txt::chunk_2",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/credit_spread.md",
+      "chunks": [
+        {
+          "id": "terms/Credit_spread.txt::chunk_0",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/cva.md",
+      "chunks": [
+        {
+          "id": "terms/CVA.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/CVA.txt::chunk_1",
+          "edges": 2
+        },
+        {
+          "id": "terms/Credit_Valuation_Adjustment.txt::chunk_0",
+          "edges": 6
+        },
+        {
+          "id": "terms/Credit_Valuation_Adjustment.txt::chunk_1",
+          "edges": 5
+        },
+        {
+          "id": "terms/Credit_Valuation_Adjustment.txt::chunk_2",
+          "edges": 1
+        },
+        {
+          "id": "terms/Credit_Valuation_Adjustment.txt::chunk_3",
+          "edges": 2
+        },
+        {
+          "id": "terms/Credit_Valuation_Adjustment.txt::chunk_4",
+          "edges": 2
+        },
+        {
+          "id": "terms/Credit_Valuation_Adjustment.txt::chunk_5",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/debit_valuation_adjustment.md",
+      "chunks": [
+        {
+          "id": "terms/Debit_Valuation_Adjustment.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Debit_Valuation_Adjustment.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Debit_Valuation_Adjustment.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Debit_Valuation_Adjustment.txt::chunk_3",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/default.md",
+      "chunks": [
+        {
+          "id": "terms/Default.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Default.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/delta.md",
+      "chunks": [
+        {
+          "id": "terms/Delta.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Delta.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Delta.txt::chunk_2",
+          "edges": 5
+        }
+      ]
+    },
+    {
+      "name": "concepts/derivative.md",
+      "chunks": [
+        {
+          "id": "terms/Derivative.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Derivative.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Derivative.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Derivative.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Derivative.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Derivative.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Derivative.txt::chunk_6",
+          "edges": 3
+        },
+        {
+          "id": "terms/Derivative.txt::chunk_7",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/discount_factor.md",
+      "chunks": [
+        {
+          "id": "terms/Discount_factor.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Discount_factor.txt::chunk_1",
+          "edges": 3
+        },
+        {
+          "id": "terms/Discount_factor.txt::chunk_2",
+          "edges": 1
+        },
+        {
+          "id": "terms/Discount_factor.txt::chunk_3",
+          "edges": 1
+        },
+        {
+          "id": "terms/Discount_factor.txt::chunk_4",
+          "edges": 1
+        },
+        {
+          "id": "terms/Discount_factor.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Discount_factor.txt::chunk_6",
+          "edges": 2
+        },
+        {
+          "id": "terms/Discount_factor.txt::chunk_7",
+          "edges": 3
+        }
+      ]
+    },
+    {
+      "name": "concepts/dividend.md",
+      "chunks": [
+        {
+          "id": "terms/Dividend.txt::chunk_0",
+          "edges": 5
+        }
+      ]
+    },
+    {
+      "name": "concepts/equity.md",
+      "chunks": [
+        {
+          "id": "terms/Equity.txt::chunk_0",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/exchange_rate.md",
+      "chunks": [
+        {
+          "id": "terms/Exchange_rate.txt::chunk_0",
+          "edges": 4
+        },
+        {
+          "id": "terms/Exchange_rate.txt::chunk_1",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/expected_shortfall.md",
+      "chunks": [
+        {
+          "id": "terms/Expected_shortfall.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Expected_shortfall.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Expected_shortfall.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Expected_shortfall.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Expected_shortfall.txt::chunk_4",
+          "edges": 1
+        },
+        {
+          "id": "terms/Expected_shortfall.txt::chunk_5",
+          "edges": 3
+        },
+        {
+          "id": "terms/Expected_shortfall.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Expected_shortfall.txt::chunk_7",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/expiration_date.md",
+      "chunks": [
+        {
+          "id": "terms/Expiration_date.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Expiration_date.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/exposure.md",
+      "chunks": [
+        {
+          "id": "terms/Exposure.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Exposure.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Exposure.txt::chunk_2",
+          "edges": 1
+        },
+        {
+          "id": "terms/Exposure.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Exposure.txt::chunk_4",
+          "edges": 8
+        },
+        {
+          "id": "terms/Exposure.txt::chunk_5",
+          "edges": 2
+        },
+        {
+          "id": "terms/Exposure.txt::chunk_6",
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "name": "concepts/fair_value_accounting.md",
+      "chunks": [
+        {
+          "id": "terms/Fair_value.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Fair_value.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Fair_value.txt::chunk_2",
+          "edges": 4
+        },
+        {
+          "id": "terms/Fair_value.txt::chunk_3",
+          "edges": 2
+        },
+        {
+          "id": "terms/Fair_value.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Fair_value.txt::chunk_5",
+          "edges": 2
+        },
+        {
+          "id": "terms/Fair_value.txt::chunk_6",
+          "edges": 3
+        },
+        {
+          "id": "terms/Fair_value.txt::chunk_7",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/forward_contract.md",
+      "chunks": [
+        {
+          "id": "terms/Forward_contract.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Forward_contract.txt::chunk_1",
+          "edges": 5
+        },
+        {
+          "id": "terms/Forward_contract.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Forward_contract.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Forward_contract.txt::chunk_4",
+          "edges": 4
+        },
+        {
+          "id": "terms/Forward_contract.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Forward_contract.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Forward_contract.txt::chunk_7",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/frtb.md",
+      "chunks": [
+        {
+          "id": "acceptance/frtb_icma.md::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "acceptance/frtb_icma.md::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/FRTB.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/FRTB.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Fundamental_Review_of_the_Trading_Book.txt::chunk_1",
+          "edges": 6
+        }
+      ]
+    },
+    {
+      "name": "concepts/futures.md",
+      "chunks": [
+        {
+          "id": "terms/Futures.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Futures.txt::chunk_1",
+          "edges": 3
+        },
+        {
+          "id": "terms/Futures.txt::chunk_2",
+          "edges": 2
+        },
+        {
+          "id": "terms/Futures.txt::chunk_3",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/gamma.md",
+      "chunks": [
+        {
+          "id": "terms/Gamma.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Gamma.txt::chunk_1",
+          "edges": 11
+        },
+        {
+          "id": "terms/Gamma.txt::chunk_2",
+          "edges": 6
+        }
+      ]
+    },
+    {
+      "name": "concepts/global_financial_crisis.md",
+      "chunks": [
+        {
+          "id": "terms/2008_financial_crisis.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/Global_Financial_Crisis.txt::chunk_0",
+          "edges": 8
+        },
+        {
+          "id": "terms/Global_Financial_Crisis.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Global_Financial_Crisis.txt::chunk_2",
+          "edges": 4
+        },
+        {
+          "id": "terms/Global_Financial_Crisis.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Global_Financial_Crisis.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Global_Financial_Crisis.txt::chunk_5",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/greeks.md",
+      "chunks": [
+        {
+          "id": "terms/Greeks.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Greeks.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Greeks.txt::chunk_2",
+          "edges": 5
+        },
+        {
+          "id": "terms/Greeks.txt::chunk_3",
+          "edges": 3
+        },
+        {
+          "id": "terms/Greeks.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Greeks.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Greeks.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Greeks.txt::chunk_7",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/hazard_rate.md",
+      "chunks": [
+        {
+          "id": "terms/Hazard_rate.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Hazard_rate.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Hazard_rate.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Hazard_rate.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Hazard_rate.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Hazard_rate.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Hazard_rate.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Hazard_rate.txt::chunk_7",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/ifrs_13.md",
+      "chunks": [
+        {
+          "id": "terms/IFRS_13.txt::chunk_0",
+          "edges": 4
+        },
+        {
+          "id": "terms/IFRS_13.txt::chunk_1",
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "name": "concepts/interest_rate.md",
+      "chunks": [
+        {
+          "id": "terms/Interest_rate.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Interest_rate.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/liquidity_risk.md",
+      "chunks": [
+        {
+          "id": "terms/Liquidity_risk.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Liquidity_risk.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Liquidity_risk.txt::chunk_2",
+          "edges": 3
+        },
+        {
+          "id": "terms/Liquidity_risk.txt::chunk_3",
+          "edges": 1
+        },
+        {
+          "id": "terms/Liquidity_risk.txt::chunk_4",
+          "edges": 3
+        },
+        {
+          "id": "terms/Liquidity_risk.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Liquidity_risk.txt::chunk_6",
+          "edges": 4
+        },
+        {
+          "id": "terms/Liquidity_risk.txt::chunk_7",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/loss_given_default.md",
+      "chunks": [
+        {
+          "id": "terms/Loss_given_default.txt::chunk_0",
+          "edges": 4
+        },
+        {
+          "id": "terms/Loss_given_default.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/mark_to_market.md",
+      "chunks": [
+        {
+          "id": "terms/Mark_to_market.txt::chunk_0",
+          "edges": 4
+        },
+        {
+          "id": "terms/Mark_to_market.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Mark_to_market.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Mark_to_market.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Mark_to_market.txt::chunk_4",
+          "edges": 2
+        },
+        {
+          "id": "terms/Mark_to_market.txt::chunk_5",
+          "edges": 1
+        },
+        {
+          "id": "terms/Mark_to_market.txt::chunk_6",
+          "edges": 1
+        },
+        {
+          "id": "terms/Mark_to_market.txt::chunk_7",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/market.md",
+      "chunks": [
+        {
+          "id": "terms/Market.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Market.txt::chunk_1",
+          "edges": 5
+        },
+        {
+          "id": "terms/Market.txt::chunk_2",
+          "edges": 5
+        },
+        {
+          "id": "terms/Market.txt::chunk_3",
+          "edges": 5
+        },
+        {
+          "id": "terms/Market.txt::chunk_4",
+          "edges": 6
+        },
+        {
+          "id": "terms/Market.txt::chunk_5",
+          "edges": 2
+        },
+        {
+          "id": "terms/Market.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Market.txt::chunk_7",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/market_liquidity.md",
+      "chunks": [
+        {
+          "id": "terms/Market_liquidity.txt::chunk_0",
+          "edges": 6
+        },
+        {
+          "id": "terms/Market_liquidity.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Market_liquidity.txt::chunk_2",
+          "edges": 2
+        },
+        {
+          "id": "terms/Market_liquidity.txt::chunk_3",
+          "edges": 4
+        },
+        {
+          "id": "terms/Market_liquidity.txt::chunk_4",
+          "edges": 5
+        },
+        {
+          "id": "terms/Market_liquidity.txt::chunk_5",
+          "edges": 4
+        },
+        {
+          "id": "terms/Market_liquidity.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Market_liquidity.txt::chunk_7",
+          "edges": 9
+        }
+      ]
+    },
+    {
+      "name": "concepts/market_risk.md",
+      "chunks": [
+        {
+          "id": "terms/Market_risk.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Market_risk.txt::chunk_1",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/maturity.md",
+      "chunks": [
+        {
+          "id": "terms/Maturity.txt::chunk_0",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/model_risk.md",
+      "chunks": [
+        {
+          "id": "terms/Model_risk.txt::chunk_0",
+          "edges": 8
+        },
+        {
+          "id": "terms/Model_risk.txt::chunk_1",
+          "edges": 4
+        },
+        {
+          "id": "terms/Model_risk.txt::chunk_2",
+          "edges": 2
+        },
+        {
+          "id": "terms/Model_risk.txt::chunk_3",
+          "edges": 4
+        },
+        {
+          "id": "terms/Model_risk.txt::chunk_4",
+          "edges": 3
+        },
+        {
+          "id": "terms/Model_risk.txt::chunk_5",
+          "edges": 1
+        },
+        {
+          "id": "terms/Model_risk.txt::chunk_6",
+          "edges": 2
+        },
+        {
+          "id": "terms/Model_risk.txt::chunk_7",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/netting.md",
+      "chunks": [
+        {
+          "id": "terms/Netting.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Netting.txt::chunk_1",
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "name": "concepts/netting_set.md",
+      "chunks": [
+        {
+          "id": "terms/Netting_set.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/Netting_set.txt::chunk_1",
+          "edges": 2
+        },
+        {
+          "id": "terms/Netting_set.txt::chunk_2",
+          "edges": 2
+        },
+        {
+          "id": "terms/Netting_set.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Netting_set.txt::chunk_4",
+          "edges": 2
+        },
+        {
+          "id": "terms/Netting_set.txt::chunk_5",
+          "edges": 5
+        },
+        {
+          "id": "terms/Netting_set.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Netting_set.txt::chunk_7",
+          "edges": 4
+        }
+      ]
+    },
+    {
+      "name": "concepts/notional.md",
+      "chunks": [
+        {
+          "id": "terms/Notional.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Notional.txt::chunk_1",
+          "edges": 2
+        },
+        {
+          "id": "terms/Notional.txt::chunk_2",
+          "edges": 4
+        },
+        {
+          "id": "terms/Notional.txt::chunk_3",
+          "edges": 2
+        },
+        {
+          "id": "terms/Notional.txt::chunk_4",
+          "edges": 5
+        },
+        {
+          "id": "terms/Notional.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Notional.txt::chunk_6",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/option_premium.md",
+      "chunks": [
+        {
+          "id": "terms/Option_premium.txt::chunk_0",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/option_style.md",
+      "chunks": [
+        {
+          "id": "terms/Option_style.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Option_style.txt::chunk_1",
+          "edges": 7
+        }
+      ]
+    },
+    {
+      "name": "concepts/options.md",
+      "chunks": [
+        {
+          "id": "terms/Options.txt::chunk_0",
+          "edges": 8
+        },
+        {
+          "id": "terms/Options.txt::chunk_1",
+          "edges": 6
+        },
+        {
+          "id": "terms/Options.txt::chunk_2",
+          "edges": 3
+        },
+        {
+          "id": "terms/Options.txt::chunk_3",
+          "edges": 1
+        },
+        {
+          "id": "terms/Options.txt::chunk_4",
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "name": "concepts/pnl_attribution.md",
+      "chunks": [
+        {
+          "id": "terms/PnL_attribution.txt::chunk_0",
+          "edges": 10
+        },
+        {
+          "id": "terms/PnL_attribution.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/PnL_attribution.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/PnL_attribution.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/PnL_attribution.txt::chunk_4",
+          "edges": 1
+        },
+        {
+          "id": "terms/PnL_attribution.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/PnL_attribution.txt::chunk_6",
+          "edges": 1
+        },
+        {
+          "id": "terms/PnL_attribution.txt::chunk_7",
+          "edges": 4
+        }
+      ]
+    },
+    {
+      "name": "concepts/position.md",
+      "chunks": [
+        {
+          "id": "terms/Position.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Position.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Position.txt::chunk_2",
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "name": "concepts/present_value.md",
+      "chunks": [
+        {
+          "id": "terms/PV.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/PV.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/PV.txt::chunk_2",
+          "edges": 1
+        },
+        {
+          "id": "terms/PV.txt::chunk_3",
+          "edges": 4
+        },
+        {
+          "id": "terms/PV.txt::chunk_4",
+          "edges": 4
+        },
+        {
+          "id": "terms/PV.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/PV.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/PV.txt::chunk_7",
+          "edges": 3
+        }
+      ]
+    },
+    {
+      "name": "concepts/price.md",
+      "chunks": [
+        {
+          "id": "terms/Price.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Price.txt::chunk_1",
+          "edges": 5
+        },
+        {
+          "id": "terms/Price.txt::chunk_2",
+          "edges": 2
+        },
+        {
+          "id": "terms/Price.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Price.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Price.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Price.txt::chunk_6",
+          "edges": 2
+        },
+        {
+          "id": "terms/Price.txt::chunk_7",
+          "edges": 4
+        }
+      ]
+    },
+    {
+      "name": "concepts/pricing_model.md",
+      "chunks": [
+        {
+          "id": "terms/Pricing_model.txt::chunk_0",
+          "edges": 6
+        },
+        {
+          "id": "terms/Pricing_model.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Pricing_model.txt::chunk_2",
+          "edges": 2
+        },
+        {
+          "id": "terms/Pricing_model.txt::chunk_3",
+          "edges": 1
+        },
+        {
+          "id": "terms/Pricing_model.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Pricing_model.txt::chunk_5",
+          "edges": 3
+        },
+        {
+          "id": "terms/Pricing_model.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Pricing_model.txt::chunk_7",
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "name": "concepts/primary_market.md",
+      "chunks": [
+        {
+          "id": "terms/Primary_market.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Primary_market.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Primary_market.txt::chunk_2",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/probability_of_default.md",
+      "chunks": [
+        {
+          "id": "terms/Probability_of_default.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Probability_of_default.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Probability_of_default.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Probability_of_default.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Probability_of_default.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Probability_of_default.txt::chunk_5",
+          "edges": 2
+        },
+        {
+          "id": "terms/Probability_of_default.txt::chunk_6",
+          "edges": 5
+        },
+        {
+          "id": "terms/Probability_of_default.txt::chunk_7",
+          "edges": 5
+        }
+      ]
+    },
+    {
+      "name": "concepts/put_option.md",
+      "chunks": [
+        {
+          "id": "terms/Put_option.txt::chunk_0",
+          "edges": 3
+        }
+      ]
+    },
+    {
+      "name": "concepts/quantity.md",
+      "chunks": [
+        {
+          "id": "terms/Quantity.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Quantity.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Quantity.txt::chunk_2",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/rho.md",
+      "chunks": [
+        {
+          "id": "terms/Rho.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Rho.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Rho.txt::chunk_2",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/risk.md",
+      "chunks": [
+        {
+          "id": "terms/Risk.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Risk.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk.txt::chunk_3",
+          "edges": 1
+        },
+        {
+          "id": "terms/Risk.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk.txt::chunk_5",
+          "edges": 4
+        },
+        {
+          "id": "terms/Risk.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk.txt::chunk_7",
+          "edges": 5
+        }
+      ]
+    },
+    {
+      "name": "concepts/risk_factor.md",
+      "chunks": [
+        {
+          "id": "terms/Risk_factor.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk_factor.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk_factor.txt::chunk_2",
+          "edges": 3
+        },
+        {
+          "id": "terms/Risk_factor.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk_factor.txt::chunk_4",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/risk_factor_eligibility.md",
+      "chunks": [
+        {
+          "id": "terms/Risk_factor_eligibility.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk_factor_eligibility.txt::chunk_1",
+          "edges": 4
+        }
+      ]
+    },
+    {
+      "name": "concepts/risk_foundations.md",
+      "chunks": [
+        {
+          "id": "Background.md::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "Background.md::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "Background.md::chunk_2",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/risk_free_rate.md",
+      "chunks": [
+        {
+          "id": "terms/Risk-free_rate.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk-free_rate.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk-free_rate.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk-free_rate.txt::chunk_3",
+          "edges": 3
+        },
+        {
+          "id": "terms/Risk-free_rate.txt::chunk_4",
+          "edges": 2
+        },
+        {
+          "id": "terms/Risk-free_rate.txt::chunk_5",
+          "edges": 2
+        },
+        {
+          "id": "terms/Risk-free_rate.txt::chunk_6",
+          "edges": 3
+        },
+        {
+          "id": "terms/Risk-free_rate.txt::chunk_7",
+          "edges": 4
+        }
+      ]
+    },
+    {
+      "name": "concepts/risk_governance.md",
+      "chunks": [
+        {
+          "id": "terms/Risk_governance.txt::chunk_0",
+          "edges": 4
+        },
+        {
+          "id": "terms/Risk_governance.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/risk_limit.md",
+      "chunks": [
+        {
+          "id": "terms/Limit.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Limit.txt::chunk_1",
+          "edges": 5
+        },
+        {
+          "id": "terms/Limit.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Limit.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Limit.txt::chunk_4",
+          "edges": 4
+        },
+        {
+          "id": "terms/Limit.txt::chunk_5",
+          "edges": 2
+        },
+        {
+          "id": "terms/Limit.txt::chunk_6",
+          "edges": 3
+        },
+        {
+          "id": "terms/Limit.txt::chunk_7",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/risk_management.md",
+      "chunks": [
+        {
+          "id": "terms/Risk_management.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk_management.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk_management.txt::chunk_2",
+          "edges": 4
+        },
+        {
+          "id": "terms/Risk_management.txt::chunk_3",
+          "edges": 1
+        },
+        {
+          "id": "terms/Risk_management.txt::chunk_4",
+          "edges": 3
+        },
+        {
+          "id": "terms/Risk_management.txt::chunk_5",
+          "edges": 5
+        },
+        {
+          "id": "terms/Risk_management.txt::chunk_6",
+          "edges": 3
+        },
+        {
+          "id": "terms/Risk_management.txt::chunk_7",
+          "edges": 5
+        }
+      ]
+    },
+    {
+      "name": "concepts/secondary_market.md",
+      "chunks": [
+        {
+          "id": "terms/Secondary_market.txt::chunk_0",
+          "edges": 4
+        }
+      ]
+    },
+    {
+      "name": "concepts/security.md",
+      "chunks": [
+        {
+          "id": "terms/Security.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Security.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Security.txt::chunk_2",
+          "edges": 6
+        }
+      ]
+    },
+    {
+      "name": "concepts/stock.md",
+      "chunks": [
+        {
+          "id": "terms/Stock.txt::chunk_0",
+          "edges": 4
+        },
+        {
+          "id": "terms/Stock.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Stock.txt::chunk_2",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/strike_price.md",
+      "chunks": [
+        {
+          "id": "terms/Strike_price.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/Strike_price.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/swaps.md",
+      "chunks": [
+        {
+          "id": "terms/Swaps.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/Swaps.txt::chunk_1",
+          "edges": 4
+        },
+        {
+          "id": "terms/Swaps.txt::chunk_2",
+          "edges": 6
+        }
+      ]
+    },
+    {
+      "name": "concepts/tail_risk.md",
+      "chunks": [
+        {
+          "id": "terms/Tail_risk.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Tail_risk.txt::chunk_1",
+          "edges": 5
+        },
+        {
+          "id": "terms/Tail_risk.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Tail_risk.txt::chunk_3",
+          "edges": 3
+        },
+        {
+          "id": "terms/Tail_risk.txt::chunk_4",
+          "edges": 2
+        },
+        {
+          "id": "terms/Tail_risk.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Tail_risk.txt::chunk_6",
+          "edges": 7
+        },
+        {
+          "id": "terms/Tail_risk.txt::chunk_7",
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "name": "concepts/theta.md",
+      "chunks": [
+        {
+          "id": "terms/Theta.txt::chunk_0",
+          "edges": 4
+        },
+        {
+          "id": "terms/Theta.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Theta.txt::chunk_2",
+          "edges": 7
+        }
+      ]
+    },
+    {
+      "name": "concepts/trade.md",
+      "chunks": [
+        {
+          "id": "terms/Trade.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Trade.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/trader.md",
+      "chunks": [
+        {
+          "id": "terms/Trader.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Trader.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/trading.md",
+      "chunks": [
+        {
+          "id": "terms/Trading.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Trading.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/trading_book.md",
+      "chunks": [
+        {
+          "id": "terms/Trading_book.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Trading_book.txt::chunk_1",
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "name": "concepts/trading_desk.md",
+      "chunks": [
+        {
+          "id": "terms/Desk.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Desk.txt::chunk_1",
+          "edges": 6
+        },
+        {
+          "id": "terms/Desk.txt::chunk_2",
+          "edges": 3
+        },
+        {
+          "id": "terms/Desk.txt::chunk_3",
+          "edges": 3
+        },
+        {
+          "id": "terms/Desk.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Desk.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/Desk.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/Desk.txt::chunk_7",
+          "edges": 5
+        }
+      ]
+    },
+    {
+      "name": "concepts/underlying_asset.md",
+      "chunks": [
+        {
+          "id": "terms/Underlying_asset.txt::chunk_0",
+          "edges": 6
+        }
+      ]
+    },
+    {
+      "name": "concepts/vanna.md",
+      "chunks": [
+        {
+          "id": "terms/Vanna.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Vanna.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/var.md",
+      "chunks": [
+        {
+          "id": "terms/VaR.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/VaR.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/VaR.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Value_at_Risk.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Value_at_Risk.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Value_at_Risk.txt::chunk_4",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/vega.md",
+      "chunks": [
+        {
+          "id": "terms/Vega.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Vega.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Vega.txt::chunk_2",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "concepts/volatility.md",
+      "chunks": [
+        {
+          "id": "terms/Volatility.txt::chunk_0",
+          "edges": 7
+        },
+        {
+          "id": "terms/Volatility.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Volatility.txt::chunk_2",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/vomma.md",
+      "chunks": [
+        {
+          "id": "terms/Vomma.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Vomma.txt::chunk_1",
+          "edges": 2
+        },
+        {
+          "id": "terms/Vomma.txt::chunk_2",
+          "edges": 2
+        },
+        {
+          "id": "terms/Vomma.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/Vomma.txt::chunk_4",
+          "edges": 1
+        },
+        {
+          "id": "terms/Vomma.txt::chunk_5",
+          "edges": 3
+        },
+        {
+          "id": "terms/Vomma.txt::chunk_6",
+          "edges": 1
+        },
+        {
+          "id": "terms/Vomma.txt::chunk_7",
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "name": "concepts/wrong_way_risk.md",
+      "chunks": [
+        {
+          "id": "terms/Wrong-way_risk.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/Wrong-way_risk.txt::chunk_1",
+          "edges": 6
+        },
+        {
+          "id": "terms/Wrong-way_risk.txt::chunk_2",
+          "edges": 0
+        },
+        {
+          "id": "terms/Wrong-way_risk.txt::chunk_3",
+          "edges": 3
+        },
+        {
+          "id": "terms/Wrong-way_risk.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/Wrong-way_risk.txt::chunk_5",
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "name": "concepts/xva.md",
+      "chunks": [
+        {
+          "id": "terms/XVA.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/XVA.txt::chunk_1",
+          "edges": 7
+        },
+        {
+          "id": "terms/XVA.txt::chunk_2",
+          "edges": 10
+        },
+        {
+          "id": "terms/XVA.txt::chunk_3",
+          "edges": 0
+        },
+        {
+          "id": "terms/XVA.txt::chunk_4",
+          "edges": 0
+        },
+        {
+          "id": "terms/XVA.txt::chunk_5",
+          "edges": 0
+        },
+        {
+          "id": "terms/XVA.txt::chunk_6",
+          "edges": 0
+        },
+        {
+          "id": "terms/XVA.txt::chunk_7",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "syntheses/basel_evolution_i_to_frtb.md",
+      "chunks": [
+        {
+          "id": "terms/BCBS.txt::chunk_0",
+          "edges": 6
+        },
+        {
+          "id": "terms/Basel_I.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Basel_I.txt::chunk_1",
+          "edges": 6
+        },
+        {
+          "id": "terms/Basel_II.5.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Basel_II.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Basel_II.txt::chunk_1",
+          "edges": 4
+        },
+        {
+          "id": "terms/Basel_III.txt::chunk_0",
+          "edges": 6
+        },
+        {
+          "id": "terms/Basel_III.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Capital_framework.txt::chunk_1",
+          "edges": 2
+        },
+        {
+          "id": "terms/FRTB.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/FRTB.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "syntheses/counterparty_risk_mitigation.md",
+      "chunks": [
+        {
+          "id": "terms/CVA.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/CVA.txt::chunk_1",
+          "edges": 2
+        },
+        {
+          "id": "terms/Collateral.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Collateral.txt::chunk_1",
+          "edges": 2
+        },
+        {
+          "id": "terms/Counterparty_credit_risk.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Counterparty_credit_risk.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Discount_factor.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Discount_factor.txt::chunk_1",
+          "edges": 3
+        },
+        {
+          "id": "terms/Netting.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Netting.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Netting_set.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/Netting_set.txt::chunk_1",
+          "edges": 2
+        },
+        {
+          "id": "terms/Wrong-way_risk.txt::chunk_1",
+          "edges": 6
+        }
+      ]
+    },
+    {
+      "name": "syntheses/credit_risk_pd_lgd_ead.md",
+      "chunks": [
+        {
+          "id": "terms/Credit_risk.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Credit_risk.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Default.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Default.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Exposure.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Hazard_rate.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Hazard_rate.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Loss_given_default.txt::chunk_0",
+          "edges": 4
+        },
+        {
+          "id": "terms/Loss_given_default.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Probability_of_default.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Probability_of_default.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "syntheses/derivatives_pricing_and_hedging.md",
+      "chunks": [
+        {
+          "id": "terms/Call_option.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Derivative.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Forward_contract.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Forward_contract.txt::chunk_1",
+          "edges": 5
+        },
+        {
+          "id": "terms/Futures.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Futures.txt::chunk_1",
+          "edges": 3
+        },
+        {
+          "id": "terms/Options.txt::chunk_0",
+          "edges": 8
+        },
+        {
+          "id": "terms/Options.txt::chunk_1",
+          "edges": 6
+        },
+        {
+          "id": "terms/Pricing_model.txt::chunk_0",
+          "edges": 6
+        },
+        {
+          "id": "terms/Pricing_model.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Put_option.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Swaps.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/Swaps.txt::chunk_1",
+          "edges": 4
+        }
+      ]
+    },
+    {
+      "name": "syntheses/greeks_sensitivities_matrix.md",
+      "chunks": [
+        {
+          "id": "terms/Delta.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Delta.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Gamma.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Gamma.txt::chunk_1",
+          "edges": 11
+        },
+        {
+          "id": "terms/Theta.txt::chunk_0",
+          "edges": 4
+        },
+        {
+          "id": "terms/Theta.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Vega.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Vega.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "syntheses/market_risk_var_vs_es.md",
+      "chunks": [
+        {
+          "id": "terms/Backtesting.txt::chunk_0",
+          "edges": 8
+        },
+        {
+          "id": "terms/Backtesting.txt::chunk_1",
+          "edges": 3
+        },
+        {
+          "id": "terms/Expected_shortfall.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/Expected_shortfall.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Market_risk.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Market_risk.txt::chunk_1",
+          "edges": 2
+        },
+        {
+          "id": "terms/Tail_risk.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Tail_risk.txt::chunk_1",
+          "edges": 5
+        },
+        {
+          "id": "terms/Trading_book.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/VaR.txt::chunk_0",
+          "edges": 3
+        },
+        {
+          "id": "terms/VaR.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "syntheses/risk_governance_and_limits.md",
+      "chunks": [
+        {
+          "id": "terms/Breach.txt::chunk_0",
+          "edges": 9
+        },
+        {
+          "id": "terms/Breach.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Liquidity_risk.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Liquidity_risk.txt::chunk_1",
+          "edges": 1
+        },
+        {
+          "id": "terms/Model_risk.txt::chunk_0",
+          "edges": 8
+        },
+        {
+          "id": "terms/Model_risk.txt::chunk_1",
+          "edges": 4
+        },
+        {
+          "id": "terms/Risk_governance.txt::chunk_0",
+          "edges": 4
+        },
+        {
+          "id": "terms/Risk_management.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Risk_management.txt::chunk_1",
+          "edges": 0
+        }
+      ]
+    },
+    {
+      "name": "syntheses/xva_family_comparison.md",
+      "chunks": [
+        {
+          "id": "terms/CVA.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/CVA.txt::chunk_1",
+          "edges": 2
+        },
+        {
+          "id": "terms/Counterparty_credit_risk.txt::chunk_0",
+          "edges": 1
+        },
+        {
+          "id": "terms/Debit_Valuation_Adjustment.txt::chunk_0",
+          "edges": 0
+        },
+        {
+          "id": "terms/Debit_Valuation_Adjustment.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/Fair_value.txt::chunk_0",
+          "edges": 2
+        },
+        {
+          "id": "terms/Fair_value.txt::chunk_1",
+          "edges": 0
+        },
+        {
+          "id": "terms/XVA.txt::chunk_0",
+          "edges": 5
+        },
+        {
+          "id": "terms/XVA.txt::chunk_1",
+          "edges": 7
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "chunk_id": "supplement/corporate-spreads.txt::chunk_0",
+      "text": "A credit spread compares the yield on a bond with the yield on a benchmark matched by maturity and currency. A corporate bond generally yields more than a comparable low-risk government bond because investors require compensation for the company's greater default risk. Relative to a common benchmark this usually means a wider credit spread for the corporate bond. A government bond can also have a sovereign credit spread against a safer benchmark. Its spread against itself is zero by construction. Default probability, expected recovery, issuer credit quality, maturity, trading liquidity and market risk appetite affect the premium.",
+      "provenance": [
+        "https://www.frbsf.org/research-and-insights/publications/economic-letter/2004/12/what-determines-the-credit-spread/",
+        "https://www.federalreserve.gov/econresdata/notes/feds-notes/2016/recession-risk-and-the-excess-bond-premium-20160408.html",
+        "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/what-are",
+        "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2010/pdf/ecb~3f3b9afe68.fsrbox201005_09.pdf#page=1",
+        "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/high"
+      ],
+      "sha256": "88295436ab0748e4fcaa965c7303e99046bbb7f488aa5c42f44591d48e2bfccd"
+    },
+    {
+      "chunk_id": "supplement/credit-cycle.txt::chunk_0",
+      "text": "Corporate credit spreads often widen during economic downturns. Weaker revenues reduce borrowers' capacity to service debt, raising the perceived probability of default. Investors may also require a larger premium for risky or illiquid debt and move into safer government bonds. Corporate bond prices then tend to fall relative to Treasuries, lifting corporate yields relative to the government benchmark. A widening credit spread can reflect risk aversion as well as expected defaults.",
+      "provenance": [
+        "https://www.frbsf.org/research-and-insights/publications/economic-letter/2004/12/what-determines-the-credit-spread/",
+        "https://www.federalreserve.gov/econresdata/notes/feds-notes/2016/recession-risk-and-the-excess-bond-premium-20160408.html",
+        "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/what-are"
+      ],
+      "sha256": "8e8f3964bcb6441fccf332d36c03fcbb0cc96a1ee967a39783836e59fc147216"
+    },
+    {
+      "chunk_id": "supplement/money-market.txt::chunk_0",
+      "text": "An overnight rate measures the cost of borrowing until the next business day in a particular market. The US federal funds rate is one specific overnight rate for unsecured transactions in reserve balances among eligible institutions. The effective federal funds rate summarizes transactions in that market. Other overnight loans use different counterparties or collateral. For example, SOFR measures overnight cash borrowing secured by US Treasury securities. A central bank target range and an observed market rate are distinct.",
+      "provenance": [
+        "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation",
+        "https://www.newyorkfed.org/markets/reference-rates/sofr?stream=top"
+      ],
+      "sha256": "b0a3e790d61fc2fd250d1da6513a7a677ab400e0d2345ed641c0959b7af1bd4b"
+    },
+    {
+      "chunk_id": "supplement/time-preference.txt::chunk_0",
+      "text": "Interest is the cost a borrower accepts for access to money now in exchange for future repayment. Borrowing lets a household bring consumption forward or a business invest before cash arrives. The interest rate expresses the price of that earlier access relative to the amount borrowed. The lender defers use of the money and bears the risk of late payment or loss. A quoted rate also reflects inflation expectations, credit risk and market conditions.",
+      "provenance": [
+        "https://www.stlouisfed.org/publications/page-one-economics/2024/oct/baseball-700-million-bet-on-time-value-of-money",
+        "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/",
+        "https://www.frbsf.org/research-and-insights/publications/economic-letter/2004/12/what-determines-the-credit-spread/"
+      ],
+      "sha256": "d826ae23fd9af89aaa5e26ca7b588f35a9bcc8464d0b7aebd7687e9603f61529"
+    },
+    {
+      "chunk_id": "supplement/compound-interest.txt::chunk_0",
+      "text": "With compound interest, accrued interest is added to principal and earns or incurs further interest. At a fixed positive nominal annual rate, for the same loan principal and term with no intervening payments, increasing the compounding frequency increases the effective annual rate and the total interest paid. More frequent capitalization starts charging interest on earlier interest sooner. Keeping the effective annual rate fixed instead removes this frequency effect. Simple interest and amortizing loans require checking the payment convention.",
+      "provenance": [
+        "https://www.consumerfinance.gov/ask-cfpb/how-does-compound-interest-work-en-1683/",
+        "https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest",
+        "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/"
+      ],
+      "sha256": "381098cbcbf7a1222b1914430b9015962d86172fee09451ef003e6ad3ebd066b"
+    },
+    {
+      "chunk_id": "supplement/project-and-portfolio.txt::chunk_0",
+      "text": "Project risk management tracks uncertainty around scope, cost, resources and schedule. Project managers assess impacts on milestones and the budget, assign risk owners and prepare responses and contingency reserves. Financial portfolio risk management focuses on uncertain returns and losses across investments. Portfolio managers measure exposures and dependencies, assess market scenarios and adjust positions, diversify or hedge within risk limits. Both processes identify, assess and monitor risks, but project delivery objectives differ from portfolio risk and return objectives.",
+      "provenance": [
+        "https://www.pmi.org/learning/library/interfacing-earned-value-risk-management-6452",
+        "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/measuring-managing-market-risk",
+        "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/introduction-risk-management"
+      ],
+      "sha256": "2db96c31369e644fe667cc327cf69d51ec1ecc0bb488b0ed8b77c39751d9d82e"
+    },
+    {
+      "chunk_id": "supplement/model-controls.txt::chunk_0",
+      "text": "Model risk can distort risk identification, estimation and control. A specification error can omit exposures or assume the wrong relationships. In estimation, unrepresentative data or inaccurate parameter calibration can bias loss estimates. In implementation, faulty code or use outside the validated scope can produce decisions that diverge from actual outcomes. A bank may then choose inappropriate limits, hedges or capital allocations. Validation should examine assumptions, test implementation, compare predictions with realized outcomes and trigger recalibration or redevelopment when warranted.",
+      "provenance": [
+        "https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107a1.pdf#page=3",
+        "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/measuring-managing-market-risk",
+        "https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm"
+      ],
+      "sha256": "aebc2443572332869705b1740d45bb4212d6765698ceb82a9dc9325da6c213eb"
+    },
+    {
+      "chunk_id": "supplement/trading-capacity.txt::chunk_0",
+      "text": "A floor trader is identified by the execution venue and trading capacity. In traditional US futures markets a floor trader trades on the exchange floor for the trader's own account. A floor broker may execute customer orders. A hedge fund trader is identified by the investment mandate and executes transactions for a pooled portfolio following the fund's strategy and risk limits. The fund may use leverage, derivatives or short sales. Its trader can use electronic venues or dealers without being present in a trading pit.",
+      "provenance": [
+        "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm",
+        "https://www.nfa.futures.org/registration-membership/who-has-to-register/ft.html",
+        "https://www.investor.gov/introduction-investing/investing-basics/investment-products/private-investment-funds/hedge-funds",
+        "https://www.bls.gov/ooh/sales/securities-commodities-and-financial-services-sales-agents.htm"
+      ],
+      "sha256": "215e7f98789c4f4c0e5790144f4f0e53d6f4371f903962ef645bcd965c67621e"
+    },
+    {
+      "chunk_id": "supplement/debt-and-equity.txt::chunk_0",
+      "text": "Bond traders buy and sell debt securities. They compare yields, maturity, interest-rate exposure, credit quality and liquidity, often obtaining quotes from dealers in an over-the-counter market. Stock traders buy and sell equity ownership interests. They monitor share prices, company prospects, earnings and market conditions and often route orders to exchanges or other trading venues. Bonds specify debt service terms, whereas equity represents a residual interest in the business. Both traders manage execution prices and exposure.",
+      "provenance": [
+        "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds",
+        "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks",
+        "https://syndication.finra.org/content/what-trace-and-how-can-it-help-me",
+        "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/executing-order",
+        "https://www.bls.gov/ooh/sales/securities-commodities-and-financial-services-sales-agents.htm"
+      ],
+      "sha256": "0cc861c74c625206d11717d53fa2b6eec6bf1feb62aa4f17857674aaa0631e8c"
+    },
+    {
+      "chunk_id": "supplement/trade-settlement.txt::chunk_0",
+      "text": "In a conventional securities trade the buyer agrees to pay the execution price for the asset and the seller agrees to deliver the securities for that payment. At settlement cash and securities move in opposite directions. The buyer gains the economic exposure, including potential gains and losses. A seller closing a long position realizes a gain or loss relative to acquisition cost and gives up that exposure. A short seller instead assumes an obligation to return borrowed securities.",
+      "provenance": [
+        "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/executing-order",
+        "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds",
+        "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+      ],
+      "sha256": "95b39d43bec9fb26b9f4ae345e6068b7ad8f8c78700b6e1ceb09b6330aa30444"
+    },
+    {
+      "chunk_id": "supplement/derivative-models.txt::chunk_0",
+      "text": "The standard Black-Scholes model provides a closed-form price for European options under assumptions including constant volatility and interest rates and a lognormal stock price. A binomial model represents asset price evolution in discrete steps and works backward through the tree. It can compare exercise and continuation values at each step for American options. Monte Carlo simulation estimates discounted payoffs across simulated paths and is useful for path-dependent derivatives. These numerical approaches trade computation and approximation error for flexibility.",
+      "provenance": [
+        "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/valuation-contingent-claims",
+        "https://business.columbia.edu/sites/default/files-efs/pubfiles/1843/monte%20carlo.pdf#page=43"
+      ],
+      "sha256": "fc3329a4843fe3f3bc8ae5c7c3fed728ef1b74449ea92299721eabf74d4fc8c6"
+    },
+    {
+      "chunk_id": "supplement/market-capital.txt::chunk_0",
+      "text": "The Fundamental Review of the Trading Book (FRTB) revises Basel market risk capital rules for banks. It clarifies the trading book boundary and revises the standardized and internal models approaches. In March 2020 the Basel Committee deferred the international implementation date from 1 January 2022 to 1 January 2023. Completion depends on the jurisdiction. By September 2026 some members had implemented the revised market risk standards, while others were still preparing. The European Commission reported in June 2026 that EU application had been postponed to 1 January 2027. These dates concern different scopes and do not imply a single worldwide completion date.",
+      "provenance": [
+        "https://www.bis.org/publications/201901-standards-minimum-capital-requirements-market-risk",
+        "https://www.bis.org/media-releases/20200327-governors-and-heads-supervision-announce-deferral-basel-iii-implementation-increase-operational",
+        "https://www.bis.org/committees/bcbs/rcap",
+        "https://finance.ec.europa.eu/publications/questions-and-answers-banking-package-amending-market-risk-requirements-preserve-international-level_en"
+      ],
+      "sha256": "e0ef06bb17f7cc882ad938657f55dfb00d9da2f07a1bc9a8218ffcb00169e03a"
+    },
+    {
+      "chunk_id": "supplement/off-balance.txt::chunk_0",
+      "text": "Under the 1988 Basel I capital framework, off-balance-sheet items such as guarantees, commitments and letters of credit can create credit exposure even when they are not booked as funded assets. Credit conversion factors translate applicable nominal amounts into credit-equivalent exposures. Risk weights then reflect the relevant counterparty or exposure class. Including those exposures in risk-weighted assets links contingent obligations to bank capital requirements and limits the ability to escape capital charges by moving credit exposure off the balance sheet.",
+      "provenance": [
+        "https://www.bis.org/publications/198807-standards-international-convergence-capital-measurement-and-capital-standards.pdf#page=25"
+      ],
+      "sha256": "cca9557e5a9d53a66c31cfd9ee6f0e482a88b59b448a541497576feab57497ea"
+    },
+    {
+      "chunk_id": "supplement/valuation-bases.txt::chunk_0",
+      "text": "IVS 2017 distinguishes Market Value from Equitable Value. Market Value estimates an arm's-length exchange between willing, informed market participants after appropriate marketing. Equitable Value considers the interests of two specific identified parties and may reflect advantages unique to their transaction. Earlier IVS terminology for this party-specific concept used Fair Value. The term fair value also has a distinct accounting meaning under IFRS 13, an exit price in an orderly transaction between market participants at the measurement date. The valuation basis must be stated.",
+      "provenance": [
+        "https://nziv.nz/assets/Uploads/Resource-files/International-Valuation-Standards/International-Valuation-Standards-2017.pdf#page=27",
+        "https://ivsc.org/standards-glossary/",
+        "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/"
+      ],
+      "sha256": "d3ccfdcbc6f8b3d64e1da32bf7ca2acb40b465c600d1fd9bd12665f4640bd9ff"
+    }
+  ]
+}

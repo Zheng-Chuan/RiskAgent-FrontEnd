@@ -4,12 +4,12 @@
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.14);
+  background: rgba(75, 75, 75, 0.14);
 }
 
 .fill {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #6366f1, #22d3ee);
+  background: var(--color-primary);
 }

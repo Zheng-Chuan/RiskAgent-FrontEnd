@@ -79,6 +79,7 @@ export function WorkspacePage() {
     setDraft,
     submitError,
     submitTask,
+    trackingError,
   } = useRiskAgentWorkspace()
 
   const completedTasks = orderedTasks.filter((task) => task.status === 'completed').length
@@ -99,58 +100,30 @@ export function WorkspacePage() {
 
   return (
     <AppShell
-      headline="实时风险协作工作台"
-      subline="围绕 REST BFF 和 SSE 实时推送组织任务 智能体状态 系统记忆 和真实执行的 TaskGraph. 这一页直接承担联调 验收 和日常观测."
+      headline="任务执行"
+      subline="提交风控任务，跟踪工具执行、审批和业务结果。"
+      actions={
+        <span className={styles.heroStatusPill + ' ' + styles['heroStatus' + realtimeSyncMode[0].toUpperCase() + realtimeSyncMode.slice(1)]} data-testid="realtime-status">
+          {getRealtimeStatusLabel(realtimeSyncMode)}
+        </span>
+      }
     >
-      <section className={styles.heroPanel}>
-        <div className={styles.heroContent}>
-          <p className={styles.heroEyebrow}>Realtime Control Plane</p>
-          <h2 className={styles.heroTitle}>让任务图 智能体状态 和记忆变化始终落在同一个白底工作台里</h2>
-          <p className={styles.heroDescription}>
-            当前页面默认通过 SSE 接收后端变化 仅在连接异常时降级到轮询. 任务详情区域展示真实执行 DAG 公共记忆和私有记忆分区展示 便于快速定位协作上下文.
-          </p>
-          <div className={styles.heroMeta}>
-            <span
-              className={styles.heroStatusPill + ' ' + styles['heroStatus' + realtimeSyncMode[0].toUpperCase() + realtimeSyncMode.slice(1)]}
-              data-testid="realtime-status"
-            >
-              {getRealtimeStatusLabel(realtimeSyncMode)}
-            </span>
-            <span className={styles.heroInfoPill}>任务 {orderedTasks.length}</span>
-            <span className={styles.heroInfoPill}>公共记忆 {memorySummary?.sharedCount ?? 0}</span>
-            <span className={styles.heroInfoPill}>私有记忆 {memorySummary?.privateCount ?? 0}</span>
-          </div>
-        </div>
-        <div className={styles.heroHighlights}>
-          <article className={styles.heroHighlightCard}>
-            <span className={styles.heroHighlightLabel}>智能体同步</span>
-            <strong>{lastSyncedAt ? formatTimestamp(lastSyncedAt) : '--:--:--'}</strong>
-            <p>状态变化会优先通过实时流进入页面.</p>
-          </article>
-          <article className={styles.heroHighlightCard}>
-            <span className={styles.heroHighlightLabel}>任务图同步</span>
-            <strong>{activeTask?.graph ? formatTimestamp(activeTask.graph.updatedAt) : '--:--:--'}</strong>
-            <p>节点和边的状态会跟着真实执行持续刷新.</p>
-          </article>
-        </div>
-      </section>
-
       <section className={styles.summaryGrid}>
         <SurfaceCard title="当前任务数" eyebrow="Tasks">
           <div className={styles.metricValue} data-testid="metric-task-count">{orderedTasks.length}</div>
-          <p className={styles.metricHint}>已提交并在前端状态树中登记的任务数量.</p>
+          <p className={styles.metricHint}>本次会话已登记的任务</p>
         </SurfaceCard>
         <SurfaceCard title="已完成任务" eyebrow="Completion">
           <div className={styles.metricValue} data-testid="metric-completed-count">{completedTasks}</div>
-          <p className={styles.metricHint}>进入 completed 状态的任务数量.</p>
+          <p className={styles.metricHint}>后端标记为已完成</p>
         </SurfaceCard>
         <SurfaceCard title="活跃智能体" eyebrow="Agents">
           <div className={styles.metricValue} data-testid="metric-working-agents">{workingAgents}</div>
-          <p className={styles.metricHint}>当前状态为 working 的智能体数量.</p>
+          <p className={styles.metricHint}>正在执行步骤的智能体</p>
         </SurfaceCard>
         <SurfaceCard title="最近同步" eyebrow="Sync">
           <div className={styles.metricValue} data-testid="metric-last-sync">{lastSyncedAt ? formatTimestamp(lastSyncedAt) : '--:--:--'}</div>
-          <p className={styles.metricHint}>来自智能体实时快照或任务详情轮询的最近更新时间.</p>
+          <p className={styles.metricHint}>智能体快照或任务状态</p>
         </SurfaceCard>
       </section>
 
@@ -168,7 +141,7 @@ export function WorkspacePage() {
                   className={styles.textarea}
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
-                  placeholder="例如 查询所有 desk 头寸并汇总主要风险暴露"
+                  placeholder="例如，查询所有交易台头寸并汇总主要风险暴露"
                   rows={6}
                 />
               </div>
@@ -178,11 +151,11 @@ export function WorkspacePage() {
                   data-testid="submit-task-button"
                   className={styles.submitButton}
                   onClick={() => void submitTask()}
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !draft.trim()}
                 >
                   {isSubmitting ? '提交中' : '提交任务'}
                 </button>
-                <p className={styles.formHint}>建议从一个明确的查询任务开始 先打通最小联调链路.</p>
+                <p className={styles.formHint}>提交前请核实业务范围与写入权限。</p>
               </div>
               {submitError ? <p className={styles.errorMessage} data-testid="submit-error">{submitError}</p> : null}
             </div>
@@ -216,7 +189,7 @@ export function WorkspacePage() {
             ) : (
               <div className={styles.emptyState}>
                 <strong>还没有任务</strong>
-                <p>提交第一条任务后 这里会开始显示轮询状态和结果摘要.</p>
+                <p>提交后可在这里查看任务进度和结果。</p>
               </div>
             )}
           </SurfaceCard>
@@ -238,6 +211,7 @@ export function WorkspacePage() {
           >
             {activeTask ? (
               <div className={styles.detailSection} data-testid="active-task-panel">
+                {trackingError && <p role="alert" className={styles.errorMessage}>{trackingError}</p>}
                 <div className={styles.detailMeta}>
                   <div>
                     <span className={styles.metaLabel}>任务 ID</span>
@@ -262,7 +236,7 @@ export function WorkspacePage() {
                     {activeTask.resultSummary ? (
                       <p className={styles.resultText} data-testid="task-result-summary">{activeTask.resultSummary}</p>
                     ) : (
-                      <p className={styles.placeholderText} data-testid="task-result-placeholder">任务还没有返回 summary. 当状态进入 completed 时 这里会显示最终结论.</p>
+                      <p className={styles.placeholderText} data-testid="task-result-placeholder">尚未收到任务结果。</p>
                     )}
 
                     {activeTask.errorMessage ? <p className={styles.errorMessage} data-testid="task-error-message">{activeTask.errorMessage}</p> : null}
@@ -303,14 +277,14 @@ export function WorkspacePage() {
                       ))}
                     </div>
                   ) : (
-                    <p className={styles.placeholderText} data-testid="artifact-placeholder">当前没有产出物. 后续报告 结论和结构化结果都会落在这里.</p>
+                    <p className={styles.placeholderText} data-testid="artifact-placeholder">暂无报告或结构化结果。</p>
                   )}
                 </div>
               </div>
             ) : (
               <div className={styles.emptyState}>
                 <strong>请选择一个任务</strong>
-                <p>左侧提交或选择任务后 这里会显示真实执行图 结果和错误信息.</p>
+                <p>提交或选择任务，查看执行图、结果和错误信息。</p>
               </div>
             )}
           </SurfaceCard>
@@ -359,7 +333,7 @@ export function WorkspacePage() {
             {!isMemoryPanelExpanded ? (
               <div className={styles.memoryCollapsedState} data-testid="memory-panel-collapsed">
                 <strong>记忆面板已收起</strong>
-                <p>点击右上角的展开面板即可查看公共记忆 和 私有记忆的完整详情.</p>
+                <p>展开后可查看公共记忆和私有记忆。</p>
               </div>
             ) : memoryItems.length > 0 ? (
               <div className={styles.memorySections} data-testid="memory-panel">
@@ -462,7 +436,7 @@ export function WorkspacePage() {
             ) : (
               <div className={styles.emptyState} data-testid="memory-panel-empty">
                 <strong>当前暂无系统记忆</strong>
-                <p>任务开始执行后 这里会展示 Agent 内部记忆变化.</p>
+                <p>任务开始后可查看智能体记忆的变化。</p>
               </div>
             )}
           </SurfaceCard>

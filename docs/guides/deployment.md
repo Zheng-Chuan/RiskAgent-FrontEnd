@@ -1,6 +1,8 @@
 # 部署指南
 
-> RiskAgent-FrontEnd 当前采用双应用 K8s 部署路径. 前端和 BackEnd 后端分别部署, 通过同一个 Ingress 对外暴露.
+[独立运行与镜像验证](../releases/v0.17.0.md)。预发布集群操作由人工触发。以下保留可选的集群部署路径。
+
+> RiskAgent-FrontEnd 可选双应用 K8s 部署路径. 前端和 BackEnd 后端分别部署, 通过同一个 Ingress 对外暴露.
 
 ## 架构总览
 

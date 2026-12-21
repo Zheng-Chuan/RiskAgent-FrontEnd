@@ -35,7 +35,7 @@ export function useRiskAgentWorkspace() {
   const [memorySummary, setMemorySummary] = useState<MemorySnapshotSummary | null>(null)
   const [isRefreshingMemory, setIsRefreshingMemory] = useState(false)
   const [realtimeSyncMode, setRealtimeSyncMode] = useState<RealtimeSyncMode>('connecting')
-  const pollTimerRef = useRef<number | null>(null)
+  const [trackingError, setTrackingError] = useState<string | null>(null)
   const fallbackTimerRef = useRef<number | null>(null)
 
   const tasks = useTaskStore((state) => state.tasks)
@@ -61,13 +61,6 @@ export function useRiskAgentWorkspace() {
   }, [agents])
 
   const activeTask = activeTaskId ? tasks[activeTaskId] ?? null : orderedTasks[0] ?? null
-
-  const clearPolling = useCallback(() => {
-    if (pollTimerRef.current !== null) {
-      window.clearTimeout(pollTimerRef.current)
-      pollTimerRef.current = null
-    }
-  }, [])
 
   const clearFallbackPolling = useCallback(() => {
     if (fallbackTimerRef.current !== null) {
@@ -154,34 +147,40 @@ export function useRiskAgentWorkspace() {
     }
   }, [updateTask])
 
-  const pollTask = useCallback(
-    async (taskId: string) => {
+  // A project switch may unmount this workspace while the backend keeps running.
+  // Resume by task ID. Never repeat the original POST.
+  const trackingId = activeTask && !isTerminalTaskStatus(activeTask.status) ? activeTask.id : null
+  useEffect(() => {
+    setTrackingError(null)
+    if (!trackingId) return
+    const id = trackingId
+    let disposed = false
+    let timer: number | undefined
+    async function track() {
       try {
-        const task = await getTask(taskId)
-        updateTask(taskId, task)
-        void refreshTaskGraph(taskId)
+        const task = await getTask(id)
+        if (disposed) return
+        if (task.id !== id) throw Error('任务标识不一致')
+        updateTask(id, task)
+        void refreshTaskGraph(id)
         setLastSyncedAt(task.updatedAt ?? Date.now())
-        setSubmitError(null)
-
-        if (!isTerminalTaskStatus(task.status)) {
-          pollTimerRef.current = window.setTimeout(() => {
-            void pollTask(taskId)
-          }, POLLING_INTERVAL)
+        setTrackingError(null)
+        if (isTerminalTaskStatus(task.status)) {
+          if (!('EventSource' in window)) void refreshAgents()
           return
         }
-
-        clearPolling()
-        if (!(typeof window !== 'undefined' && 'EventSource' in window)) {
-          await refreshAgents()
-        }
-      } catch (error) {
-        const message = error instanceof Error ? error.message : '任务状态轮询失败'
-        setSubmitError(message)
-        clearPolling()
+      } catch {
+        if (disposed) return
+        setTrackingError('暂时无法读取任务状态，正在重试。无需再次提交。')
       }
-    },
-    [clearPolling, refreshAgents, refreshTaskGraph, updateTask],
-  )
+      timer = window.setTimeout(track, POLLING_INTERVAL)
+    }
+    void track()
+    return () => {
+      disposed = true
+      window.clearTimeout(timer)
+    }
+  }, [trackingId, refreshAgents, refreshTaskGraph, updateTask])
 
   const submitTask = useCallback(async () => {
     const description = draft.trim()
@@ -193,7 +192,6 @@ export function useRiskAgentWorkspace() {
 
     setIsSubmitting(true)
     setSubmitError(null)
-    clearPolling()
 
     try {
       const response = await createTask({ description })
@@ -201,14 +199,13 @@ export function useRiskAgentWorkspace() {
       addTask(draftTask)
       setActiveTask(response.task_id)
       setDraft('')
-      await pollTask(response.task_id)
     } catch (error) {
       const message = error instanceof Error ? error.message : '任务提交失败'
       setSubmitError(message)
     } finally {
       setIsSubmitting(false)
     }
-  }, [addTask, clearPolling, draft, pollTask, setActiveTask])
+  }, [addTask, draft, setActiveTask])
 
   useEffect(() => {
     const supportsRealtime = typeof window !== 'undefined' && 'EventSource' in window
@@ -278,14 +275,12 @@ export function useRiskAgentWorkspace() {
     }
 
     return () => {
-      clearPolling()
       clearFallbackPolling()
       workspaceStreamClient.disconnect()
     }
   }, [
     activeTask?.id,
     clearFallbackPolling,
-    clearPolling,
     refreshAgents,
     refreshMemory,
     refreshTaskGraph,
@@ -315,5 +310,6 @@ export function useRiskAgentWorkspace() {
     setDraft,
     submitError,
     submitTask,
+    trackingError,
   }
 }

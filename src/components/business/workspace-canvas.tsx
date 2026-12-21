@@ -80,20 +80,20 @@ function getStatusClassName(status: TaskGraphStatus): string {
 function getEdgeColor(status: TaskGraphStatus): string {
   switch (status) {
     case 'completed':
-      return '#10b981'
+      return '#208569'
     case 'running':
-      return '#0ea5e9'
+      return '#252525'
     case 'failed':
       return '#ef4444'
     case 'blocked':
-      return '#f59e0b'
+      return '#b56b2d'
     case 'ready':
-      return '#6366f1'
+      return '#575757'
     case 'skipped':
-      return '#94a3b8'
+      return '#969696'
     case 'pending':
     default:
-      return '#cbd5e1'
+      return '#ccc'
   }
 }
 
@@ -215,14 +215,14 @@ function buildCanvasEdges(edges: TaskGraphEdge[]): Edge<CanvasEdgeData>[] {
       strokeWidth: edge.status === 'running' ? 3 : 2.4,
     },
     labelStyle: {
-      fill: '#475569',
+      fill: '#444',
       fontSize: 12,
       fontWeight: 600,
     },
     labelBgStyle: {
       fill: '#ffffff',
       fillOpacity: 0.96,
-      stroke: '#e2e8f0',
+      stroke: '#ddd',
       strokeWidth: 1,
     },
     labelBgPadding: [8, 4],

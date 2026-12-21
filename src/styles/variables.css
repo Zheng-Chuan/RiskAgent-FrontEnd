@@ -2,30 +2,30 @@
 
 :root {
   /* Colors - light workspace theme */
-  --color-primary: #38bdf8;
-  --color-primary-light: rgba(56, 189, 248, 0.12);
-  --color-primary-border: rgba(14, 165, 233, 0.34);
-  --color-accent-pink: #f472b6;
-  --color-accent-purple: #c084fc;
-  --color-bg: #f8fbff;
-  --color-bg-secondary: #eef6fb;
-  --color-panel: #ffffff;
+  --color-primary: #181818;
+  --color-primary-light: #f2f2f2;
+  --color-primary-border: #cdcdcd;
+  --color-accent-pink: #953c46;
+  --color-accent-purple: #615784;
+  --color-bg: #fff;
+  --color-bg-secondary: #f7f7f7;
+  --color-panel: #fff;
   --color-panel-elevated: #ffffff;
-  --color-surface-muted: #f8fbff;
-  --color-surface-subtle: #eef7ff;
-  --color-text: #0f172a;
-  --color-text-heading: #020617;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748b;
-  --color-border: rgba(148, 163, 184, 0.22);
-  --color-border-strong: rgba(56, 189, 248, 0.24);
+  --color-surface-muted: #fafafa;
+  --color-surface-subtle: #f5f5f5;
+  --color-text: #212121;
+  --color-text-heading: #171717;
+  --color-text-secondary: #414141;
+  --color-text-muted: #666;
+  --color-border: #e7e7e7;
+  --color-border-strong: #ccc;
   --color-success: #059669;
   --color-warning: #d97706;
   --color-error: #dc2626;
   --color-success-soft: rgba(16, 185, 129, 0.12);
   --color-warning-soft: rgba(245, 158, 11, 0.14);
   --color-error-soft: rgba(239, 68, 68, 0.12);
-  --color-code-bg: #eff6ff;
+  --color-code-bg: #f5f5f5;
 
   /* Spacing */
   --spacing-xs: 4px;
@@ -53,9 +53,9 @@
   --radius-2xl: 28px;
 
   /* Shadows */
-  --shadow-sm: 0 10px 22px rgba(148, 163, 184, 0.12);
-  --shadow-md: 0 18px 36px rgba(148, 163, 184, 0.15);
-  --shadow-lg: 0 28px 56px rgba(148, 163, 184, 0.17);
+  --shadow-sm: 0 1px 3px #0000000a;
+  --shadow-md: 0 3px 12px #0000000a;
+  --shadow-lg: 0 8px 30px #00000012;
 
   /* Transitions */
   --transition-fast: 150ms ease;

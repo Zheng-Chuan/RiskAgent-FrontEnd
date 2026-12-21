@@ -10,12 +10,10 @@ interface AppShellProps extends PropsWithChildren {
 
 export function AppShell({ headline, subline, actions, children }: AppShellProps) {
   return (
-    <div className={styles.shell}>
+    <div>
       <header className={styles.header}>
         <div className={styles.brandBlock}>
-          <div className={styles.logo}>RM</div>
-          <div className={styles.brandText}>
-            <p className={styles.productName}>RiskAgent BackEnd</p>
+          <div>
             <h1 className={styles.headline}>{headline}</h1>
             <p className={styles.subline}>{subline}</p>
           </div>

@@ -16,21 +16,21 @@
 .idle,
 .pending,
 .cancelled {
-  background: rgba(148, 163, 184, 0.12);
-  border-color: rgba(148, 163, 184, 0.22);
-  color: #475569;
+  background: rgba(75, 75, 75, 0.12);
+  border-color: rgba(75, 75, 75, 0.22);
+  color: #484848;
 }
 
 .assigned {
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.28);
-  color: #0369a1;
+  background: rgba(55, 55, 55, 0.14);
+  border-color: rgba(55, 55, 55, 0.28);
+  color: #333;
 }
 
 .working {
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(14, 165, 233, 0.32);
-  color: #0c4a6e;
+  background: rgba(55, 55, 55, 0.14);
+  border-color: rgba(44, 44, 44, 0.32);
+  color: #303030;
 }
 
 .completed {

@@ -1,3 +1,4 @@
+import { multiAgentRoot } from './multiagent-root.mjs'
 import { spawn } from 'node:child_process'
 import { setTimeout as delay } from 'node:timers/promises'
 import path from 'node:path'
@@ -8,7 +9,7 @@ import { loadLocalEnvFiles } from './load-local-env.mjs'
 const __filename = fileURLToPath(import.meta.url)
 const frontendRoot = path.resolve(path.dirname(__filename), '..')
 const repoRoot = path.resolve(frontendRoot, '..')
-const backendRoot = path.resolve(repoRoot, 'RiskAgent-BackEnd')
+const backendRoot = multiAgentRoot()
 
 const namespace = process.env.RISKAGENT_K8S_NAMESPACE ?? 'riskagent-e2e'
 const backendRelease = process.env.RISKAGENT_K8S_BACKEND_RELEASE ?? 'riskagent'

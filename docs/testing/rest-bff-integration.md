@@ -7,7 +7,7 @@
 当前口径如下:
 
 - 不使用 mock
-- 测试必须真实调用 `RiskAgent-BackEnd`
+- 测试必须真实调用 `MultiAgent`
 - 页面联调必须跑在本地 K8s
 - FrontEnd 和 BackEnd 都必须运行在 Pod 中
 - MySQL Redis Chroma 必须作为真实中间件存在

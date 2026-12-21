@@ -3,14 +3,10 @@
   flex-direction: column;
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: calc(var(--radius-xl) + 4px);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.96));
-  box-shadow:
-    0 20px 48px rgba(148, 163, 184, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(12px);
+  min-width: 0;
+  border: 1px solid var(--line, #dfe6eb);
+  border-radius: 14px;
+  background: white;
 }
 
 .header {

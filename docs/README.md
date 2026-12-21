@@ -1,5 +1,10 @@
 # 文档导航
 
+[当前版本的架构变更、验证步骤与限制](releases/v0.17.0.md)
+
+[统一工作台与五个项目的接口约定](architecture/unified-workbench.md) 覆盖新增路由、只读快照、验收门槛和跨项目传题。
+
+
 > RiskAgent-FrontEnd 项目文档体系总览。本目录是所有项目文档的入口。
 
 ## 文档体系总览
