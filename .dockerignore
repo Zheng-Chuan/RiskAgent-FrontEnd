@@ -5,3 +5,8 @@ dist
 npm-debug.log*
 playwright-report
 coverage
+
+.env
+.env.*
+test-results
+.playwright

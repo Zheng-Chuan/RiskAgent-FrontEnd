@@ -3,7 +3,7 @@ name: frontend-ci
 on:
   pull_request:
   push:
-    tags: ["dev-r14.*"]
+    tags: ["dev-r14.*", "v[0-9]+.[0-9]+.[0-9]+"]
     branches:
       - main
 
@@ -39,7 +39,7 @@ jobs:
   build-and-push:
     name: Build & Push Image (ghcr.io)
     needs: quality
-    if: (github.ref == 'refs/heads/main' && github.event_name == 'push') || (github.event_name == 'push' && !github.event.deleted && startsWith(github.ref, 'refs/tags/dev-r14.'))
+    if: (github.ref == 'refs/heads/main' && github.event_name == 'push' && !contains(github.event.head_commit.message, '[no release]')) || (github.event_name == 'push' && !github.event.deleted && startsWith(github.ref, 'refs/tags/'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -63,6 +63,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push linux/amd64 image
+        id: publish
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -71,8 +72,36 @@ jobs:
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.sha_tag }}
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ startsWith(github.ref, 'refs/tags/dev-r14.') && github.ref_name || 'latest' }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
           labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ github.ref_name }}
             org.opencontainers.image.source=https://github.com/Zheng-Chuan/RiskAgent-FrontEnd
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Verify registry digest for versioned releases
+        if: github.ref_type == 'tag'
+        env:
+          IMAGE: ghcr.io/zheng-chuan/riskagent-frontend
+          DIGEST: ${{ steps.publish.outputs.digest }}
+        run: |
+          set -euo pipefail
+          [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+          manifest=$(docker buildx imagetools inspect "$IMAGE:$GITHUB_REF_NAME")
+          test "$(awk '$1 == "Digest:" {print $2; exit}' <<< "$manifest")" = "$DIGEST"
+          echo "Verified $IMAGE@$DIGEST" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke test the standalone workbench
+        if: github.ref_type == 'tag'
+        env:
+          DIGEST: ${{ steps.publish.outputs.digest }}
+        run: |
+          set -euo pipefail
+          container=$(docker run -d -p 127.0.0.1:8282:80 "$REGISTRY/$IMAGE_NAME@$DIGEST")
+          trap 'docker stop "$container" >/dev/null' EXIT
+          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8282/healthz | grep -q ok
+          curl -fsS http://127.0.0.1:8282/eval | grep -qi 'id="root"'
+          for route in rag graph; do
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:8282/$route/healthz")" = 502
+          done

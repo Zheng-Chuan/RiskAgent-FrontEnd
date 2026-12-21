@@ -194,4 +194,4 @@ npx tsc --noEmit
 
 - [开发流程指南](development.md) — 日常开发工作流
 - [编码规范](../standards/coding-conventions.md) — 代码风格要求
-- [部署指南](deployment.md) — 火山引擎 ECS 部署上线
+- [部署指南](deployment.md) — 独立运行和可选的集群部署

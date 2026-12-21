@@ -1,9 +1,7 @@
 name: frontend-deploy-staging
 
 on:
-  push:
-    branches:
-      - main
+  # Registry publication does not grant permission to change a cluster.
   workflow_dispatch:
 
 concurrency:

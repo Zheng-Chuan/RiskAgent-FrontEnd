@@ -12,7 +12,8 @@ FROM nginx:1.27-alpine
 
 RUN apk add --no-cache gettext
 
-ENV RISKAGENT_API_UPSTREAM=http://mcp-server:8000
+# A static workbench can start without DNS or a deployed API. Helm supplies the Service URL.
+ENV RISKAGENT_API_UPSTREAM=http://127.0.0.1:8000
 ENV RISKAGENT_API_TOKEN=""
 
 COPY deploy/nginx/default.conf /etc/nginx/templates/default.conf.template
