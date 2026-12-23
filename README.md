@@ -6,7 +6,7 @@
 
 > 五个项目的网页代码统一由本仓维护。MultiAgent 负责任务执行，AgenticRAG 负责文档问答，MixedRAG 负责知识推理，RiskData 和 RiskEval 分别提供数据与评测输出。
 
-运行 `npm run dev` 后打开 [评测中心](http://localhost:5173/eval)，可以从第十七轮验收缺口追到知识来源。MixedRAG 以分级 nDCG@10 验收，文件级分数只作历史诊断。可展开第十六轮排名回放查看去重效果。原有 [任务工作区](http://localhost:5173/workspace) 仍作为默认入口。业务与模型接口需单独连接。语料和评测支持浏览冻结快照、导入只读报告，详见[五项目接入和演示](docs/architecture/unified-workbench.md)。
+运行 `npm run dev` 后打开 [评测中心](http://localhost:5173/eval)，可以切换三个项目，核对 12 月 23 日的 15 项核心指标和第十七轮基线。核心指标统一按 90% 逐项验收，原 44 项发布检查保留历史门槛。MixedRAG 以分级 nDCG@10 验收，文件级分数只作历史诊断。可展开第十六轮排名回放查看去重效果。原有 [任务工作区](http://localhost:5173/workspace) 仍作为默认入口。业务与模型接口需单独连接。语料和评测支持浏览冻结快照、导入只读报告，详见[五项目接入和演示](docs/architecture/unified-workbench.md)。
 
 ## 核心特性
 

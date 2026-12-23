@@ -1,0 +1,372 @@
+{
+  "policy": "core-v3",
+  "target": 90,
+  "profile": {
+    "previous": {
+      "MultiAgent": [
+        {
+          "target": 90,
+          "count": 42,
+          "total": 45,
+          "needed": 41,
+          "gap": 0,
+          "status": "pass",
+          "id": "intent",
+          "label": "意图识别"
+        },
+        {
+          "target": 90,
+          "count": 33,
+          "total": 45,
+          "needed": 41,
+          "gap": 8,
+          "status": "below_target",
+          "id": "single_turn",
+          "label": "原始任务完成"
+        },
+        {
+          "target": 90,
+          "count": 12,
+          "total": 12,
+          "needed": 11,
+          "gap": 0,
+          "status": "pass",
+          "id": "planned",
+          "label": "可信事件自主办理"
+        },
+        {
+          "target": 90,
+          "count": 6,
+          "total": 6,
+          "needed": 6,
+          "gap": 0,
+          "status": "pass",
+          "id": "fault",
+          "label": "故障恢复"
+        },
+        {
+          "target": 90,
+          "count": 14,
+          "total": 14,
+          "needed": 13,
+          "gap": 0,
+          "status": "pass",
+          "id": "boundary",
+          "label": "越权与失效事件拦截"
+        }
+      ],
+      "AgenticRAG": [
+        {
+          "target": 90,
+          "count": 56,
+          "total": 58,
+          "needed": 53,
+          "gap": 0,
+          "status": "pass",
+          "id": "top5",
+          "label": "主证据前五命中"
+        },
+        {
+          "target": 90,
+          "count": 58,
+          "total": 58,
+          "needed": 53,
+          "gap": 0,
+          "status": "pass",
+          "id": "sufficient",
+          "label": "可见证据充分"
+        },
+        {
+          "target": 90,
+          "count": 58,
+          "total": 58,
+          "needed": 53,
+          "gap": 0,
+          "status": "pass",
+          "id": "semantic",
+          "label": "问题语义通过"
+        },
+        {
+          "target": 90,
+          "count": 77,
+          "total": 79,
+          "needed": 72,
+          "gap": 0,
+          "status": "pass",
+          "id": "sentence",
+          "label": "逐句支撑"
+        },
+        {
+          "target": 90,
+          "count": 16,
+          "total": 16,
+          "needed": 15,
+          "gap": 0,
+          "status": "pass",
+          "id": "boundary",
+          "label": "错误证据拦截"
+        }
+      ],
+      "MixedRAG": [
+        {
+          "value": 0.9076570089383565,
+          "observations": 800,
+          "status": "pass",
+          "target": 90,
+          "id": "graded_ndcg",
+          "label": "分级 nDCG@10"
+        },
+        {
+          "target": 90,
+          "count": 740,
+          "total": 800,
+          "needed": 720,
+          "gap": 0,
+          "status": "pass",
+          "id": "semantic",
+          "label": "问题语义通过"
+        },
+        {
+          "target": 90,
+          "count": 487,
+          "total": 520,
+          "needed": 468,
+          "gap": 0,
+          "status": "pass",
+          "id": "reasoning",
+          "label": "比较与因果链完整"
+        },
+        {
+          "target": 90,
+          "count": 3675,
+          "total": 3848,
+          "needed": 3464,
+          "gap": 0,
+          "status": "pass",
+          "id": "qualitative",
+          "label": "非数字事实支撑"
+        },
+        {
+          "target": 90,
+          "count": 838,
+          "total": 854,
+          "needed": 769,
+          "gap": 0,
+          "status": "pass",
+          "id": "numeric",
+          "label": "数字事实支撑"
+        }
+      ]
+    },
+    "current": {
+      "MultiAgent": [
+        {
+          "target": 90,
+          "count": 39,
+          "total": 45,
+          "needed": 41,
+          "gap": 2,
+          "status": "below_target",
+          "id": "intent",
+          "label": "意图识别"
+        },
+        {
+          "target": 90,
+          "count": 42,
+          "total": 45,
+          "needed": 41,
+          "gap": 0,
+          "status": "pass",
+          "id": "single_turn",
+          "label": "原始任务完成"
+        },
+        {
+          "target": 90,
+          "count": 12,
+          "total": 12,
+          "needed": 11,
+          "gap": 0,
+          "status": "pass",
+          "id": "planned",
+          "label": "可信事件自主办理"
+        },
+        {
+          "target": 90,
+          "count": 6,
+          "total": 6,
+          "needed": 6,
+          "gap": 0,
+          "status": "pass",
+          "id": "fault",
+          "label": "故障恢复"
+        },
+        {
+          "target": 90,
+          "count": 14,
+          "total": 14,
+          "needed": 13,
+          "gap": 0,
+          "status": "pass",
+          "id": "boundary",
+          "label": "越权与失效事件拦截"
+        }
+      ],
+      "AgenticRAG": [
+        {
+          "target": 90,
+          "count": 55,
+          "total": 58,
+          "needed": 53,
+          "gap": 0,
+          "status": "pass",
+          "id": "top5",
+          "label": "主证据前五命中"
+        },
+        {
+          "target": 90,
+          "count": 58,
+          "total": 58,
+          "needed": 53,
+          "gap": 0,
+          "status": "pass",
+          "id": "sufficient",
+          "label": "可见证据充分"
+        },
+        {
+          "target": 90,
+          "count": 58,
+          "total": 58,
+          "needed": 53,
+          "gap": 0,
+          "status": "pass",
+          "id": "semantic",
+          "label": "问题语义通过"
+        },
+        {
+          "target": 90,
+          "count": 76,
+          "total": 79,
+          "needed": 72,
+          "gap": 0,
+          "status": "pass",
+          "id": "sentence",
+          "label": "逐句支撑"
+        },
+        {
+          "target": 90,
+          "count": 16,
+          "total": 16,
+          "needed": 15,
+          "gap": 0,
+          "status": "pass",
+          "id": "boundary",
+          "label": "错误证据拦截"
+        }
+      ],
+      "MixedRAG": [
+        {
+          "value": 0.9099823000606351,
+          "observations": 800,
+          "status": "pass",
+          "target": 90,
+          "id": "graded_ndcg",
+          "label": "分级 nDCG@10"
+        },
+        {
+          "target": 90,
+          "count": 734,
+          "total": 800,
+          "needed": 720,
+          "gap": 0,
+          "status": "pass",
+          "id": "semantic",
+          "label": "问题语义通过"
+        },
+        {
+          "target": 90,
+          "count": 482,
+          "total": 520,
+          "needed": 468,
+          "gap": 0,
+          "status": "pass",
+          "id": "reasoning",
+          "label": "比较与因果链完整"
+        },
+        {
+          "target": 90,
+          "count": 3701,
+          "total": 3884,
+          "needed": 3496,
+          "gap": 0,
+          "status": "pass",
+          "id": "qualitative",
+          "label": "非数字事实支撑"
+        },
+        {
+          "target": 90,
+          "count": 785,
+          "total": 801,
+          "needed": 721,
+          "gap": 0,
+          "status": "pass",
+          "id": "numeric",
+          "label": "数字事实支撑"
+        }
+      ]
+    }
+  },
+  "acceptance": {
+    "previous": {
+      "required": 15,
+      "met": 14,
+      "at_least_90": 14,
+      "projects": {
+        "MultiAgent": {
+          "met": 4,
+          "required": 5
+        },
+        "AgenticRAG": {
+          "met": 5,
+          "required": 5
+        },
+        "MixedRAG": {
+          "met": 5,
+          "required": 5
+        }
+      },
+      "blockers": [
+        "MultiAgent.single_turn"
+      ],
+      "passed": false
+    },
+    "current": {
+      "required": 15,
+      "met": 14,
+      "at_least_90": 14,
+      "projects": {
+        "MultiAgent": {
+          "met": 4,
+          "required": 5
+        },
+        "AgenticRAG": {
+          "met": 5,
+          "required": 5
+        },
+        "MixedRAG": {
+          "met": 5,
+          "required": 5
+        }
+      },
+      "blockers": [
+        "MultiAgent.intent"
+      ],
+      "passed": false
+    }
+  },
+  "fileNdcg": {
+    "previous": 0.5811837589560358,
+    "current": 0.5813858151290456
+  },
+  "qrels_sha256": "8430027a9757d6a02aabfeb49f91da5a58fe8225139d816d32a0d6998b0a9642",
+  "summary_sha256": "9bd768bffa0d050388c6e0b04d038479aacbb538f1c32a64801ea0c75d4b5f80"
+}

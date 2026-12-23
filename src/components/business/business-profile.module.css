@@ -108,7 +108,7 @@
   }
   .panel li,
   .columns {
-    grid-template-columns: minmax(0, 1fr) 60px 60px 45px;
+    grid-template-columns: minmax(0, 1fr) 68px 68px 42px;
     gap: 4px;
   }
 }
