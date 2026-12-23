@@ -134,3 +134,8 @@ docs/
 3. 然后在 `phases/` 中拆解当前阶段的开发目标、验收标准和交付物
 4. 编码时同步更新 `architecture/` 与 `guides/`
 5. 验收完成后回写 Phase 状态和 README 对外口径
+
+
+## 核心指标对照
+
+业务面板从 RiskEval 的 core-v3 快照读取逐项结论。src/utils/core-profile.ts 按项目和指标 ID 配对，使用未舍入数据计算百分点变化，最后才格式化百分数和样本量。数量指标和分级排序保留各自的分母。历史发布检查仍由 quality.ts 独立校验，不参与核心验收。
