@@ -1,6 +1,6 @@
 # 文档导航
 
-[当前版本的架构变更、验证步骤与限制](releases/v0.17.0.md)
+[历史发布 v0.17.0](releases/v0.17.0.md) · [当前面板快照](../src/assets/core-v3.json)
 
 [统一工作台与五个项目的接口约定](architecture/unified-workbench.md) 覆盖新增路由、只读快照、验收门槛和跨项目传题。
 
@@ -137,5 +137,7 @@ docs/
 
 
 ## 核心指标对照
+
+面板固定对比第 17 轮与 2026 年 12 月 23 日两次联合快照，后者 14/15 项达标。12 月 25 日的分项更新只复测 MultiAgent 两项，和第 23 轮其余十三项合为 15/15。两种口径分别保留，见 [RiskEval 成绩来源](https://github.com/Zheng-Chuan/RiskEval/blob/main/CORE.md)。前端没有把分轮成绩合成一次联合运行。
 
 业务面板从 RiskEval 的 core-v3 快照读取逐项结论。src/utils/core-profile.ts 按项目和指标 ID 配对，使用未舍入数据计算百分点变化，最后才格式化百分数和样本量。数量指标和分级排序保留各自的分母。历史发布检查仍由 quality.ts 独立校验，不参与核心验收。
