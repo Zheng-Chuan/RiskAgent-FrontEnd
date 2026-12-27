@@ -90,7 +90,9 @@ export function EvalPage() {
   return (
     <AppShell
       headline="评测中心"
-      subline={(imported ? '本地导入' : '第十七轮开发集') + ' · 对比' + base + '，按各项原始门槛验收。'}
+      subline={imported
+        ? '本地导入 · 对比' + base + '，按各项原始门槛验收。'
+        : '12 月 23 日核心指标统一按 90% 验收。44 项发布检查保留第十七轮快照和原门槛。'}
       actions={
         <>
           {imported && (

@@ -1,4 +1,4 @@
-import core from '../../src/assets/acceptance.json' with { type: 'json' }
+import core from '../../src/assets/core-v3.json' with { type: 'json' }
 import snapshot from '../../src/assets/workbench.json' with { type: 'json' }
 import { expect, test } from '@playwright/test'
 
@@ -223,38 +223,35 @@ test('specialist tools keep chat, graph comparisons and same-origin probes', asy
 test('switch the three five-metric panels independently of the release gates', async ({ page }) => {
   await page.goto('/eval')
   const summary = page.getByRole('region', { name: '核心指标进度' })
-  await expect(summary).toContainText(core.acceptance.r17.at_least_90 + ' / 14')
-  await expect(summary).toContainText(core.acceptance.r17.met + ' / 14')
+  await expect(summary).toContainText('14 / 15')
+  await expect(summary).toContainText('统一门槛90%')
   const panel = page.getByRole('region', { name: '核心业务指标' })
-  await expect(summary).toContainText('真实任务完成率 73.33%')
-  await expect(panel).toContainText('10/12')
-  const tracked = panel.getByRole('listitem').filter({ hasText: '真实任务完成率' })
-  await expect(tracked).toContainText('单独跟踪')
-  await expect(tracked).toContainText('33 / 45')
-  await expect(tracked).not.toContainText('达标')
-  const tally = { MultiAgent: '4 / 4', AgenticRAG: '5 / 5', MixedRAG: core.acceptance.r17.projects.MixedRAG.met + ' / 5' }
+  await expect(summary).toContainText('原始任务完成率 93.33%')
+  const completion = panel.getByRole('listitem').filter({ hasText: '原始任务完成' })
+  await expect(completion).toContainText('42 / 45')
+  await expect(completion).toContainText('目标 90% · 达标')
+  const tally = { MultiAgent: '4 / 5', AgenticRAG: '5 / 5', MixedRAG: '5 / 5' }
   for (const name of ['MultiAgent', 'AgenticRAG', 'MixedRAG'] as const) {
     await panel.getByRole('button', { name, exact: true }).click()
     await expect(panel.getByRole('listitem')).toHaveCount(5)
     await expect(panel).toContainText(tally[name] + ' 项达标')
-    for (const row of core.profile.r17[name]) {
-      if (row.id === 'single_turn') continue
+    for (const row of core.profile.current[name]) {
       const item = panel.getByRole('listitem').filter({ has: page.getByText(row.label, { exact: true }) })
       await expect(item).toContainText('目标 ' + row.target + '% · ' + (row.status === 'pass' ? '达标' : '未达标'))
     }
   }
   await expect(panel).toContainText('800 份')
   await expect(panel).toContainText('676/800')
-  await expect(panel).toContainText('90.13%')
+  await expect(panel).toContainText('91.75%')
   const graded = panel.getByRole('listitem').filter({ hasText: '分级 nDCG@10' })
-  for (const round of ['r16', 'r17'] as const) {
+  for (const round of ['previous', 'current'] as const) {
     await expect(graded).toContainText((core.profile[round].MixedRAG[0].value! * 100).toFixed(2) + '%')
   }
-  await panel.getByText('同一候选池内的排序变化').click()
+  await panel.getByText(/同一候选池内的排序变化/).click()
   await expect(panel.getByText(/800 份排名按同一套标注核算/)).toBeVisible()
   const history = panel.getByRole('complementary', { name: '历史诊断' })
   await expect(history).toContainText('文件级 nDCG@10')
-  await expect(history).toContainText('57.62% → ' + (100 * core.fileNdcg.r17).toFixed(2) + '%')
+  await expect(history).toContainText('58.12% → ' + (100 * core.fileNdcg.current).toFixed(2) + '%')
   await expect(history).toContainText('不参与验收')
   await expect(history).not.toContainText(/90%|目标|达标/)
   await expect(panel.getByRole('list')).not.toContainText('文件级')
