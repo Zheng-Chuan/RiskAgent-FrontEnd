@@ -1,60 +1,88 @@
-import { useMemo, useState } from 'react'
+import { memo, useMemo, useState } from 'react'
 
 import { StatusBadge } from '@/components/base/status-badge'
 import { SurfaceCard } from '@/components/base/surface-card'
 import { WorkspaceCanvas } from '@/components/business/workspace-canvas'
 import { AppShell } from '@/components/layout/app-shell'
 import { useRiskAgentWorkspace } from '@/hooks/use-riskagent-workspace'
+import type { MemoryItem, MemoryScope, TaskStatus } from '@/types'
 import { formatTimestamp } from '@/utils/format'
 import { getAgentRoleLabel, getPriorityLabel, getStatusLabel } from '@/utils/workspace-presenters'
 
 import styles from './workspace-page.module.css'
 
-function getTaskTone(status: 'pending' | 'in_progress' | 'completed' | 'failed' | 'cancelled') {
-  switch (status) {
-    case 'in_progress':
-      return 'working'
-    case 'completed':
-      return 'completed'
-    case 'failed':
-      return 'failed'
-    case 'cancelled':
-      return 'cancelled'
-    case 'pending':
-    default:
-      return 'pending'
-  }
+function getTaskTone(status: TaskStatus) {
+  if (status === 'in_progress') return 'working'
+  if (status === 'completed' || status === 'failed' || status === 'cancelled') return status
+  return 'pending'
 }
 
-function getMemoryChangeLabel(changeType: 'created' | 'updated' | 'compressed' | 'archived') {
-  switch (changeType) {
-    case 'updated':
-      return '更新'
-    case 'compressed':
-      return '沉淀'
-    case 'archived':
-      return '归档'
-    case 'created':
-    default:
-      return '新增'
-  }
+const memoryChanges = { created: '新增', updated: '更新', compressed: '沉淀', archived: '归档' }
+const connectionLabels = { live: 'SSE 实时推送中', fallback: '降级到轮询同步', connecting: '正在建立实时连接' }
+
+interface MemorySectionProps {
+  scope: MemoryScope
+  items: MemoryItem[]
+  expanded: boolean
+  setExpanded: React.Dispatch<React.SetStateAction<boolean>>
 }
 
-function getMemoryScopeLabel(scope: 'shared' | 'private') {
-  return scope === 'private' ? '私有记忆' : '公共记忆'
-}
+const MemorySection = memo(function MemorySection({ scope, items, expanded, setExpanded }: MemorySectionProps) {
+  const title = scope === 'private' ? '私有记忆' : '公共记忆'
+  const source = scope === 'private' ? 'agent:{id}:memory' : 'shared:memory'
+  const onToggle = () => setExpanded((current) => !current)
 
-function getRealtimeStatusLabel(mode: 'connecting' | 'live' | 'fallback') {
-  switch (mode) {
-    case 'live':
-      return 'SSE 实时推送中'
-    case 'fallback':
-      return '降级到轮询同步'
-    case 'connecting':
-    default:
-      return '正在建立实时连接'
-  }
-}
+  return (
+    <section className={styles.memorySection} data-testid={'memory-section-' + scope}>
+      <button
+        type="button"
+        className={styles.memorySectionToggle}
+        aria-expanded={expanded}
+        onClick={onToggle}
+      >
+        <span>{title} {items.length} 条</span>
+        <span>{expanded ? '收起' : '展开'}</span>
+      </button>
+      {expanded ? (
+        items.length > 0 ? (
+          <div className={styles.memoryList}>
+            {items.map((item) => (
+              <article key={item.id} className={styles.memoryItem} data-testid={'memory-item-' + item.id}>
+                <div className={styles.memoryItemHeader}>
+                  <div className={styles.memoryItemTitleBlock}>
+                    <strong>{item.agentId}</strong>
+                    <span className={styles.memoryScope}>{title}</span>
+                  </div>
+                  <span className={styles.memoryChangeBadge + ' ' + styles['memoryChange' + item.changeType[0].toUpperCase() + item.changeType.slice(1)]}>
+                    {memoryChanges[item.changeType] ?? '新增'}
+                  </span>
+                </div>
+                <p className={styles.memorySummaryText} data-testid={'memory-summary-' + item.id}>{item.summary}</p>
+                <div className={styles.memoryMetaRow}>
+                  <span>{item.kind}</span>
+                  <span>{item.memoryType}</span>
+                  <span>{formatTimestamp(item.createdAt)}</span>
+                </div>
+                {item.details.length > 0 ? (
+                  <ul className={styles.memoryDetailList}>
+                    {item.details.map((detail) => (
+                      <li key={item.id + '-' + detail}>{detail}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className={styles.memoryEmptyBlock}>
+            <strong>当前暂无{title}</strong>
+            <p>{title}会展示 {source} 中整理后的结构化内容.</p>
+          </div>
+        )
+      ) : null}
+    </section>
+  )
+})
 
 export function WorkspacePage() {
   const {
@@ -89,14 +117,15 @@ export function WorkspacePage() {
   const [isSharedMemoryExpanded, setIsSharedMemoryExpanded] = useState(true)
   const [isPrivateMemoryExpanded, setIsPrivateMemoryExpanded] = useState(true)
 
-  const sharedMemoryItems = useMemo(
-    () => memoryItems.filter((item) => item.scope === 'shared'),
-    [memoryItems],
-  )
-  const privateMemoryItems = useMemo(
-    () => memoryItems.filter((item) => item.scope === 'private'),
-    [memoryItems],
-  )
+  const { shared, privateItems } = useMemo(() => {
+    const shared: MemoryItem[] = []
+    const privateItems: MemoryItem[] = []
+    for (const item of memoryItems) {
+      if (item.scope === 'shared') shared.push(item)
+      if (item.scope === 'private') privateItems.push(item)
+    }
+    return { shared, privateItems }
+  }, [memoryItems])
 
   return (
     <AppShell
@@ -104,7 +133,7 @@ export function WorkspacePage() {
       subline="提交风控任务，跟踪工具执行、审批和业务结果。"
       actions={
         <span className={styles.heroStatusPill + ' ' + styles['heroStatus' + realtimeSyncMode[0].toUpperCase() + realtimeSyncMode.slice(1)]} data-testid="realtime-status">
-          {getRealtimeStatusLabel(realtimeSyncMode)}
+          {connectionLabels[realtimeSyncMode] ?? connectionLabels.connecting}
         </span>
       }
     >
@@ -337,101 +366,10 @@ export function WorkspacePage() {
               </div>
             ) : memoryItems.length > 0 ? (
               <div className={styles.memorySections} data-testid="memory-panel">
-                <section className={styles.memorySection} data-testid="memory-section-shared">
-                  <button
-                    type="button"
-                    className={styles.memorySectionToggle}
-                    onClick={() => setIsSharedMemoryExpanded((current) => !current)}
-                  >
-                    <span>公共记忆 {sharedMemoryItems.length} 条</span>
-                    <span>{isSharedMemoryExpanded ? '收起' : '展开'}</span>
-                  </button>
-                  {isSharedMemoryExpanded ? (
-                    sharedMemoryItems.length > 0 ? (
-                      <div className={styles.memoryList}>
-                        {sharedMemoryItems.map((item) => (
-                          <article key={item.id} className={styles.memoryItem} data-testid={'memory-item-' + item.id}>
-                            <div className={styles.memoryItemHeader}>
-                              <div className={styles.memoryItemTitleBlock}>
-                                <strong>{item.agentId}</strong>
-                                <span className={styles.memoryScope}>{getMemoryScopeLabel(item.scope)}</span>
-                              </div>
-                              <span className={styles.memoryChangeBadge + ' ' + styles['memoryChange' + item.changeType[0].toUpperCase() + item.changeType.slice(1)]}>
-                                {getMemoryChangeLabel(item.changeType)}
-                              </span>
-                            </div>
-                            <p className={styles.memorySummaryText} data-testid={'memory-summary-' + item.id}>{item.summary}</p>
-                            <div className={styles.memoryMetaRow}>
-                              <span>{item.kind}</span>
-                              <span>{item.memoryType}</span>
-                              <span>{formatTimestamp(item.createdAt)}</span>
-                            </div>
-                            {item.details.length > 0 ? (
-                              <ul className={styles.memoryDetailList}>
-                                {item.details.map((detail) => (
-                                  <li key={item.id + '-' + detail}>{detail}</li>
-                                ))}
-                              </ul>
-                            ) : null}
-                          </article>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className={styles.memoryEmptyBlock}>
-                        <strong>当前暂无公共记忆</strong>
-                        <p>公共记忆会展示 shared:memory 中整理后的结构化内容.</p>
-                      </div>
-                    )
-                  ) : null}
-                </section>
-
-                <section className={styles.memorySection} data-testid="memory-section-private">
-                  <button
-                    type="button"
-                    className={styles.memorySectionToggle}
-                    onClick={() => setIsPrivateMemoryExpanded((current) => !current)}
-                  >
-                    <span>私有记忆 {privateMemoryItems.length} 条</span>
-                    <span>{isPrivateMemoryExpanded ? '收起' : '展开'}</span>
-                  </button>
-                  {isPrivateMemoryExpanded ? (
-                    privateMemoryItems.length > 0 ? (
-                      <div className={styles.memoryList}>
-                        {privateMemoryItems.map((item) => (
-                          <article key={item.id} className={styles.memoryItem} data-testid={'memory-item-' + item.id}>
-                            <div className={styles.memoryItemHeader}>
-                              <div className={styles.memoryItemTitleBlock}>
-                                <strong>{item.agentId}</strong>
-                                <span className={styles.memoryScope}>{getMemoryScopeLabel(item.scope)}</span>
-                              </div>
-                              <span className={styles.memoryChangeBadge + ' ' + styles['memoryChange' + item.changeType[0].toUpperCase() + item.changeType.slice(1)]}>
-                                {getMemoryChangeLabel(item.changeType)}
-                              </span>
-                            </div>
-                            <p className={styles.memorySummaryText} data-testid={'memory-summary-' + item.id}>{item.summary}</p>
-                            <div className={styles.memoryMetaRow}>
-                              <span>{item.kind}</span>
-                              <span>{item.memoryType}</span>
-                              <span>{formatTimestamp(item.createdAt)}</span>
-                            </div>
-                            {item.details.length > 0 ? (
-                              <ul className={styles.memoryDetailList}>
-                                {item.details.map((detail) => (
-                                  <li key={item.id + '-' + detail}>{detail}</li>
-                                ))}
-                              </ul>
-                            ) : null}
-                          </article>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className={styles.memoryEmptyBlock}>
-                        <strong>当前暂无私有记忆</strong>
-                        <p>私有记忆会展示 agent:{'{id}'}:memory 中整理后的结构化内容.</p>
-                      </div>
-                    )
-                  ) : null}
-                </section>
+                <MemorySection scope="shared" items={shared} expanded={isSharedMemoryExpanded}
+                  setExpanded={setIsSharedMemoryExpanded} />
+                <MemorySection scope="private" items={privateItems} expanded={isPrivateMemoryExpanded}
+                  setExpanded={setIsPrivateMemoryExpanded} />
               </div>
             ) : (
               <div className={styles.emptyState} data-testid="memory-panel-empty">

@@ -2,6 +2,8 @@
 
 [历史发布 v0.17.0](releases/v0.17.0.md) · [当前面板快照](../src/assets/core-v3.json)
 
+**2027-01-01 维护**　[持仓交付与记忆面板验收](architecture/unified-workbench.md#maintenance-20270101)。记忆分组各自保留折叠状态。打开任务详情后，在“产出物”查看已授权的持仓明细。
+
 [统一工作台与五个项目的接口约定](architecture/unified-workbench.md) 覆盖新增路由、只读快照、验收门槛和跨项目传题。
 
 

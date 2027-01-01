@@ -60,6 +60,22 @@ function renderWorkspace(overrides: Record<string, unknown> = {}) {
   )
 }
 
+const sharedMemory = {
+  id: 'mem_1',
+  taskId: 'task_1',
+  sessionId: 'session_1',
+  agentId: 'system_engineer',
+  scope: 'shared',
+  kind: 'working_memory',
+  memoryType: 'episodic',
+  changeType: 'updated',
+  summary: '已同步最近任务状态',
+  details: ['来源 task_graph_execution'],
+  tags: ['delegate'],
+  confidence: 1,
+  createdAt: 1_724_800_000_000,
+}
+
 describe('WorkspacePage memory states', () => {
   afterEach(() => {
     vi.clearAllMocks()
@@ -101,21 +117,7 @@ describe('WorkspacePage memory states', () => {
         agentCount: 2,
       },
       memoryItems: [
-        {
-          id: 'mem_1',
-          taskId: 'task_1',
-          sessionId: 'session_1',
-          agentId: 'system_engineer',
-          scope: 'shared',
-          kind: 'working_memory',
-          memoryType: 'episodic',
-          changeType: 'updated',
-          summary: '已同步最近任务状态',
-          details: ['来源 task_graph_execution'],
-          tags: ['delegate'],
-          confidence: 1,
-          createdAt: 1_724_800_000_000,
-        },
+        sharedMemory,
         {
           id: 'mem_2',
           taskId: 'task_1',
@@ -142,6 +144,14 @@ describe('WorkspacePage memory states', () => {
     expect(screen.getByTestId('memory-section-private')).toHaveTextContent('私有记忆 1 条')
     expect(screen.getByTestId('memory-summary-mem_1')).toHaveTextContent('已同步最近任务状态')
     expect(screen.getByTestId('memory-summary-mem_2')).toHaveTextContent('保留本地分析草稿')
+
+    fireEvent.click(screen.getByRole('button', { name: /公共记忆 1 条/ }))
+    expect(screen.queryByTestId('memory-summary-mem_1')).toBeNull()
+    expect(screen.getByTestId('memory-summary-mem_2')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('memory-panel-toggle'))
+    fireEvent.click(screen.getByTestId('memory-panel-toggle'))
+    expect(screen.queryByTestId('memory-summary-mem_1')).toBeNull()
+    expect(screen.getByTestId('memory-summary-mem_2')).toBeInTheDocument()
   })
 
   it('renders task graph section when active task includes DAG snapshot', () => {
@@ -209,21 +219,7 @@ describe('WorkspacePage memory states', () => {
         agentCount: 1,
       },
       memoryItems: [
-        {
-          id: 'mem_1',
-          taskId: 'task_1',
-          sessionId: 'session_1',
-          agentId: 'system_engineer',
-          scope: 'shared',
-          kind: 'working_memory',
-          memoryType: 'episodic',
-          changeType: 'updated',
-          summary: '已同步最近任务状态',
-          details: ['来源 task_graph_execution'],
-          tags: ['delegate'],
-          confidence: 1,
-          createdAt: 1_724_800_000_000,
-        },
+        sharedMemory,
       ],
     })
 

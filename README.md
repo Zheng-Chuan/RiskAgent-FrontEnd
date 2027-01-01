@@ -2,6 +2,8 @@
 
 [使用与维护](docs/README.md) · [第十七轮变更和验证](docs/releases/v0.17.0.md) · [GitHub Release](https://github.com/Zheng-Chuan/RiskAgent-FrontEnd/releases/tag/v0.17.0)
 
+**2027-01-01 维护**　[持仓交付与记忆面板验收](docs/architecture/unified-workbench.md#maintenance-20270101)。记忆分组各自保留折叠状态。打开任务详情后，在“产出物”查看已授权的持仓明细。
+
 **v0.17.0**　一个工作台连接五个项目。数据与评测快照可以独立浏览，在线任务和问答使用各自的服务。
 
 > 五个项目的网页代码统一由本仓维护。MultiAgent 负责任务执行，AgenticRAG 负责文档问答，MixedRAG 负责知识推理，RiskData 和 RiskEval 分别提供数据与评测输出。
